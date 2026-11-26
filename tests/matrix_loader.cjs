@@ -36,6 +36,7 @@ function element() {
 function fixture(mode, options = {}) {
     const state = { scripts: [], observers: [], warnings: [], installs: 0, scans: [], timers: new Map(), nextTimer: 1, roots: [] };
     const document = {
+        addEventListener() {},
         getElementById() { return null; },
         currentScript: { getAttribute(name) { return name === 'data-eg-matrix-src' && !options.noUrl ? '/assets/matrix.min.js?v=1' : null; } },
         documentElement: element(),
@@ -58,6 +59,8 @@ function fixture(mode, options = {}) {
         emit(node) { if (this.connected) this.callback([{ addedNodes: [node] }]); }
     }
     const sandbox = {
+        matchMedia() { return {matches: false, addEventListener() {}}; },
+        addEventListener() {},
         document, Promise, URL, console: { warn(...values) { state.warnings.push(values); } },
         setTimeout(callback, delay) { const id = state.nextTimer++; state.timers.set(id, { callback, delay }); return id; },
         clearTimeout(id) { state.timers.delete(id); }, MutationObserver: options.noObserver ? undefined : Observer

@@ -16,12 +16,40 @@ function matrixGeometry(page) {
             footer:bounds('.eg-size-matrix-footer').top - matrix.getBoundingClientRect().top};
     });
 }
+// The matrix accepts writes only from the currently rendered Quickview. Open the
+// original Twig content through the shipped loader and Bootstrap before testing it.
+async function openTestQuickview(page) {
+    await page.addScriptTag({path:'resources/js/jquery-3.7.1.min.js'});
+    await page.evaluate(() => {
+        window.tseElem = null;
+        O46Core.vendors.call(window);
+        const modal = document.querySelector('.modal-cross');
+        const body = modal.querySelector('.modal-body');
+        const article = body.innerHTML;
+        body.replaceChildren();
+        modal.classList.remove('show');
+        modal.style.display = 'none';
+        const trigger = document.createElement('button');
+        trigger.dataset.href = 'https://matrix.test/product/';
+        trigger.dataset.testMatrixOpen = '';
+        document.body.prepend(trigger);
+        const get = eGuardians.apiservice.get;
+        eGuardians.apiservice.get = function(url, args, reply, ...options) {
+            if (new URL(url, 'https://matrix.test').searchParams.has('quickViewItem')) return reply(article);
+            return get(url, args, reply, ...options);
+        };
+        eGuardians.events = {bindEvents() {}};
+        O46Core.openQuickview(trigger, 0);
+    });
+    await page.waitForFunction(() => O46Core.quickview?.phase === 'shown' && O46Core.quickview.current?.rendered);
+}
 async function pageCase(b,asset,l,mode,kind){const p=await b.newPage({viewport:{width:mode==='size_color'||mode==='none'?390:1440,height:800},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="44" height="36"><rect width="44" height="36" fill="grey"/></svg>'}));
 const data=fixture(mode),matrix=templates[l][mode].html;
 const html=`<html lang="${l}"><head><style>${readAsset('resources/css/main.min.css','utf8')}</style></head><body><header class="stickyhead" style="height:50px;background:white">Shop</header><div class="${kind==='quickview'?'modal modal-cross show':''}" style="${kind==='quickview'?'display:block':''}"><div class="${kind==='quickview'?'modal-dialog':''}"><div class="${kind==='quickview'?'modal-content':''}">${kind==='quickview'?'<div class="modal-header"><span>Product</span><button class="close">×</button></div>':''}<div class="${kind==='quickview'?'modal-body':''}"><article class="single"><h1>Long product title / Abbigliamento da lavoro / Chaussures de sécurité / Ropa de trabajo</h1><div class="single-prev-images"></div><a id="${kind==='quickview'?'ItemImgZoom2':'ItemImgZoom'}" class="MagicZoom" href="https://matrix.test/old.svg"><img></a><div data-item-variation data-eg-variations="${esc(JSON.stringify(data.variations))}"><div class="attribute-box" data-item-variation-select>${matrix}</div></div></article></div></div></div></div></body></html>`;
 await p.setContent(html);const reserved=await matrixGeometry(p);await p.evaluate(data=>{window.fixtureData=data;window.observedMatrixHeads=new Set();const NativeObserver=ResizeObserver;window.ResizeObserver=class extends NativeObserver{observe(e,options){if(e.matches('.eg-size-matrix-head'))observedMatrixHeads.add(e);super.observe(e,options)}unobserve(e){observedMatrixHeads.delete(e);super.unobserve(e)}};window.calls={get:[],post:[],zoom:[]};window.basket=[];window.eGuardians={apiservice:{get(u,args,cb){calls.get.push(u);queueMicrotask(()=>cb({data:u.includes('/variations/batch')?{items:fixtureData.items}:u.includes('/basket/items')?basket:{basket:{quantity:0,itemSum:0,currency:'EUR'}}}))},post(u,payload,cb){calls.post.push({u,payload});basket=payload.basketItems.map(x=>({...x}));queueMicrotask(()=>cb({data:true,events:{AfterBasketChanged:{basket:{itemQuantity:basket.reduce((sum,row)=>sum+row.quantity,0),itemSum:0,currency:'EUR',shippingCountryId:1,itemWishListIds:[]}}}},201))}}};window.zoomCallbacks={};window.MagicZoom={stop:id=>calls.zoom.push(['stop',id]),start:id=>{calls.zoom.push(['start',id]);if(zoomCallbacks.onZoomReady)queueMicrotask(()=>zoomCallbacks.onZoomReady(id))},expand:node=>calls.zoom.push(['expand',node.id]),registerCallback:(name,fn)=>zoomCallbacks[name]=fn};},data);
 await p.addScriptTag({path:'resources/js/'+(asset.includes('.min.')?'core.min.js':'core.js')});
 await p.addScriptTag({path:'resources/js/'+(asset.includes('.min.')?'matrix.min.js':'matrix.js')});
+if(kind==='quickview')await openTestQuickview(p);
 await p.addScriptTag({content:moduleCode('resources/js/'+asset)});await p.evaluate(()=>egInitSizeMatrices(document));await p.waitForFunction(()=>document.querySelector('[data-eg-price-value]')?.dataset.egPriceValue!=='0');
 const m=p.locator('[data-eg-size-matrix]');const loaded=await matrixGeometry(p),initialized=loaded.height;
 assert.equal(reserved.status,0,'Normal initialization starts with no occupied status line');
@@ -43,7 +71,18 @@ const zero=rows.find(r=>data.items[r.id].stock===0);if(zero){const field=m.locat
 assert.equal(await m.locator('[data-eg-copy-ean], [data-eg-copy-status], .eg-copy-ean').count(),0);
 for(const row of rows){const value=m.locator('[data-eg-variation-id="'+row.id+'"] [data-eg-ean]');const expected=data.items[row.id].ean||'–';assert.equal(await value.textContent(),expected);assert.equal(await value.evaluate(e=>getComputedStyle(e).userSelect),'text');const selected=await value.evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);return s.toString()});assert.equal(selected,expected)}await p.evaluate(()=>getSelection().removeAllRanges());
 const colors=m.locator('[data-eg-color-preview]');if(await colors.count()){await colors.last().click();await p.waitForTimeout(20);assert.equal(await m.getAttribute('data-eg-preview-vid'),rows.at(-1).id);assert.equal(await p.evaluate(()=>calls.get.filter(x=>x.includes('/variations/')).length),1)}
-await m.locator('[data-eg-matrix-add]').evaluate(e=>e.click());await p.waitForFunction(()=>calls.post.length===1&&document.querySelector('[data-eg-total-qty]').textContent==='0');const posted=await p.evaluate(()=>calls.post[0].payload.basketItems);assert.deepEqual(posted,[{variationId:Number(first),quantity:3},...(other?[{variationId:Number(other),quantity:2}]:[])]);const active=await m.locator('.eg-active').evaluateAll(es=>es.map(e=>({bg:getComputedStyle(e).backgroundColor,bar:getComputedStyle(e).boxShadow,border:getComputedStyle(e).borderBottomColor,before:getComputedStyle(e,'::before').content,after:getComputedStyle(e,'::after').content})));assert.equal(active.length,1);assert.equal(active[0].bg,'rgb(230, 241, 217)');assert.ok(active[0].bar.includes('inset'));assert.equal(active[0].border,'rgb(150, 150, 150)');assert.equal(active[0].before,'none');assert.equal(active[0].after,'none');assert.deepEqual(x.errors,[]);return {variants:rows.length,oneBatch:true,basketPost:posted,firstPaint:x.firstPaint};}
+await p.evaluate(() => {
+    window.readActiveRows = () => (es=>es.map(e=>({bg:getComputedStyle(e).backgroundColor,bar:getComputedStyle(e).boxShadow,border:getComputedStyle(e).borderBottomColor,before:getComputedStyle(e,'::before').content,after:getComputedStyle(e,'::after').content})))([...document.querySelectorAll('[data-eg-size-matrix] .eg-active')]);
+    if (window.jQuery) window.jQuery('.modal-cross').one('hide.bs.modal', () => { window.matrixActiveBeforeClose = window.readActiveRows(); });
+});
+await m.locator('[data-eg-matrix-add]').evaluate(e=>e.click());await p.waitForFunction(()=>calls.post.length===1&&document.querySelector('[data-eg-total-qty]').textContent==='0');const posted=await p.evaluate(()=>calls.post[0].payload.basketItems);assert.deepEqual(posted,[{variationId:Number(first),quantity:3},...(other?[{variationId:Number(other),quantity:2}]:[])]);if(await m.locator('xpath=ancestor::div[contains(@class,"modal-cross")]').count()){
+    await p.waitForFunction(()=>O46Core.quickview.phase==='hidden');
+    // A subsequent layout check uses a newly opened and fully rendered article.
+    await p.evaluate(()=>O46Core.openQuickview(document.querySelector('[data-test-matrix-open]'), 0));
+    await p.waitForFunction(()=>O46Core.quickview.phase==='shown' && document.querySelector('[data-eg-size-matrix] .eg-row'));
+}
+await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+const active=await p.evaluate(()=>window.matrixActiveBeforeClose || window.readActiveRows());assert.equal(active.length,1);assert.equal(active[0].bg,'rgb(230, 241, 217)');assert.ok(active[0].bar.includes('inset'));assert.equal(active[0].border,'rgb(150, 150, 150)');assert.equal(active[0].before,'none');assert.equal(active[0].after,'none');assert.deepEqual(x.errors,[]);return {variants:rows.length,oneBatch:true,basketPost:posted,firstPaint:x.firstPaint};}
 async function layout(x,w,kind){const {p,m}=x;await p.setViewportSize({width:w,height:800});await p.waitForTimeout(25);return m.evaluate((e,kind)=>{const b=e.getBoundingClientRect(),head=e.querySelector('.eg-size-matrix-head'),rect=n=>n.getBoundingClientRect();return {width:b.width,viewport:innerWidth,body:document.body.scrollWidth,layout:getComputedStyle(e.querySelector('.eg-row')).gridTemplateAreas,headTop:getComputedStyle(head).top,headVisible:!!rect(head).width,labels:[...head.querySelectorAll('[data-eg-col]')].filter(c=>c.clientWidth&&rect(head).width).map(c=>{const f=c.querySelector('.eg-label-full'),short=c.classList.contains('eg-use-short-label'),shown=c.querySelector(short?'.eg-label-short':'.eg-label-full'),style=getComputedStyle(c),padding=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight),outer=parseFloat(style.width)+(style.boxSizing==='border-box'?0:padding+parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth)),scale=rect(c).width/outer;return {col:c.dataset.egCol,full:f.textContent,short,fullWidth:rect(f).width,available:(c.clientWidth-padding)*scale,shownWidth:rect(shown).width,text:shown.textContent,scale}}),heights:[...e.querySelectorAll('.eg-row')].map(r=>rect(r).height),bad:[...e.querySelectorAll('.eg-row')].flatMap(r=>[...r.querySelectorAll('[data-eg-col],input[data-eg-qty]')].filter(c=>c.scrollWidth>c.clientWidth+1||rect(c).right>b.right+1||rect(c).left<b.left-1).map(c=>({id:r.dataset.egVariationId,col:c.dataset.egCol||'input',width:rect(c).width,scroll:c.scrollWidth}))),hidden:[...e.querySelectorAll('[data-eg-ean],[data-eg-subtotal],input[data-eg-qty]')].filter(c=>!rect(c).width).length,close:kind==='quickview'?rect(document.querySelector('.close')).toJSON():null}},kind)}
 function verifyHeadings(v) {
  for(const label of v.labels){assert.equal(label.short,label.fullWidth>label.available+.25*label.scale,JSON.stringify(label));assert.ok(label.shownWidth<=label.available+.6*label.scale,JSON.stringify(label));}

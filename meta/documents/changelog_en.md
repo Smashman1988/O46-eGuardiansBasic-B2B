@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The basket amount and currency symbol are centred together below the icon. Desktop navigation stays in place while the session loads.
+- Narrow headers reserve space for longer totals and currency codes. The product-page wishlist fallback also handles a missing ID list under strict Twig.
+
+- The desktop header reserves space for the confirmed basket subtotal so the basket link stays in position when the amount appears.
+
 - Personal IO pages use NOINDEX. Cookie registration describes the seven-day newsletter dismissal. Idealo and Salenti preserve special characters, and the basket dataLayer reads items once.
 
 - The header waits for the confirmed basket. Matrix quantity checks reuse the selected row. Menus, previews, suggestions and recommendations reuse request data. Product markup omits placeholder dimensions and the artificial offer expiry.

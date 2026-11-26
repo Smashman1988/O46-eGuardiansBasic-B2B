@@ -177,6 +177,8 @@ if (strpos($headers['before'], 'data-eg-title="Currency"') !== false) {
         '<span class="header-quant-info' => '<span data-eg-basket-quantity class="header-quant-info',
     ]);
 }
+// The basket amount and currency now share one centred label.
+$headers['before'] = str_replace('class="d-sm-inline-block padding-l-10" v-basket-item-sum', 'class="d-sm-inline-block" v-basket-item-sum', $headers['before']);
 // The private/current basket is established by the browser. Apply only the two
 // retired numeric placeholders to the historical HTML expectation.
 $headers['before'] = preg_replace('~(data-eg-basket-quantity class="header-quant-info2?">)0</span>~', '$1</span>', $headers['before']);
