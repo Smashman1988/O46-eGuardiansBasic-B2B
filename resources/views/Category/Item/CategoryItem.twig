@@ -88,12 +88,12 @@
     {% if isQuickView %}
     {% if catDetails.description2 and currentPage < 2 %}
         <div class="cat-description2">
-            <h1 class="category-title center cat-title">{{ catDetails.name }} ({{ itemCountTotal }})</h1>
+            {% if not isSearch %}<h1 class="category-title center cat-title">{{ catDetails.name }} ({{ itemCountTotal }})</h1>{% endif %}
             {{ catDetails.description2 | raw }}<br>
         </div>
         {% else %}
         <div class="cat-description2">
-            <h1 class="category-title center cat-title">{{ catDetails.name }} ({{ itemCountTotal }})</h1>
+            {% if not isSearch %}<h1 class="category-title center cat-title">{{ catDetails.name }} ({{ itemCountTotal }})</h1>{% endif %}
         </div>
     {% endif %}
      {% endif %}
@@ -179,7 +179,7 @@
                 {% endmacro %}
  
 
-                {% set attributeMapsByItem = getCardAttributeMaps(itemList|default([])|map(item => item.data.variation.itemId)) %}
+                {% set attributeMapsByItem = getCardAttributeMaps(itemList|default([])|map(item => item.data.variation.itemId), true) %}
                 {% for item in itemList %}
                     <article class="post col-6 col-sm-6 col-md-3 col-lg-3 col-xl-2 col-xlg-2 col-xxlg-2">
                         {%- include 'GuardiansBasicB2B::Category.Item.Partials.CategoryListItem' with {

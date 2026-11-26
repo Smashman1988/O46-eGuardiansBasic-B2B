@@ -1,5 +1,22 @@
 # Release Notes for eGuardiansBasic B2B
 
+## Unreleased
+
+- Personal IO pages use NOINDEX. Cookie registration describes the seven-day newsletter dismissal. Idealo and Salenti preserve special characters, and the basket dataLayer reads items once.
+
+- The header waits for the confirmed basket. Matrix quantity checks reuse the selected row. Menus, previews, suggestions and recommendations reuse request data. Product markup omits placeholder dimensions and the artificial offer expiry.
+
+- Cacheable headers render a session-neutral basket badge. Brand tiles read their details once. The variant matrix updates changed subtotals and reuses formatted zero within a calculation.
+
+- Appended ShopBuilder listing pages resolve their canonical, title and browser history using the IO route template.
+
+- Category pagination registers lazy images only on newly appended cards. Variant matrix rows are inserted into the table together.
+
+- Product cards retain the first size group they display. The page head and basket preview reuse template and currency data. Repeated critical CSS declarations were removed. Search results display a single localized main heading.
+
+- Removed the retired football adviser, its facet lookup and its theme resources.
+- The page head resolves the B2B plugin resource path once per full page.
+
 ## Unreleased – Category pagination
 
 - Paginated ShopBuilder lists rendered by `getItemsFromCat()` load twelve items per full page. Existing widgets can keep their second argument. Teasers rendered by `getItemsFromCatSimple()` retain their own size.

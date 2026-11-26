@@ -73,8 +73,9 @@ $twig->addFunction(new \Twig\TwigFunction('getPartial', callback(function () { r
 $twig->addFunction(new \Twig\TwigFunction('trans', callback(function ($key) { return $key; })));
 $twig->addFunction(new \Twig\TwigFunction('getAttributesWithImages', [$ext,'getAttributesWithImages']));
 $batch = false;
-$twig->addFunction(new \Twig\TwigFunction('getCardAttributeMaps', callback(function ($ids) use ($ext,&$batch) {
-    return $batch ? $ext->getCardAttributeMaps($ids) : [];
+$twig->addFunction(new \Twig\TwigFunction('getCardAttributeMaps', callback(function ($ids, $firstBoxOnly = false) use ($ext,&$batch) {
+    check($firstBoxOnly, 'Card templates must request the first box');
+    return $batch ? $ext->getCardAttributeMaps($ids, $firstBoxOnly) : [];
 })));
 $twig->addFilter(new \Twig\TwigFilter('itemURL', callback(function ($data) { return '/product/'.($data['variation']['itemId'] ?? ''); })));
 $twig->addFilter(new \Twig\TwigFilter('itemName', callback(function ($data) { return 'Product '.($data['variation']['itemId'] ?? ''); })));

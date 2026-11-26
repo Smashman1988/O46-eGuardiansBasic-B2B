@@ -11,7 +11,6 @@ use Plenty\Modules\Feedback\Contracts\FeedbackRepositoryContract;
 use Plenty\Modules\Feedback\Contracts\FeedbackAverageRepositoryContract;
 use Plenty\Modules\Webshop\ItemSearch\SearchPresets\CategoryItems;
 use Plenty\Modules\Webshop\ItemSearch\SearchPresets\Facets;
-use Plenty\Modules\Webshop\ItemSearch\SearchPresets\SearchItems;
 use Plenty\Modules\Webshop\ItemSearch\Services\ItemSearchService;
 use Plenty\Modules\Webshop\ItemSearch\SearchPresets\CrossSellingItems;
 use IO\Services\BasketService;
@@ -60,7 +59,6 @@ class Base_Extension extends Twig_Extension
             $this->factory->createSimpleFunction('getImageAttributeList', [$this, 'getImageAttributeList']),
             $this->factory->createSimpleFunction('getFeedbackItemList', [$this, 'getFeedbackItemList']),
             $this->factory->createSimpleFunction('getListFeedbackAverages', [$this, 'getListFeedbackAverages']),
-            $this->factory->createSimpleFunction('getFacetsFromCat', [$this, 'getFacetsFromCat']),
             $this->factory->createSimpleFunction('getFacetView', [$this, 'getFacetView']),
             $this->factory->createSimpleFunction('sortCatByKey', [$this, 'sortCatByKey']),
             $this->factory->createSimpleFunction('getCrossSeller', [$this, 'getCrossSeller']),
@@ -152,7 +150,7 @@ class Base_Extension extends Twig_Extension
         return VariationAttributeMap::getSearchFactory(['itemId' => $itemId, 'afterKey' => null]);
     }
 
-    public function getCardAttributeMaps(array $itemIds): array
+    public function getCardAttributeMaps(array $itemIds, bool $firstBoxOnly = false): array
     {
         $mapsByItem = [];
         // Attribute maps can include documents and images. Keep only the attributes
@@ -168,11 +166,29 @@ class Base_Extension extends Twig_Extension
                 if (!isset($results[$key])) {
                     throw pluginApp(\UnexpectedValueException::class, ['message' => 'Missing card attribute result for ' . $id]);
                 }
-                $mapsByItem[$id] = ['attributes' => $results[$key]['attributes'] ?? []];
+                $attributes = $results[$key]['attributes'] ?? [];
+                if ($firstBoxOnly && is_array($attributes)) {
+                    $attributes = $this->firstCardBox($attributes);
+                }
+                $mapsByItem[$id] = ['attributes' => $attributes];
             }
             unset($results);
         }
         return $mapsByItem;
+    }
+
+    private function firstCardBox(array $attributes): array
+    {
+        foreach ($attributes as $attribute) {
+            // Let the template resolve object-backed platform values as before.
+            if (!is_array($attribute) || (isset($attribute['type']) && !is_string($attribute['type']))) {
+                return $attributes;
+            }
+            if (($attribute['type'] ?? null) === 'box') {
+                return [$attribute];
+            }
+        }
+        return [];
     }
 
     public function getImageAttributeList($itemId,$attributeNameMap)
@@ -191,6 +207,7 @@ class Base_Extension extends Twig_Extension
         $attributeImageList = $authHelper->processUnguarded(
             function () use ($AttributeValueImageRepositoryContract, $itemId, $attributeNameMap, $ItemImageRepositoryContract) {
                 $associativeArray = array();
+                $imagesById = [];
 
                 foreach ($attributeNameMap as $attrGroupKey => $attrGroupValue){
                     $attrValuesWithImages = array();
@@ -206,7 +223,11 @@ class Base_Extension extends Twig_Extension
                         if(sizeof($attributeValueImages) > 0){
                             foreach ($attributeValueImages as $attributeValueImage) {
                                 if($attributeValueImage["imageId"]!=null){
-                                    $attrValuesWithImages[$attrKey] = $ItemImageRepositoryContract->show($attributeValueImage["imageId"]);
+                                    $imageId = $attributeValueImage["imageId"];
+                                    if (!array_key_exists($imageId, $imagesById)) {
+                                        $imagesById[$imageId] = $ItemImageRepositoryContract->show($imageId);
+                                    }
+                                    $attrValuesWithImages[$attrKey] = $imagesById[$imageId];
                                 }else{
                                     $attrValuesWithImages[$attrKey] = "";
                                 }
@@ -260,28 +281,6 @@ class Base_Extension extends Twig_Extension
         }
 
         return $feedbacksReturn;
-    }
-
-    public function getFacetsFromCat($categoryId)
-    {
-        $itemListOptions = [
-            'page'          => 1,
-            'itemsPerPage'  => 0,
-            'sorting'       => '',
-            'facets'        => '',
-            'categoryId'    => 18,
-            'priceMin'      => '0',
-            'priceMax'      => '1000'
-        ];
-        $searchParams = [
-            'facets'   => Facets::getSearchFactory( $itemListOptions ),
-            'itemList' => $categoryId > 0 ? CategoryItems::getSearchFactory( $itemListOptions ) : SearchItems::getSearchFactory( $itemListOptions )
-        ];
-        /** @var ItemSearchService $itemSearchService */
-        $itemSearchService = pluginApp( ItemSearchService::class );
-        $response = $itemSearchService->getResults($searchParams);
-
-        return $response;
     }
 
     /** Kept for stored Twig callers. Its result is always the current basket. */

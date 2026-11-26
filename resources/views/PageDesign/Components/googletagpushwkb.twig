@@ -1,11 +1,9 @@
 {% set basketItems = services.basket.getBasketItemsForTemplate() %}
 {% set itemListComma = "" %}
-        {% for basketItems in services.basket.getBasketItemsForTemplate() %}
-            {% set itemListComma = itemListComma~basketItems.variationId %}
-            {% set itemListPipe = itemListPipe~basketItems.variationId %}
+        {% for basketItem in basketItems %}
+            {% set itemListComma = itemListComma~basketItem.variationId %}
             {% if not loop.last %}
                 {% set itemListComma = itemListComma~"," %}
-                {% set itemListPipe = itemListPipe~"|" %}
             {% endif %}
         {% endfor %}    
 <script>

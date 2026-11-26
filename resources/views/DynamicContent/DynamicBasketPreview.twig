@@ -1,12 +1,10 @@
 {% set basketItems = services.basket.getBasketItemsForTemplate() %}
-{% set basketData = services.basket.getBasketForTemplate() %}
-{% set lieferland = basketData.shippingCountryId %}
-{% set isCheckout = false %}
-{% if services.template.getCurrentTemplate() == "tpl.login" or services.template.getCurrentTemplate() == "tpl.checkout" %}
-    {% set isCheckout = true %}
-{% endif %}
-{% set currencycheck = services.checkout.getCurrencyData.name %}
 {% if basketItems | length > 0 %}
+    {% set basketData = services.basket.getBasketForTemplate() %}
+    {% set lieferland = basketData.shippingCountryId %}
+    {% set previewCurrency = services.checkout.getCurrencyData() %}
+    {% set currencycheck = previewCurrency.name %}
+    {% set rrpLabel = trans("GuardiansBasicB2B::Template.statt") %}
     <div class="basket-prev-wrap">
         <div class="basket-preview-itemlist" data-eg-event="click" data-eg-target="[data-eg-deletefrombasket]">
             {% set rabattSum = 0 %}
@@ -30,10 +28,10 @@
                             {% endif %}
                             <div class="dsp-flex-f-14">
                             <div class="col-6 nopadding cat-rrp-price">
-                                <strong>{{ trans("GuardiansBasicB2B::Template.statt") }} <span class="line-trough">{{ basketItem.variation.data.prices.rrp.unitPrice.formatted }}*</span></strong>
+                                <strong>{{ rrpLabel }} <span class="line-trough">{{ basketItem.variation.data.prices.rrp.unitPrice.formatted }}*</span></strong>
                             </div>
                             <div class="col-6 nopadding outlet-green font-18 font-w600">                                 
-                                   <strong>{{ basketItem.price|number_format(2, ',','.') }} {{ services.checkout.getCurrencyData()['symbol'] }}</strong>
+                                   <strong>{{ basketItem.price|number_format(2, ',','.') }} {{ previewCurrency['symbol'] }}</strong>
                             </div>  
                             </div>                                                                  
                         </div>
@@ -52,14 +50,14 @@
                 <div class="row bold m-t-1">
                     <div class="col-6 outlet-green font-18 mt-auto mb-auto">{{ trans("GuardiansBasicB2B::Template.yourprice") }}</div>
                     <div class="col-6 text-right outlet-green font-18">
-                        {{ basketData.itemSum|number_format(2, ',','.') }} {{ services.checkout.getCurrencyData()['symbol'] }}
+                        {{ basketData.itemSum|number_format(2, ',','.') }} {{ previewCurrency['symbol'] }}
                     </div>
                 </div>
                   
                 <div class="row bold">
                     <div class="col-9 outlet-green font-18 font-w600"><a href="{{ services.category.getURLById(5548) }}" target="_blank"><u>{{ trans("GuardiansBasicB2B::Template.shipping") }}</u></a></div>
                     <div class="col-3 text-right outlet-green font-18 font-w600  mt-auto mb-auto">
-                        {{ basketData.shippingAmount }} {{ services.checkout.getCurrencyData()['symbol'] }}
+                        {{ basketData.shippingAmount }} {{ previewCurrency['symbol'] }}
                     </div>
                 </div>
                     {% if currencycheck=="EUR" %}
@@ -69,7 +67,7 @@
                         </div>
                      {% if basketData.itemSum<29 and lieferland==1  %}
                         <div class="vsk-frei vsku29info">
-                            {{ trans("GuardiansBasicB2B::Template.Orderforanadditional") }} {{ 29 - basketData.itemSum }} {{ services.checkout.getCurrencyData()['symbol'] }} {{ trans("GuardiansBasicB2B::Template.andwellgiveyou699") }} {{ services.checkout.getCurrencyData()['symbol'] }} {{ trans("GuardiansBasicB2B::Template.shippincostsThroughoutGermany") }}
+                            {{ trans("GuardiansBasicB2B::Template.Orderforanadditional") }} {{ 29 - basketData.itemSum }} {{ previewCurrency['symbol'] }} {{ trans("GuardiansBasicB2B::Template.andwellgiveyou699") }} {{ previewCurrency['symbol'] }} {{ trans("GuardiansBasicB2B::Template.shippincostsThroughoutGermany") }}
                         </div>
                     {% else %}
                         <div class="vsk-frei vsku29info">
@@ -83,7 +81,7 @@
                         <div class="mt-auto mb-auto f-size30">%
                         </div>
                        <div class="vsk-frei vsku29info">
-                           {{ trans("GuardiansBasicB2B::Template.Orderforanadditional") }} {{ 29 - basketData.itemSum  }} {{ services.checkout.getCurrencyData()['symbol'] }} {{ trans("GuardiansBasicB2B::Template.andwellgiveyou10") }}{{ services.checkout.getCurrencyData()['symbol'] }} {{ trans("GuardiansBasicB2B::Template.oftheshippingcostsoutsideofGermany") }}
+                           {{ trans("GuardiansBasicB2B::Template.Orderforanadditional") }} {{ 29 - basketData.itemSum  }} {{ previewCurrency['symbol'] }} {{ trans("GuardiansBasicB2B::Template.andwellgiveyou10") }}{{ previewCurrency['symbol'] }} {{ trans("GuardiansBasicB2B::Template.oftheshippingcostsoutsideofGermany") }}
                         </div>
                         </div>
                         {% endif %}

@@ -81,8 +81,37 @@ foreach(['de','en','fr','it','es'] as $lang)foreach(['category'=>'Category.Item.
             }, $card);
         }, $expectedHtml);
     }
+    // The historical fixture predates the compact pager (7cf1b0a). Its pagination
+    // partial is stubbed, so the new navigation landmark has no child links here.
+    if ($kind !== 'grid' && strpos($expectedHtml, 'class="scroller-status"') !== false) {
+        $doc = cardMarkupDocument($expectedHtml);
+        $xpath = new DOMXPath($doc);
+        $host = $xpath->query('//div[@class="scroller-status"]/parent::div')->item(0);
+        $anchor = $xpath->query('.//div[@class="eg-pagination"]', $host)->item(0);
+        listCheck($host->getAttribute('class') === 'col-12' && $anchor, 'Historical pager structure');
+        $host->setAttribute('class', 'col-12 category-paging-host');
+        $anchor->setAttribute('class', 'eg-pagination d-none d-lg-block');
+        $anchor->setAttribute('data-category-paging-anchor', '');
+        if ($kind === 'content') {
+            foreach (['menu' => 'o46-menu', 'filter' => 'o46-filter'] as $panel => $target) {
+                $button = $xpath->query('//button[@data-eg-param="html,'.$panel.'-open"]')->item(0);
+                listCheck($button !== null, 'Historical mobile opener '.$panel);
+                $button->setAttribute('aria-label', $f->dictionary[$panel === 'menu' ? 'categories' : 'openFilter']);
+                $button->setAttribute('aria-controls', $target);
+                $button->setAttribute('aria-expanded', 'false');
+            }
+        }
+        $nav = $host->appendChild($doc->createElement('nav'));
+        $nav->setAttribute('class', 'category-pager-footer');
+        $nav->setAttribute('data-category-pager', (string)$ctx['category']['id']);
+        $nav->setAttribute('aria-label', $f->dictionary['page']);
+        $expectedHtml = '';
+        foreach ($doc->getElementById('card-contract-root')->childNodes as $child) $expectedHtml .= $doc->saveHTML($child);
+    }
     listCheck(cardMarkupContract($expectedHtml,true)===cardMarkupContract(withoutCardResponsiveSources($result['after']['html'])),'Unexpected list markup difference '.$lang.'/'.$kind.'/'.$page.'/'.$scenario);
     $expectedCalls = $result['before']['calls'];
+    if ($kind !== 'grid' && strpos($expectedHtml, 'category-pager-footer') !== false) $expectedCalls['trans']++;
+    if ($kind === 'content') $expectedCalls['trans'] += 2; // Localized names on the two mobile openers.
     if ($kind === 'grid') $expectedCalls['trans'] -= 2; // No lookup of unused labels in the isolated grid.
     if ($kind !== 'grid') $expectedCalls['itemName']--; // Removed unrelated product title from the list-end link.
     if (($expectedCalls['itemName'] ?? null) === 0) unset($expectedCalls['itemName']);

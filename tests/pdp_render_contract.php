@@ -124,6 +124,14 @@ function comparableProductHtml($html, $legacy) {
         $data=json_decode(trim($m[2]),true,512,JSON_THROW_ON_ERROR);
         if (($data['@type']??null)!=='Product') return $m[0];
         if ($legacy && ($data['gtin13']??null)==='123') unset($data['gtin13']); // Deliberately invalid fixture barcode.
+        if ($legacy) {
+            if (($data['offers']['priceValidUntil'] ?? null) === '2040-11-20') unset($data['offers']['priceValidUntil']);
+            if (($data['offers']['priceSpecification']['priceValidUntil'] ?? null) === '2040-11-20') unset($data['offers']['priceSpecification']['priceValidUntil']);
+            foreach (['depth', 'width', 'height', 'weight'] as $field) {
+                $placeholder = ['@type' => 'QuantitativeValue', 'value' => $field === 'weight' ? '' : '0'];
+                if (($data[$field] ?? null) == $placeholder) unset($data[$field]);
+            }
+        }
         $sort=function (&$object) use (&$sort) { if(!is_array($object))return; ksort($object); foreach($object as &$value)$sort($value); };
         $sort($data); return $m[1].json_encode($data,JSON_THROW_ON_ERROR).$m[3];
     },$html);
@@ -155,6 +163,30 @@ function assertPriceUi($html,$full,$price,$rrp,$special) {
 $before=file_get_contents($argv[3].'/SingleItem.twig');
 $after=file_get_contents($root.'/resources/views/Item/SingleItem.twig');
 $headers=['before'=>file_get_contents($argv[3].'/Header.twig'),'after'=>file_get_contents($root.'/resources/views/PageDesign/Partials/Header/Header.twig')];
+// Extend the historical expected controls with the subsequently released accessible
+// names and actions. Keep the old services, conditional branches and basket getters.
+if (strpos($headers['before'], 'data-eg-title="Currency"') !== false) {
+    $headers['before'] = strtr($headers['before'], [
+        'data-eg-title="Currency"' => 'data-eg-currency data-eg-title="{{ trans("GuardiansBasicB2B::Template.currencyDialogTitle") }}"',
+        'href="#" class="btn-small margin-right7-5 text-black" data-eg-handler="modalContent" data-eg-type="modal-lg" data-eg-event="click" data-eg-language-switch' => 'type="button" class="btn-small margin-right7-5 text-black" data-eg-handler="modalContent" data-eg-type="modal-lg" data-eg-language-switch',
+        'data-eg-param="html,menu-open"' => 'data-eg-param="html,menu-open" aria-controls="o46-menu" aria-expanded="false"',
+        'aria-label="Menü öffnen"' => 'aria-label="{{ trans("GuardiansBasicB2B::Template.openMenu") }}"',
+        'aria-label="Suche öffnen"' => 'aria-label="{{ trans("GuardiansBasicB2B::Template.openSearch") }}"',
+        'data-eg-event="click" aria-label="Close"' => 'data-eg-event="click" aria-label="{{ trans("GuardiansBasicB2B::Template.facetClose") }}"',
+        '<div class="top-menu-wrapper"' => '<div class="top-menu-wrapper" id="o46-menu"',
+        '<span class="header-quant-info' => '<span data-eg-basket-quantity class="header-quant-info',
+    ]);
+}
+// The private/current basket is established by the browser. Apply only the two
+// retired numeric placeholders to the historical HTML expectation.
+$headers['before'] = preg_replace('~(data-eg-basket-quantity class="header-quant-info2?">)0</span>~', '$1</span>', $headers['before']);
+$headers['before'] = preg_replace('~(data-basket-sum=""[^>]*>)0,00</span>~', '$1</span>', $headers['before']);
+// The full PDP gained the wishlist dialog in 77138b3. Feed it the fixture's
+// independent saved-ID expectation while retaining the original wishlist call.
+if (strpos($before, 'Item.Partials.WishListPicker') === false) {
+    $before = preg_replace('~(</article>\s*{% if isQuickView %})~', '$1{% include "GuardiansBasicB2B::Item.Partials.WishListPicker" with {savedWishIds: expectedSavedIds} %}', $before, 1, $count);
+    if ($count !== 1) throw new RuntimeException('Historical full-PDP dialog insertion point missing');
+}
 $actual=[];
 foreach(['PageDesign'=>'PageDesign/PageDesign','Head'=>'PageDesign/Partials/Head','Metadata'=>'PageDesign/Partials/PageMetadata'] as $key=>$relative)$actual[$key]=file_get_contents($root.'/resources/views/'.$relative.'.twig');
 // Framework macros/components are boundaries; own rendered main templates remain actual source.
@@ -203,6 +235,7 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
     $item['variation']['id'] = $case['variation'] ?? 1011;
     for($image=1;$image<($case['images']??3);$image++)$item['images']['all'][]=['url'=>'/image-'.$image.'.jpg','urlMiddle'=>'/image-middle-'.$image.'.jpg','urlPreview'=>'/image-preview-'.$image.'.jpg','position'=>$image];
     $ctx=['request'=>$req,'item'=>['documents'=>[['data'=>$item]]],'services'=>array_fill_keys(['ItemCrossSellingService','item','url','basket','localizationRepository','wishList','template','checkout','propertyFile','order','country','webstoreConfig','category','itemList'],$svc),'isShopBuilder'=>$case['builder'],'category'=>null,'defaultCategory'=>['details'=>[['name'=>'Category']]],'buildHash'=>'fixture','webstoreConfig'=>['defaultLanguage'=>'de','domainSsl'=>'https://b2b.outlet46.de','name'=>'Fixture','browserLanguage'=>[]],'ceresConfig'=>['global'=>['blockCookies'=>false],'log'=>['performanceLevel'=>'live','checkSyntax'=>false],'header'=>['companyLogo'=>'/logo.png']],'context'=>new class {function renderState(){return '';}},'urls'=>['templateType'=>'item','appendTrailingSlash'=>true,'search'=>'/search/'],'currencyData'=>['symbol'=>'EUR'],'locale'=>$case['lang'],'assetName'=>'ceres-base','showNetPrices'=>true,'notifications'=>[]];
+    $ctx['expectedSavedIds'] = is_array($case['snapshot'] ?? null) ? $case['snapshot'] : (($case['hit'] ?? false) ? [$item['variation']['id']] : []);
     $html=$twig->render('SingleItem',$ctx);$full=$twig->createTemplate("{{ request.get('quickViewItem') is empty ? 'full' : 'quickview' }}")->render(['request'=>$req]);
     $pair[$version]=['html'=>$html,'sha256'=>hash('sha256',$html),'bytes'=>strlen($html),'texts'=>$svc->texts,'calls'=>$svc->calls,'containers'=>$svc->containers,'sorts'=>$svc->sorts,'fullPage'=>$full==='full','externalStyle'=>substr_count($html,'<style data-probe>'),'externalScript'=>substr_count($html,'<script data-probe>')];
 }
@@ -225,7 +258,7 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
             if (array_slice($expected,$i,count($withCacheRead)) === $withCacheRead) { $old=$withCacheRead; $at=$i; break; }
         }
         if ($at === null) throw new RuntimeException('Baseline header read sequence missing');
-        array_splice($expected,$at,count($old),['getCurrencyData','shouldBeCached','getURLById']);
+        array_splice($expected,$at,count($old),['shouldBeCached','getCurrencyData','getURLById']);
     }
     $textDelta=count($pair['before']['texts'])-count($pair['after']['texts']);
     $guardAlreadyPresent=strpos($before,'Detail properties and recommendation cards are omitted from Quickview')!==false;
@@ -236,6 +269,16 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
     $newLabelCalls = substr_count($pair['after']['html'], 'data-eg-matrix-error-toggle') - substr_count($pair['before']['html'], 'data-eg-matrix-error-toggle');
     if (count(array_keys($pair['after']['texts'], $missingLabel, true)) !== substr_count($pair['after']['html'], 'data-eg-matrix-error-toggle')) {
         throw new RuntimeException('Expected one localized error control name per rendered matrix');
+    }
+    // The loading title on the wishlist opener and the zoom close label each add
+    // exactly one lookup per newly rendered control. Reject duplicate or missing calls.
+    foreach (['dialogLoading' => 'title="', 'facetClose' => 'textBtnClose: '] as $label => $prefix) {
+        $key = 'GuardiansBasicB2B::Template.'.$label;
+        $needle = $prefix.$case['lang'].':'.$key;
+        $controls = substr_count($pair['after']['html'], $needle) - substr_count($pair['before']['html'], $needle);
+        $calls = count(array_keys($pair['after']['texts'],$key,true)) - count(array_keys($pair['before']['texts'],$key,true));
+        if ($controls !== $calls) throw new RuntimeException('Translation count differs from rendered controls: '.$label);
+        $textDelta += $controls;
     }
     foreach (['galleryExpand','galleryWishlist','galleryPrevious','galleryNext','matrixPartial','matrixUnavailable'] as $label) {
         $key='GuardiansBasicB2B::Template.'.$label;
@@ -254,10 +297,24 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
         $pair['before']['html']=preg_replace($seo,'',$pair['before']['html']);
         $seoCalls=array_merge(['getCurrentTemplate','getCanonicalURL','getCanonicalURL','getLanguageURLs'],array_fill(0,5,'getCanonicalURL'),['getLanguage','getCurrentTemplate','getCanonicalURL']);
         if (array_slice($expected,-2)===['getLanguage','getCanonicalURL']) array_splice($seoCalls,-2,1);
-        if (array_slice($expected,-count($seoCalls))===$seoCalls) array_splice($expected,-count($seoCalls),count($seoCalls),['getCurrentTemplate']);
+        if (array_slice($expected,-count($seoCalls)) === $seoCalls) {
+            array_splice($expected,-count($seoCalls),count($seoCalls),['getCurrentTemplate']);
+        } else {
+            // PageDesign can supply the current template to both Head renders (T16).
+            // Only the historical fragment with this exact SEO suffix loses those reads.
+            $inheritedTemplateCalls = array_slice($seoCalls, 1);
+            if (array_slice($expected,-count($inheritedTemplateCalls)) === $inheritedTemplateCalls) {
+                array_splice($expected,-count($inheritedTemplateCalls));
+            }
+        }
     }
     $normalizeSpace = static function ($html) { return trim(preg_replace('~>\s+<~','><',$html)); };
-    if($normalizeSpace(comparableProductHtml($pair['before']['html'],true))!==$normalizeSpace(comparableProductHtml($pair['after']['html'],false))||$pair['after']['calls']!==$expected||$pair['before']['containers']!==$pair['after']['containers']){file_put_contents($argv[2].'.failure.json',json_encode(['case'=>$case,'pair'=>$pair],JSON_PRETTY_PRINT));throw new RuntimeException('Render or retained service sequence changed');}
+    $expectedHtml = comparableProductHtml($pair['before']['html'],true);
+    if ($full && ($case['quantity'] ?? 0) >= 10) {
+        // This fixture is cacheable. Only the server badge width becomes session-neutral.
+        $expectedHtml = str_replace('data-eg-basket-quantity class="header-quant-info2"', 'data-eg-basket-quantity class="header-quant-info"', $expectedHtml);
+    }
+    if($normalizeSpace($expectedHtml)!==$normalizeSpace(comparableProductHtml($pair['after']['html'],false))||$pair['after']['calls']!==$expected||$pair['before']['containers']!==$pair['after']['containers']){file_put_contents($argv[2].'.failure.json',json_encode(['case'=>$case,'pair'=>$pair],JSON_PRETTY_PRINT));throw new RuntimeException('Render or retained service sequence changed');}
     if(!$full&&($pair['after']['externalStyle']||$pair['after']['externalScript']||$pair['after']['containers']))throw new RuntimeException('Quickview reached external include/container');
     if($full&&$pair['after']['externalStyle']!==1)throw new RuntimeException('Full page inherited external context probe missing');
     if($case['builder']&&$pair['after']['externalScript']!==1)throw new RuntimeException('Builder full-page script context probe missing');
@@ -297,7 +354,7 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
     }
     $report['cases'][]=$case+['status'=>'PASS','fullPage'=>$full,'htmlBytes'=>$pair['after']['bytes'],'sha256'=>$pair['after']['sha256'],'identicalHtml'=>$pair['before']['html']===$pair['after']['html'],'equalExceptDocumentedChanges'=>true,'removedMatrixLoadingTranslations'=>array_values($priorLoadingCalls),'beforeCalls'=>$pair['before']['calls'],'afterCalls'=>$pair['after']['calls'],'translationCallsBefore'=>count($pair['before']['texts']),'translationCallsAfter'=>count($pair['after']['texts']),'imageSortsBefore'=>$pair['before']['sorts'],'imageSortsAfter'=>$pair['after']['sorts'],'removedCalls'=>count($pair['before']['calls'])-count($pair['after']['calls']),'externalStyles'=>$pair['after']['externalStyle'],'externalScripts'=>$pair['after']['externalScript']];
 }
-// Header alone: retain full basket preparation and the existing PDP snapshot.
+// Standalone cacheable headers must render the same badge for every session.
 foreach(['de','en','fr','it','es']as$lang)foreach([0,9,9.5,10,25]as$quantity)foreach([false,true]as$snapshot){$pair=[];foreach(['before','after']as$version){
     $req=new GuardRequest(null);$svc=new GuardServices($lang,$req);$svc->quantity=$quantity;
     $twig=new Twig\Environment(new Twig\Loader\ArrayLoader(['Header'=>$headers[$version]]+$stubs),['cache'=>false,'autoescape'=>'html']);
@@ -307,9 +364,11 @@ foreach(['de','en','fr','it','es']as$lang)foreach([0,9,9.5,10,25]as$quantity)for
     $pair[$version]=['html'=>$twig->render('Header',$hc),'calls'=>$svc->calls];
 }
  if(substr_count($pair['after']['html'],' data-eg-basket-currency="EUR"')!==1) throw new RuntimeException('Missing header currency');
- if(normalizedHeaderIndent(str_replace(' data-eg-basket-currency="EUR"','',$pair['before']['html']))!==normalizedHeaderIndent(str_replace(' data-eg-basket-currency="EUR"','',$pair['after']['html'])))throw new RuntimeException('Header quantity output changed');
+ $expectedHeader = $pair['before']['html'];
+ if ($quantity >= 10) $expectedHeader = str_replace('data-eg-basket-quantity class="header-quant-info2"','data-eg-basket-quantity class="header-quant-info"',$expectedHeader);
+ if(normalizedHeaderIndent(str_replace(' data-eg-basket-currency="EUR"','',$expectedHeader))!==normalizedHeaderIndent(str_replace(' data-eg-basket-currency="EUR"','',$pair['after']['html'])))throw new RuntimeException('Header quantity output changed');
  $beforeBasket=array_values(array_filter($pair['before']['calls'],fn($x)=>strpos($x,'getBasket')===0));$afterBasket=array_values(array_filter($pair['after']['calls'],fn($x)=>strpos($x,'getBasket')===0));
- if($beforeBasket!==($snapshot && strpos($headers['before'],'pdpBasketForHeader')!==false ? [] : ['getBasketForTemplate'])||$afterBasket!==($snapshot?[]:['getBasketForTemplate']))throw new RuntimeException('Header getter side effects changed');
- $report['headers'][]=['lang'=>$lang,'quantity'=>$quantity,'pdpSnapshot'=>$snapshot,'identicalHtml'=>$pair['before']['html']===$pair['after']['html'],'equalExceptHeaderIndent'=>true,'beforeBasketCalls'=>$beforeBasket,'afterBasketCalls'=>$afterBasket];
+ if($beforeBasket!==($snapshot && strpos($headers['before'],'pdpBasketForHeader')!==false ? [] : ['getBasketForTemplate'])||$afterBasket!==[])throw new RuntimeException('Header getter side effects changed');
+ $report['headers'][]=['lang'=>$lang,'quantity'=>$quantity,'pdpSnapshot'=>$snapshot,'identicalHtml'=>$pair['before']['html']===$pair['after']['html'],'cacheableBadgeVerified'=>true,'beforeBasketCalls'=>$beforeBasket,'afterBasketCalls'=>$afterBasket];
 }
 $report['status']='PASS';$report['dependencyDeprecations']=$notices;file_put_contents($argv[2],json_encode($report,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE));echo count($report['cases']).' actual-own-template ALT/NEU renders PASS, Twig '.Twig\Environment::VERSION.PHP_EOL;

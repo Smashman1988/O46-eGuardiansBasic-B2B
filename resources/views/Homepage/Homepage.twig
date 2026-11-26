@@ -146,7 +146,7 @@
                     <div class="col-12">
                         <div class="home-slider-items" role="region" aria-labelledby="home-products-title" tabindex="0">
                         {% set tagListAttributeMaps = (cardAttributeMap ?? null) is null
-                            ? getCardAttributeMaps(itemListHomeTopSell|default([])|map(item => item.data.variation.itemId))
+                            ? getCardAttributeMaps(itemListHomeTopSell|default([])|map(item => item.data.variation.itemId), true)
                             : [] %}
                         {%- for item in itemListHomeTopSell %}
                             <div class="col-12">

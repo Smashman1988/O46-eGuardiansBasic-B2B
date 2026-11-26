@@ -100,6 +100,10 @@ $item = ['variation'=>['id'=>15], 'texts'=>['name1'=>'A & B "Edition"', 'shortDe
 foreach ([true,false] as $hasPrice) {
     $unitPrice = $hasPrice ? 4.99 : 'N / A';
     $item['prices']['default']['unitPrice']['value'] = $unitPrice;
+    $item['variation']['lengthMM'] = $hasPrice ? 120 : 0;
+    $item['variation']['heightMM'] = $hasPrice ? 45 : -2;
+    $item['variation']['widthMM'] = $hasPrice ? 18 : '';
+    $item['variation']['weightG'] = $hasPrice ? 300 : 'missing';
     $json = $productSchema->render(['itemData'=>$item,'item'=>['documents'=>[['data'=>$item]]],
         'unitPriceValue'=>$unitPrice,'hasUnitPrice'=>$hasPrice,'pricePattern'=>'/^[0-9]+([.][0-9]+)?$/D',
         'defaultCategory'=>['details'=>[['name'=>$category]]]]);
@@ -107,6 +111,11 @@ foreach ([true,false] as $hasPrice) {
     $product = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
     checkTemplate($product['name'] === $item['texts']['name1'] && $product['category'] === $category
         && $product['disambiguatingDescription'] === $message, 'Catalog data must round-trip');
+    checkTemplate(!isset($product['offers']['priceValidUntil']) && !isset($product['offers']['priceSpecification']['priceValidUntil']), 'Unexpected price expiry');
+    foreach (['depth'=>120, 'height'=>45, 'width'=>18, 'weight'=>300] as $key=>$value) {
+        $expected = ['@type'=>'QuantitativeValue', 'value'=>$value, 'unitCode'=>$key === 'weight' ? 'GRM' : 'MMT'];
+        checkTemplate($hasPrice ? ($product[$key] ?? null) === $expected : !isset($product[$key]), 'Unexpected product measurement '.$key);
+    }
     checkTemplate($product['gtin13'] === '0123456789012', 'An internal barcode was published as a GTIN-13');
     checkTemplate($hasPrice ? $product['offers']['price'] === '4.99' : !isset($product['offers']['price']), 'Product schema default price');
     checkTemplate($product['offers']['priceSpecification']['price'] === '1.25', 'Valid base price changed');

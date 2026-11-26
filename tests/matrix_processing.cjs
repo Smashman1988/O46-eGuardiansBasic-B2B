@@ -54,7 +54,7 @@ async function run(browser, directory, min, baseline) {
         let index = 0;
         for (const language of ['de', 'en', 'fr', 'it', 'es']) {
             for (const mode of ['none', 'size', 'color', 'size_color']) {
-                for (const count of [0, 1, 60, 312]) {
+                for (const count of [0, 1, 12, 24, 50, 60, 100, 128, 312]) {
                     const probe = await page.evaluate(({ language, mode, count, index }) => {
                         document.documentElement.lang = language;
                         const offset = 100000 + index * 1000;
@@ -137,5 +137,5 @@ async function run(browser, directory, min, baseline) {
     } finally { await browser.close(); }
     report.status = 'PASS';
     if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify(report, null, 2));
-    console.log('160 matrix cases PASS, 0/1/60/312 variants, DE/EN/FR/IT/ES, source/min' + (before ? '; old/new full row DOM identical' : ''));
+    console.log(report.variants.reduce((total, variant) => total + variant.cases.length, 0) + ' matrix cases PASS, 0/1/12/24/50/60/100/128/312 variants, DE/EN/FR/IT/ES, source/min' + (before ? '; old/new full row DOM identical' : ''));
 })().catch(error => { console.error(error); process.exitCode = 1; });

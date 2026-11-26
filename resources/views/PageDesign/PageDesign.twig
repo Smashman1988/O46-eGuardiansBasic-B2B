@@ -39,6 +39,15 @@
 {% set vuejs = [5482, 5041, 5484,5171] %}
 {% set wkbkasse = [5484] %}
 {% set currentTemplate = services.template.getCurrentTemplate() %}
+{% set privateRoutes = ['basket', 'checkout', 'login', 'register', 'my-account', 'wish-list', 'confirmation'] %}
+{% set forceNoIndex = forceNoIndex|default(false) or (currentTemplate starts with 'tpl.' and currentTemplate|slice(4) in privateRoutes) %}
+{% if currentTemplate == 'tpl.category.content' and category.id|default(0) > 0 and not forceNoIndex %}
+    {% for route in privateRoutes %}
+        {% if not forceNoIndex and (('category-' ~ route) in bodyClasses|default([]) or category.id == config('IO.routing.category_' ~ route)) %}
+            {% set forceNoIndex = true %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
 {# IO renders its linked basket category as tpl.category.content; the link is merchant-configurable. #}
 {% set isBasketCategory = currentTemplate == 'tpl.category.content' and (bodyClasses is defined
     ? 'category-basket' in bodyClasses
@@ -92,7 +101,7 @@
 {# spaceless #}
 {% endif %}
 {# Render-scoped SEO data; preparation runs after widget/component registration. #}
-{% set seoPage = createSeoPage(services.template.getCurrentTemplate(), pageMax is defined ? pageMax : null, currentPage is defined ? currentPage : null, itemCountTotal is defined ? itemCountTotal : null) %}
+{% set seoPage = createSeoPage(currentTemplate is defined ? currentTemplate : services.template.getCurrentTemplate(), pageMax is defined ? pageMax : null, currentPage is defined ? currentPage : null, itemCountTotal is defined ? itemCountTotal : null) %}
 {% block PrepareSeoContent %}{% endblock %}
 <!DOCTYPE html>
 <html lang="{{ lang }}" prefix="og: http://ogp.me/ns#"{% if isQuickView and not publicLogoutPage %} data-eg-logout-home="{{ urls.home|default('/') }}"{% if services.customer.getContactId() > 0 %} data-eg-private-member{% endif %}{% endif %}>
@@ -500,18 +509,18 @@
             {% elseif currentTemplate in vuePages|keys or category.id in nojs %}
             {% elseif rendersItemGrid is defined and not rendersItemGrid %}
             {% elseif category.id or isSearch %}
-                {% set themePageScript = 'cat.min.js?v=11' %}
+                {% set themePageScript = 'cat.min.js?v=12' %}
             {% elseif isItem %}
-                {% set themePageScript = 'item.min.js?v=15' %}
+                {% set themePageScript = 'item.min.js?v=18' %}
                 {% set matrixInPageScript = true %}
             {% endif %}
             {% if themeNeedsJquery %}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/jquery-3.7.1.min.js?v=1"></script>
             {% endif %}
-            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=31" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=6" defer></script>
+            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=31" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=9" defer></script>
             {% if isItem and not matrixInPageScript %}
                 {# A PDP routed to another page bundle still needs the matrix before it. #}
-                <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=6" data-eg-matrix defer></script>
+                <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=9" data-eg-matrix defer></script>
             {% endif %}
             <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/{{ themePageScript }}"{% if not themeNeedsJquery %} data-eg-vue-logout{% endif %}{% if matrixInPageScript %} data-eg-matrix{% endif %} defer></script>
             {% if isItem %}

@@ -106,7 +106,7 @@
         {% block schemaOrg %}
             {% set offer = {
                 '@type': 'Offer', 'priceCurrency': itemData.prices.default.currency ~ '',
-                'priceValidUntil': '2040-11-20', 'url': detailurl ~ '',
+                'url': detailurl ~ '',
                 'availability': itemData.variation.availability.mappedAvailability ~ '',
                 'itemCondition': conditionOfItem ~ '', 'serialNumber': itemData.variation.number ~ ''
             } %}
@@ -117,7 +117,7 @@
             {% if itemData.prices.default.baseLot > 0 and basePrice matches pricePattern %}
                 {% set offer = offer|merge({'priceSpecification': {
                     '@type': 'UnitPriceSpecification', 'price': basePrice|number_format(2, '.', ''),
-                    'priceCurrency': offer.priceCurrency, 'priceValidUntil': offer.priceValidUntil,
+                    'priceCurrency': offer.priceCurrency,
                     'referenceQuantity': {'@type': 'QuantitativeValue', 'value': itemData.prices.default.baseLot ~ '',
                         'unitCode': itemData.prices.default.baseUnit ~ ''}
                 }}) %}
@@ -133,12 +133,16 @@
                 'disambiguatingDescription': itemData.texts.shortDescription ~ '',
                 'brand': {'@type': 'Brand', 'name': itemData.item.manufacturer.externalName ~ ''},
                 'manufacturer': {'@type': 'Organization', 'name': itemData.item.manufacturer.externalName ~ ''},
-                'sku': itemData.variation.number ~ '', 'offers': offer,
-                'depth': {'@type': 'QuantitativeValue', 'value': '0'},
-                'width': {'@type': 'QuantitativeValue', 'value': '0'},
-                'height': {'@type': 'QuantitativeValue', 'value': '0'},
-                'weight': {'@type': 'QuantitativeValue', 'value': itemData.variation.weightG ~ ''}
+                'sku': itemData.variation.number ~ '', 'offers': offer
             } %}
+            {% for dimension, value in {'depth': itemData.variation.lengthMM|default(0), 'width': itemData.variation.widthMM|default(0), 'height': itemData.variation.heightMM|default(0)} %}
+                {% if value matches pricePattern and value > 0 %}
+                    {% set product = product|merge({(dimension): {'@type': 'QuantitativeValue', 'value': value, 'unitCode': 'MMT'}}) %}
+                {% endif %}
+            {% endfor %}
+            {% if itemData.variation.weightG matches pricePattern and itemData.variation.weightG > 0 %}
+                {% set product = product|merge({'weight': {'@type': 'QuantitativeValue', 'value': itemData.variation.weightG, 'unitCode': 'GRM'}}) %}
+            {% endif %}
             {% set untypedGtin = '' %}
             {% for barcode in itemData.barcodes|default([]) %}
                 {% set type = barcode.type|default(barcode.barcodeType|default(''))|trim|upper %}
@@ -611,26 +615,22 @@
             {% set count = 0 %}
 
             {% for cross in allCrossSimiliar %}
-                {% if cross.data.item.id is defined and cross.data.item.id != currentItemId %}
+                {% if count < 4 and cross.data.item.id is defined and cross.data.item.id != currentItemId %}
                     {% set crossSimiliar = crossSimiliar | merge([cross]) %}
                     {% set count = count + 1 %}
                 {% endif %}
-                {% if count >= 4 %}
-                {% endif %}
             {% endfor %}
 
-            {% set crossSimiliar = crossSimiliar | slice(0, 4) %}
             {% if crossSimiliar|length > 0 %}
                 <div class="home-slider-title col-12">
-                    {% set catURL = services.url.getCategoryURL(currentcatId).toAbsoluteUrl(false) %}
-                    {% set catURLint = services.url.getCategoryURL(currentcatId).toAbsoluteUrl(true) %}
-                    <a href="{{ lang == 'de' ? catURL : catURLint }}?sorting=item.feedbackDecimal_desc">
+                    {% set catURL = services.url.getCategoryURL(currentcatId).toAbsoluteUrl(lang != 'de') %}
+                    <a href="{{ catURL }}?sorting=item.feedbackDecimal_desc">
                         <span>{{ trans("GuardiansBasicB2B::Template.moreinterestingarticles") }}</span>
                     </a>
                 </div>
                 <div class="col-12">
                     <div class="category-product-list row disp-flexi">
-                        {% set crossAttributeMapsByItem = getCardAttributeMaps(crossSimiliar|map(item => item.data.variation.itemId)) %}
+                        {% set crossAttributeMapsByItem = getCardAttributeMaps(crossSimiliar|map(item => item.data.variation.itemId), true) %}
                         {% for itemCross in crossSimiliar %}
                             <div class="col-6 col-sm-6 col-md-3 col-lg-3 col-xl-3 col-xlg-3 col-xxlg-3">
                                 {% include "GuardiansBasicB2B::Category.Item.Partials.CategoryListItem" with {

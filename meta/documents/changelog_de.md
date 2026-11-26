@@ -1,5 +1,22 @@
 # Release Notes für eGuardiansBasic B2B
 
+## Unveröffentlicht
+
+- Persönliche IO-Seiten erhalten NOINDEX. Der Newsletter-Schließcookie ist mit sieben Tagen erfasst. Idealo und Salenti serialisieren Sonderzeichen korrekt. Der Warenkorb-dataLayer liest die Positionen einmal.
+
+- Menge und Summe im Header warten auf den bestätigten Warenkorb. Die Variantenmatrix liest jede ausgewählte Zeile bei der Mengenbegrenzung einmal. Menü, Vorschau, Suchvorschläge und Empfehlungen verwenden vorhandene Daten. Produktdaten enthalten nur belegte Maße und kein fiktives Preisablaufdatum.
+
+- Cachebare Header rendern das Warenkorbsymbol sitzungsneutral. Markenkacheln lesen ihre Details einmal. Die Variantenmatrix aktualisiert geänderte Zwischensummen und verwendet die Nullformatierung innerhalb einer Berechnung erneut.
+
+- Nachgeladene ShopBuilder-Listenseiten bestimmen Canonical, Seitentitel und Browser-Historie anhand des von IO aufgelösten Seitentyps.
+
+- Beim Nachladen von Kategorien werden Bilder nur auf den neu angehängten Karten registriert. Alle Zeilen einer Variantenmatrix werden gemeinsam in die Tabelle eingefügt.
+
+- Produktkarten halten nur die erste benötigte Größenbox vor. Kopfbereich und Warenkorbvorschau verwenden bereits ermittelte Template- und Währungsdaten. Doppelte Deklarationen im kritischen CSS wurden bereinigt. Suchergebnisse zeigen eine lokalisierte Hauptüberschrift.
+
+- Der ausgemusterte Ballberater samt zugehöriger Facettensuche und Theme-Ressourcen wurde entfernt.
+- Der Seitenkopf löst den B2B-Pluginpfad für seine Ressourcen einmal je vollständiger Seite auf.
+
 ## Unreleased – Seitenauswahl in Kategorien
 
 - Paginierte ShopBuilder-Listen aus `getItemsFromCat()` laden zwölf Artikel pro voller Seite. Bestehende Widget-Aufrufe können ihren zweiten Parameter beibehalten. Teaser aus `getItemsFromCatSimple()` verwenden weiterhin ihre eigene Größe.

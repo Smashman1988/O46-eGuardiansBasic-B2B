@@ -1075,13 +1075,8 @@ O46Core.matrix = function () {
     return null;
   }
 
-  function setQtyByVariationId(matrix, variationId, qty) {
-    if (!matrix) return;
-
+  function setRowQty(row, qty) {
     try {
-      var row = matrix.querySelector('.eg-row[data-eg-variation-id="' + String(variationId) + '"]');
-      if (!row) return;
-
       var qtyEl = row._egQtyEl || (row._egQtyEl = row.querySelector("[data-eg-qty]"));
       if (!qtyEl) return;
 
@@ -1140,7 +1135,7 @@ O46Core.matrix = function () {
 
       if (allowed <= 0) {
         blocked++;
-        setQtyByVariationId(matrix, vid, 0);
+        setRowQty(row, 0);
         it.quantity = 0;
         continue;
       }
@@ -1151,7 +1146,7 @@ O46Core.matrix = function () {
       }
 
       it.quantity = want;
-      setQtyByVariationId(matrix, vid, want);
+      setRowQty(row, want);
 
       out.push({
         variationId: vid,
@@ -1181,7 +1176,8 @@ O46Core.matrix = function () {
 
     limit = capStockNumber(limit);
 
-    qtyEl.max = String(limit);
+    var max = String(limit);
+    if (qtyEl.max !== max) qtyEl.max = max;
 
     var rawVal = (qtyEl.value == null) ? "" : String(qtyEl.value);
     var cleaned = rawVal.replace(/[^\d]/g, "");
@@ -1220,6 +1216,7 @@ O46Core.matrix = function () {
     maybeRefreshCurrencySymbol();
     var totalQty = 0;
     var totalSum = 0;
+    var formattedZero;
 
     var rows = matrix.querySelectorAll(".eg-row");
 
@@ -1238,7 +1235,12 @@ O46Core.matrix = function () {
       var sub = q * pv;
 
       var subEl = row._egSubEl || (row._egSubEl = row.querySelector("[data-eg-subtotal]"));
-      if (subEl) subEl.textContent = formatEuro(sub);
+      if (subEl) {
+        var positiveZero = Object.is(sub, 0);
+        if (positiveZero && formattedZero === undefined) formattedZero = formatEuro(sub);
+        var subtotal = positiveZero ? formattedZero : formatEuro(sub);
+        if (subEl.textContent !== subtotal) subEl.textContent = subtotal;
+      }
 
       totalQty += q;
       totalSum += sub;
@@ -1247,8 +1249,11 @@ O46Core.matrix = function () {
     var tq = matrix.querySelector("[data-eg-total-qty]");
     var ts = matrix.querySelector("[data-eg-total-sum]");
 
-    if (tq) tq.textContent = String(totalQty);
-    if (ts) ts.textContent = formatEuro(totalSum);
+    if (tq && tq.textContent !== String(totalQty)) tq.textContent = String(totalQty);
+    if (ts) {
+      var total = formatEuro(totalSum);
+      if (ts.textContent !== total) ts.textContent = total;
+    }
   }
 
   // === BASKET UI ===
@@ -1786,6 +1791,7 @@ O46Core.matrix = function () {
       if (heading) columnLabels[key] = heading.getAttribute("data-eg-label") || heading.textContent.trim();
     });
 
+    var fragment = document.createDocumentFragment();
     items.forEach(function (it) {
       var r;
 
@@ -1801,7 +1807,7 @@ O46Core.matrix = function () {
 
       r.setAttribute("data-eg-variation-id", it.variationId);
 
-      body.appendChild(r);
+      fragment.appendChild(r);
 
       r._egStockEl = r.querySelector("[data-eg-stock]");
       r._egPriceEl = r.querySelector("[data-eg-price]");
@@ -1812,6 +1818,7 @@ O46Core.matrix = function () {
       rows.push(r);
     });
 
+    body.appendChild(fragment);
     return rows;
   }
 

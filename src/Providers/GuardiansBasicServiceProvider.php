@@ -41,6 +41,20 @@ class GuardiansBasicServiceProvider extends ServiceProvider
             ]
         );
         $consentRepository->registerConsent(
+            'B2B Newsletter',
+            'B2B Newsletter',
+            [
+                'description' => 'GuardiansBasicB2B::Template.newsletterCookiePurpose',
+                'provider' => 'Outlet46.de GmbH',
+                'lifespan' => 'GuardiansBasicB2B::Template.newsletterCookieLifespan',
+                'policyUrl' => 'https://b2b.outlet46.de/datenschutz/',
+                'group' => 'necessary',
+                'necessary' => true,
+                'isOptOut' => false,
+                'cookieNames' => ['o46_b2b_newsletter_dismissed']
+            ]
+        );
+        $consentRepository->registerConsent(
             'Language, Currency',
             'Language, Currency',
             [

@@ -2,7 +2,7 @@
 
 Beim Schließen der Produkt-Quickview kehrt der Tastaturfokus zur auslösenden Produktkarte zurück. Ein während des Schließens bereits gewähltes anderes Fokusziel bleibt erhalten. Der lokale Build enthält die Änderung ab Core v17.
 
-Die Sprachdateien enthalten die Überschriften für Hersteller und Cross-Selling in allen fünf Sprachen sowie die sieben deutschen Jugendklassen des Ballberaters. Der Ballberater übernimmt konfigurierte Texte einschließlich Apostrophen und Zeilenumbrüchen.
+Die Sprachdateien enthalten die Überschriften für Hersteller und Cross-Selling in allen fünf Sprachen.
 
 Ab Main-CSS v29 bleibt der geschlossene Filter auch beim Wechsel vom Desktop ins mobile Layout außerhalb des sichtbaren Bereichs. Öffnen und Schließen im mobilen Layout behalten die Schiebeanimation. In der Quickview bleibt die Schließen-Taste während des Einblendens an ihrer Position, sodass auch ein früher Mausklick am selben Ziel endet.
 
@@ -2670,7 +2670,6 @@ resources/views/PageDesign/Partials/Head.twig
 resources/views/PageDesign/Partials/Header/Breadcrumb.twig
 resources/views/PageDesign/Partials/Header/Header.twig
 resources/views/StaticPages/Abverkauf.twig
-resources/views/StaticPages/Ballberater.twig
 resources/views/StaticPages/Neuheiten.twig
 resources/views/StaticPages/Topseller.twig
 resources/views/Stylesheet.twig

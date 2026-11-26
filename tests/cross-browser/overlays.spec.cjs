@@ -161,7 +161,18 @@ test.describe('Mobile Panels',()=>{
         await frames(page);
         await checkOpen('nav');
         const closeButton=nav.locator('.close');
-        await expect(closeButton).toBeInViewport({ratio:1});
+        await expect(closeButton).toBeInViewport();
+        // Compare visible device pixels. WebKit can round a clip edge by 1/64 CSS px.
+        const fullyVisible = await closeButton.evaluate(button => new Promise(resolve => {
+            const observer = new IntersectionObserver(([entry]) => {
+                observer.disconnect();
+                const pixel = value => Math.round(value * window.devicePixelRatio);
+                resolve(['left', 'top', 'right', 'bottom'].every(edge =>
+                    pixel(entry.boundingClientRect[edge]) === pixel(entry.intersectionRect[edge])));
+            });
+            observer.observe(button);
+        }));
+        expect(fullyVisible).toBe(true);
         const closeGeometry=await closeButton.evaluate(button=>{
             const r=button.getBoundingClientRect(), header=button.closest('.modal-header').getBoundingClientRect();
             const points=[[r.left+1,r.top+1],[r.right-1,r.top+1],[r.left+1,r.bottom-1],[r.right-1,r.bottom-1],[r.x+r.width/2,r.y+r.height/2]];
