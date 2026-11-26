@@ -38,7 +38,11 @@ namespace {
         foreach($d->listeners as $name=>[$callback,$priority]){
             if(strpos($name,'IO.tpl.')===0){$tc=new \IO\Helper\TemplateContainer;$result=$callback($tc);$templates[$name]=[$tc->template,$result,$priority];}
         }
-        if(count($fields)!==6||count($consents)!==2)throw new \RuntimeException('Bootstrap capabilities changed');
+        if(count($fields)!==6||array_column($consents,0)!==['PoP-UP Anzeige','B2B Newsletter','Language, Currency'] || $consents[1]!==['B2B Newsletter','B2B Newsletter',[
+        'description'=>'GuardiansBasicB2B::Template.newsletterCookiePurpose','provider'=>'Outlet46.de GmbH',
+        'lifespan'=>'GuardiansBasicB2B::Template.newsletterCookieLifespan','policyUrl'=>'https://b2b.outlet46.de/datenschutz/',
+        'group'=>'necessary','necessary'=>true,'isOptOut'=>false,'cookieNames'=>['o46_b2b_newsletter_dismissed']
+    ]])throw new \RuntimeException('Bootstrap capabilities changed');
         if(($partial->templates['page-metadata']??'')!=='GuardiansBasicB2B::PageDesign.Partials.PageMetadata')throw new \RuntimeException('Metadata mapping changed');
         $rows[]=['option'=>$option,'reads'=>$c->reads,'behavior'=>['partial'=>$partial->templates,'templates'=>$templates,'fields'=>$fields,'consents'=>$consents,'extensions'=>$t->extensions,'registrations'=>$app->registrations,'eventNames'=>array_keys($d->listeners)]];
     }

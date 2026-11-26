@@ -45,6 +45,12 @@ foreach ($pair['before']['events'] as &$event) {
     }
 }
 unset($event);
+// 5d8756b adds one purpose between the existing two consent registrations.
+array_splice($pair['before']['consents'],1,0,[['B2B Newsletter','B2B Newsletter',[
+        'description'=>'GuardiansBasicB2B::Template.newsletterCookiePurpose','provider'=>'Outlet46.de GmbH',
+        'lifespan'=>'GuardiansBasicB2B::Template.newsletterCookieLifespan','policyUrl'=>'https://b2b.outlet46.de/datenschutz/',
+        'group'=>'necessary','necessary'=>true,'isOptOut'=>false,'cookieNames'=>['o46_b2b_newsletter_dismissed']
+    ]]]);
 if($pair['before']!==$pair['after'])throw new \RuntimeException('Changed or missing configured provider target: '.$config);$cases[]=['config'=>$config,'searchAdapter'=>$search,'listeners'=>count($pair['after']['events']),'status'=>'PASS'];}
 file_put_contents($argv[2],json_encode(['status'=>'PASS','cases'=>$cases],JSON_PRETTY_PRINT));echo count($cases)." provider configuration/event-order comparisons PASS\n";
 }

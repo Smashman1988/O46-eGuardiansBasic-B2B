@@ -4,6 +4,7 @@
 define('O46_CARD_FIXTURE_ONLY', true);
 require __DIR__.'/phase11_cards.php';
 require_once __DIR__.'/card_markup_contract.php';
+require_once __DIR__.'/listing_frame_reference.php';
 function card13Contract($html) {
     $dom=cardMarkupDocument($html);$xp=new DOMXPath($dom);$out=[];
     foreach($xp->query('//div[@data-eg-item]') as $card) {
@@ -45,6 +46,7 @@ function card13Pair($twigs,$fixtures,$name,$ctx,$label) {
 $cards=[];$lists=[];$visual=[];$isolated=[];
 foreach(['de','en','fr','it','es'] as $lang){
     $f=[];$t=[];foreach(['before','after']as$v){$f[$v]=new Phase11CardFixture($lang);$t[$v]=phase11Environment($f[$v],$v==='before',true);}
+    prepareHistoricalListingFrame($t['before'],$argv[2],false);
     $translations=[];foreach(['tSustainability'=>'sustainability','tAvailSizes'=>'availsizes','tStatt'=>'statt','tInBasket'=>'inbasket'] as $key=>$value)$translations[$key]=$f['after']->trans('GuardiansBasicB2B::Template.'.$value);
     foreach(['EUR','USD','X<&"']as$currency)foreach(['lazy','priority','eager','responsive768','responsive1200','macro1','macro2']as$mode)foreach(phase11Items(12,$lang)as$item){
         $ctx=['item'=>$item,'currencycheck'=>$currency,'translations'=>$translations,'transLabels'=>['availsizeonesize'=>'One size'],'isShoeCategory'=>true,'cardPriorityImage'=>$mode==='priority','cardImageMinViewport'=>$mode==='responsive768'?768:($mode==='responsive1200'?1200:null),'variant'=>$mode==='macro1'?1:2];

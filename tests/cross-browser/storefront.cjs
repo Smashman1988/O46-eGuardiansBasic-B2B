@@ -52,6 +52,11 @@ const test = base.extend({
             const json=data=>route.fulfill({json:{data}});
             const pic=color=>route.fulfill({contentType:'image/svg+xml',body:svg(color)});
             if (req.method()==='GET') {
+                // Test rasters from Ceres resources/images/flags/4x3 at the dialog's 2x density.
+                const flag = /\/flags\/4x3\/(de|gb|fr|it|es)\.svg$/.exec(p);
+                if (flag && req.resourceType() === 'image' && (u.origin === origin || u.hostname === 'cdn02.outlet46.de')) {
+                    return route.fulfill({path:path.join(__dirname, 'fixtures/flags', flag[1]+'.png'), contentType:'image/png'});
+                }
                 if(u.hostname==='images.example.test' && req.resourceType()==='image') return pic('steelblue');
                 if(u.origin===origin) {
                     if(/^\/assets\/[a-z0-9.-]+\.(css|js)$/.test(p)) return route.fulfill({path:path.join(root,'resources',p.endsWith('.js')?'js':'css',path.basename(p))});
@@ -64,6 +69,10 @@ const test = base.extend({
                     if(p==='/rest/io/facet/') return json({itemList:{total:f.filteredLists[facetKey(f,u)]?.total || 6},facets:f.groups});
                     if(p.includes('/search/autocomplete/')) return json({item:[],suggestion:[{label:'Laufschuh'}]});
                     if(p==='/loginPreview/') return json({description1:'<h2>Anmelden</h2>'});
+                    if (p === '/getShopBuilderContent/') {
+                        const template = {'5638':'currencyWidget', '5640':'languageWidget'}[u.searchParams.get('categoryId')];
+                        if (template) return json({description1:f.languages.de[template]});
+                    }
                     if(p==='/getShopBuilderContent/') return json({description1:'<a href="/en/">English</a>'});
                     if(p==='/rest/io/variations/batch') return json({items:Object.fromEntries([101,102].map((id,i)=>[id,{id,stock:5,images:[imageFor(i?'red':'green')]}]))});
                     if(p.startsWith('/product-') && u.searchParams.get('quickViewItem')==='true') return html(article(f,p,true));

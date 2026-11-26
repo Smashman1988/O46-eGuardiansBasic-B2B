@@ -34,7 +34,7 @@ async function dialog(t,row,before) {
     await expect(modal.getByRole('status')).toBeVisible();
     row.loading=await modal.evaluate(metrics);
     const shot=async suffix=>{
-        if(row.channel==='chrome' && (row.width===1440 || row.width===390 && row.height===780)) {
+        if(row.channel==='chrome' && (row.width===1440 || row.width===320 || row.width===390 && row.height===780)) {
             const file=[row.stage,row.width,row.height,suffix].join('-')+'.png';
             await page.screenshot({path:path.join(out,file),animations:'disabled'});
             (row.screenshots??=[]).push(file);
@@ -58,21 +58,25 @@ async function dialog(t,row,before) {
     assert.ok(row.closedByOriginalPoint && row.loaded.closeHit);
     assert.ok(Math.abs(row.loaded.left-row.loaded.right)<=1);
     assert.ok(Math.abs(row.loading.y-row.loaded.y)<=1);
-    assert.ok(row.loading.height<180 && row.loading.backdrops===1 && row.loaded.backdrops===1);
+    // The five language rows have reserved their final height since 2da7877.
+    assert.ok(Math.abs(row.loading.height-row.loaded.height)<=1);
+    assert.ok(row.loading.height>0 && row.loading.top>=0 && row.loading.bottom<=row.height);
+    assert.ok(row.loading.closeHit && row.loading.backdrops===1 && row.loaded.backdrops===1);
     assert.ok(row.loaded.overflow<=0 && row.loaded.bottom<=row.height);
     for(const kind of ['account','language','account','info']) {
         const request=await t.open(kind);
+        const initial=await modal.evaluate(metrics);
         await expect(modal.locator('.close')).toBeFocused();
         if(kind==='info'){
             await request.route.fulfill({json:{data:'<section data-result="info">'+'<p>Information</p>'.repeat(45)+'<button id="end">Ende</button></section>'}});
         } else await t.reply(request);
         await expect(modal.locator('[data-result='+kind+']')).toBeVisible();
-        const m=await modal.evaluate(metrics,row.loading);
+        const m=await modal.evaluate(metrics,initial);
         assert.ok(m.closeHit && m.backdrops===1);
         if(kind==='info'){
             const end=modal.locator('#end');
             await end.focus();
-            row.long=await modal.evaluate(metrics,row.loading);
+            row.long=await modal.evaluate(metrics,initial);
             row.long.scrollTop=await modal.locator('.modal-body').evaluate(el=>el.scrollTop);
             row.long.endHit=await end.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));});
             assert.ok(row.long.scrollTop>0 && row.long.endHit && row.long.closeHit && row.long.bottom<=row.height);
@@ -89,7 +93,7 @@ async function dialog(t,row,before) {
     await t.context.route(url=>url.pathname.endsWith('/loginPreview/'),route=>route.fulfill({json:{data:'<form id="fast">Konto</form>'}}));
     await page.locator(triggers.account).click();
     await expect(modal.locator('#fast')).toBeVisible();
-    assert.ok((await modal.evaluate(metrics,row.loading)).closeHit);
+    assert.ok((await modal.evaluate(metrics)).closeHit, 'Fast login close target is directly hittable');
     await modal.locator('.close').click();
     await closed(t,triggers.account);
 }

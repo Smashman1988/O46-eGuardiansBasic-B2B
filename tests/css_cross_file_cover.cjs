@@ -16,10 +16,10 @@ const contracts = [
 ];
 const relevant = new Set(['all', ...contracts.map(([, property]) => property)]);
 const expected = {
-    head: 'b02b2f905fe02785062864d8968395b7b73419e002e23d8529cf7de6ad828e19',
+    head: '55d8635871696d9c19d00a43775bb013efe76638cddb08acddb395c998111b56',
     checkoutSource: '1d08b8efb060848b986156942bb498612da9fe01349c2275dd32fddff8ffc731',
     checkout: '941c4071c2923e4606666638e5c74c6c6babf731b6925537f8a0cd3ccc32f0c6',
-    main: 'b267ceca2c9c2bbf1e99077d3f8fa630f0df2968378b4ea9d298d263b349e542'
+    main: 'd87d7721d2563b4a2f3471fc3c5e5e0ba08567e2d85a3bf37fd81946dc55ef2a'
 };
 const normalize = text => text.trim().replace(/\s*([>+~])\s*/g, '$1');
 function rows(css) {
@@ -58,7 +58,7 @@ for (const [selector, property, value] of contracts) {
     assert.equal(matching(checkout, selector, property, value).length, 0, `Checkout asset reintroduced shared ${selector} ${property}`);
 }
 const projections = {
-    head: blocks.flatMap((block, index) => project(rows(block.css)).map(row => [index < 3 ? ['pdp', 'category', 'general'][index] : block.attributes.trim(), row])),
+    head: blocks.flatMap((block) => project(rows(block.css)).map(row => [primary.includes(block) ? ['pdp', 'category', 'general'][primary.indexOf(block)] : block.attributes.trim(), row])),
     checkoutSource: project(source), checkout: project(checkout), main: project(main)
 };
 for (const [name, projection] of Object.entries(projections)) assert.equal(hash(projection), expected[name],

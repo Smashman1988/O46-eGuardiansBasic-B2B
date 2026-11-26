@@ -4,6 +4,7 @@
 // card content, prices, URLs, order, attributes and service calls must not.
 require $argv[1];
 require_once __DIR__.'/card_markup_contract.php';
+require_once __DIR__.'/listing_frame_reference.php';
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 function imageCheck($condition, $message) { if (!$condition) throw new RuntimeException($message); }
 class ImageCardFixture {
@@ -59,7 +60,9 @@ foreach(['de','en','fr','it','es'] as $lang)foreach(['category'=>'Category.Item.
     $count=$kind==='home'?60:12;$items=imageItems($count,$lang,$missingThird);
     $ctx=['lang'=>$lang,'itemList'=>$items,'services'=>new ImageCardServices($lang),'category'=>['id'=>44,'parentCategoryId'=>0,'details'=>[['name'=>'Fixture category']]],'currentPage'=>$page,'pageMax'=>3,'itemCountTotal'=>$count,'request'=>new class {function get($key){return null;}},'prioritizeFirstCardImage'=>true,'isQuickView'=>true];
     $html=[];$calls=[];
-    foreach(['before'=>$argv[2],'after'=>$current] as $version=>$base){$fixture=new ImageCardFixture($lang);$twig=imageEnvironment($base,$fixture);$html[$version]=$twig->render('GuardiansBasicB2B::'.$name,$ctx);$calls[$version]=$fixture->calls;}
+    foreach(['before'=>$argv[2],'after'=>$current] as $version=>$base){$fixture=new ImageCardFixture($lang);$twig=imageEnvironment($base,$fixture);
+        if ($version==='before') prepareHistoricalListingFrame($twig,$base,false);
+        $html[$version]=$twig->render('GuardiansBasicB2B::'.$name,$ctx);$calls[$version]=$fixture->calls;}
     imageCheck(cardHelperContract($calls['before'],$calls['after'],'path'),'Service/helper calls changed '.$lang.'/'.$kind.'/'.$page);
     imageCheck(cardMarkupContract($html['before'],true)===imageContractWithoutResponsiveSources($html['after']),'Business markup or old image fallback changed '.$lang.'/'.$kind.'/'.$page);
     if($kind==='home')imageCheck(cardMarkupContract($html['before'],true)===cardMarkupContract($html['after']),'Home 60-card content, controls and image contract');

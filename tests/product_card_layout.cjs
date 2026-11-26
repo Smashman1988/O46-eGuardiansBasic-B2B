@@ -4,16 +4,19 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {chromium}=require(process.env.O46_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..'),dir=path.resolve(process.argv[2]),rows=[],errors=[];
 const read=file=>fs.readFileSync(file,'utf8');
-const css={before:read(path.join(dir,'before/main.css')),after:read(path.join(root,'resources/css/main.css'))};
+const git = require('node:child_process').execFileSync;
+const historicalCss = revision => git('git',['show',revision+':resources/css/main.css'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024});
+const css={before:read(path.join(dir,'before/main.css')),historical:historicalCss('6e18519'),design:historicalCss('5d8756b'),after:read(path.join(root,'resources/css/main.min.css'))};
+const fresh=path.dirname(path.resolve(process.argv[3]));
 const head=read(path.join(dir,'before/Head.twig'));
 const fonts=[...head.replaceAll("{{ plugin_path('GuardiansBasicB2B') }}",'/plugins/theme').matchAll(/@font-face\{[^}]+\}/g)].slice(0,3).map(m=>m[0]).join('');
 const fontFiles=new Map(fs.readdirSync(path.join(root,'resources/documents/fonts')).map(name=>[name,path.join(root,'resources/documents/fonts',name)]));
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.O46_BROWSER_EXECUTABLE});
  try {
-  for(const lang of ['de','en','fr','it','es'])for(const width of [390,1440]){
+  for(const lang of ['de','en','fr','it','es'])for(const width of [390,1440])for(const pair of [['before','historical'],['design','after']]){
    const values=[];
-   for(const version of ['before','after']){
+   for(const version of pair){
     const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',async route=>{
@@ -25,7 +28,7 @@ const fontFiles=new Map(fs.readdirSync(path.join(root,'resources/documents/fonts
      }
      await route.abort();
     });
-    await page.setContent('<!doctype html><html><head><meta charset="utf-8"><base href="https://cards.test/"><style>'+fonts+css[version]+'</style></head><body class="hold-transition"><main id="page-body" class="container">'+read(path.join(dir,`cards-${lang}-${version}.html`))+'</main></body></html>');
+    await page.setContent('<!doctype html><html><head><meta charset="utf-8"><base href="https://cards.test/"><style>'+fonts+css[version]+'</style></head><body class="hold-transition"><main id="page-body" class="container">'+read(path.join(fresh,`cards-${lang}-${version}.html`))+'</main></body></html>');
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.fonts.check('15px "Open Sans"')&&document.fonts.check('12px icomoon')),'Actual text and icon fonts must load');
     const result={};
@@ -36,10 +39,10 @@ const fontFiles=new Map(fs.readdirSync(path.join(root,'resources/documents/fonts
      }
      result[state]=await page.locator('.cat-item').evaluateAll(cards=>cards.map(card=>{
       const rect=e=>{const r=e.getBoundingClientRect();return ['x','y','width','height'].map(k=>Math.round(r[k]*1000)/1000);};
-      return {id:card.dataset.egItem,card:rect(card),parts:[...card.querySelectorAll('.cat-article-header-info,.item-action:not(.invisible),.item-action2:not(.invisible),.cat-logo,.cat-item-image,.sizebox,.cat-attr-sizes,.availsize,.cat-item-name,.paddinlr,.linkabso')].map(e=>({class:e.className,text:e.textContent.replace(/\s+/g,' ').trim(),rect:rect(e)}))};
+      return {id:card.dataset.egItem,card:rect(card),parts:[...card.querySelectorAll('.cat-article-header-info,.item-action:not(.invisible),.item-action2:not(.invisible),.cat-logo,.cat-item-image,.sizebox,.cat-attr-sizes,.availsize,.cat-item-name,.paddinlr,.cat-card-price,.cat-rrp-price,.linkabso')].map(e=>({class:e.className,text:e.textContent.replace(/\s+/g,' ').trim(),rect:rect(e)}))};
      }));
     }
-    if(lang==='de')await page.screenshot({path:path.join(dir,`cards-${lang}-${width}-${version}.png`)});
+    await page.screenshot({path:path.join(fresh,`cards-${lang}-${width}-${version}.png`)});
     values.push(result);await page.close();
    }
    const differences=[];
@@ -47,7 +50,7 @@ const fontFiles=new Map(fs.readdirSync(path.join(root,'resources/documents/fonts
     const before=values[0][state][i],after=values[1][state][i];
     if(JSON.stringify(before)!==JSON.stringify(after))differences.push({state,id:before.id,before,after});
    }
-   rows.push({lang,width,cards:values[1].loaded.length,status:differences.length?'FAIL':'PASS',differences});
+   rows.push({lang,width,pair,cards:values[1].loaded.length,status:differences.length?'FAIL':'PASS',differences});
   }
  }finally{await browser.close();}
  const report={status:rows.every(r=>r.status==='PASS')&&!errors.length?'PASS':'FAIL',rows,errors,mode:'OFFLINE_ACTUAL_CSS_FONT_AND_RENDERED_TWIG_GEOMETRY',limits:['Deterministic images; actual CDN image content and native server lifecycle are not measured.','Element bounds/text compared for all 60 cards before and after lazy image hydration at 390 and 1440px; no CWV attribution.']};

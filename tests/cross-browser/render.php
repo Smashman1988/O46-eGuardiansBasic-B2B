@@ -108,6 +108,8 @@ foreach (['de','en','fr','it','es'] as $lang) {
     $context['lang']=$lang;
     $labels=parse_ini_file($root.'/resources/lang/'.$lang.'/Template.properties',false,INI_SCANNER_RAW);
     $result['languages'][$lang]=[
+        'languageWidget'=>$twig->createTemplate(file_get_contents(__DIR__.'/fixtures/ShopBuilder-Sprache.twig'))->render($context),
+        'currencyWidget'=>$twig->createTemplate(file_get_contents(__DIR__.'/fixtures/ShopBuilder-Waehrung.twig'))->render($context),
         'header'=>$twig->render('GuardiansBasicB2B::PageDesign.Partials.Header.Header',$context),
         'controls'=>$twig->createTemplate(fragment($category,'<div class="row d-lg-none">','{% include'))->render($context)
     ];

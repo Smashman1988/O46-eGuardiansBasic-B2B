@@ -1,0 +1,19 @@
+{% set activeLanguage = services.localizationRepository.getLanguage()|lower|replace({'_': '-'})|split('-')|first %}
+{% set currency = services.checkout.getCurrencyData().name|default('EUR') %}
+{% set currencyQuery = currency != 'EUR' ? '?currency=' ~ (currency|url_encode) : '' %}
+{% set languages = {'de': 'Deutsch', 'en': 'English', 'fr': 'Français', 'it': 'Italiano', 'es': 'Español'} %}
+
+<ul class="eg-language-list">
+    {% for code, name in languages %}
+        {% set path = code == 'de' ? '/' : '/' ~ code ~ '/' %}
+        {% set flag = code == 'en' ? 'gb' : code %}
+        <li>
+            <a class="eg-language-choice" href="{{ path ~ currencyQuery }}"
+               lang="{{ code }}" hreflang="{{ code }}" aria-current="{{ code == activeLanguage ? 'page' : 'false' }}">
+                <img src="https://cdn02.outlet46.de/frontend/data/flags/4x3/{{ flag }}.svg" width="28" height="21" alt="">
+                <span>{{ name }}</span>
+                <span class="eg-language-mark" aria-hidden="true"></span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

@@ -6,7 +6,7 @@ const dir = path.join(root, '.cache/cross-browser');
 const php = process.env.O46_PHP || (process.platform === 'win32' ? path.join(root,'.cache/php-runtime/php-8.4.23/php.exe') : 'php');
 const autoload = process.env.O46_TWIG_AUTOLOAD || path.join(root,'.cache/contact-widget/autoload3.php');
 function render(script, args = [], data) {
-    const phpArgs = process.platform === 'win32' && !process.env.O46_PHP
+    const phpArgs = process.platform === 'win32'
         ? ['-d','extension_dir='+path.join(path.dirname(php),'ext'),'-d','extension=mbstring'] : [];
     return execFileSync(php,[...phpArgs,script,autoload,...args],{cwd:root,encoding:'utf8',input:JSON.stringify(data),maxBuffer:12*1024*1024});
 }

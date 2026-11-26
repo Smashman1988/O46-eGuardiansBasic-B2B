@@ -4,6 +4,7 @@
 define('O46_CARD_FIXTURE_ONLY', true);
 require __DIR__.'/phase11_cards.php';
 require_once __DIR__.'/card_markup_contract.php';
+require_once __DIR__.'/listing_frame_reference.php';
 class FragmentRenderQuery {
     private $params;
     function __construct($params) { $this->params=$params; }
@@ -22,6 +23,10 @@ foreach (['de','en','fr','it','es'] as $lang) foreach (['category','search','con
         foreach (['before','after'] as $v) {
             $f=new Phase11CardFixture($lang);$old=$v==='before';$twig=phase11Environment($f,$old,true,[new FragmentRenderQuery($params),'with']);
             $dir=$old?$argv[2]:__DIR__.'/../resources/views'; $twig->getLoader()->setTemplate('GuardiansBasicB2B::Category.Item.Partials.Pagination',file_get_contents($dir.'/Category/Item/Partials/Pagination.twig'));
+            if ($old) {
+                prepareHistoricalListingFrame($twig,$argv[2],true);
+                $twig->getLoader()->setTemplate('GuardiansBasicB2B::Category.Item.Partials.Pagination',expectedListingTemplate('Category.Item.Partials.Pagination'));
+            }
             $html=$twig->render('GuardiansBasicB2B::Category.Item.'.($kind==='content'?'CategoryItemContent':'CategoryItem'),$ctx);
             $dom=cardMarkupDocument($html); $xp=new DOMXPath($dom); $status=$xp->query('//div[@class="scroller-status"]');
             phase11Check($status->length===($old||!$fragment?1:0),'Status only on the host page after optimization');

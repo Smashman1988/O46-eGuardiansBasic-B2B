@@ -20,8 +20,11 @@ foreach(['de','en','fr','it','es']as$lang)foreach([0,1,12,60]as$n)foreach([1,2]a
     $out=[];foreach(['before'=>$argv[2].'/Category/Item/CategoryItemBrands.twig','after'=>$base]as$version=>$file){$twig=new Twig\Environment(new Twig\Loader\ArrayLoader(['brands'=>file_get_contents($file)]));$functions=new BrandFixtureFunctions;foreach(['trans'=>'trans','plugin_path'=>'path']as$name=>$method)$twig->addFunction(new Twig\TwigFunction($name,[$functions,$method]));BrandChildFixture::$detailReads=0;$html=$twig->render('brands',$context);$out[$version]=['html'=>$html,'reads'=>BrandChildFixture::$detailReads,'bytes'=>strlen($html)];}
     $normalize=function($html){return preg_replace('/(?<=>)[\t ]*(?:\r?\n[\t ]*)+(?=<)/','',$html);};
     brandCheck($normalize($out['before']['html'])===$normalize($out['after']['html']),'Brand markup/content/links/order changed');
-    brandCheck($out['before']['reads']-$out['after']['reads']===$n,'Exactly one redundant child-details read per child removed');
+    // The historical unused pass read every child even with the level disabled.
+    // The current loop reads each visible child's details once, including children without translated data.
+    brandCheck($out['after']['reads'] === ($levels === 1 ? $n : 0), 'One details lookup per visited child');
+    brandCheck($out['before']['reads'] >= $out['after']['reads'] + $n, 'The complete unused traversal was removed');
     $rows[]=['language'=>$lang,'children'=>$n,'megaMenuLevels'=>$levels,'beforeDetailReads'=>$out['before']['reads'],'afterDetailReads'=>$out['after']['reads'],'beforeBytes'=>$out['before']['bytes'],'afterBytes'=>$out['after']['bytes'],'sameExceptInterTagNewlineIndentation'=>true,'sha256'=>hash('sha256',$out['after']['html'])];
 }
 file_put_contents($argv[3],json_encode(['status'=>'PASS','twig'=>Twig\Environment::VERSION,'cases'=>$rows,'limits'=>['One complete unused child traversal removed; count does not imply database calls or native milliseconds.','Missing translations, absent brand logos, eager first four logos, alternate menu level and currency query preserved.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
-echo count($rows).' brand comparisons PASS; one redundant details lookup per child removed, Twig '.Twig\Environment::VERSION.PHP_EOL;
+echo count($rows).' brand comparisons PASS; no repeated detail lookups in the active loop, Twig '.Twig\Environment::VERSION.PHP_EOL;

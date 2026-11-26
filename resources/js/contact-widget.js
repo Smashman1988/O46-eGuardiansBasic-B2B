@@ -24,7 +24,7 @@
         // visibility:hidden preserves that footprint, so hiding cannot cause flicker.
         // IntersectionObserver also respects clipping inside the Quickview scroller.
         if (window.IntersectionObserver && window.ResizeObserver) {
-            var selector = '[data-eg-size-matrix], .basket-list-item';
+            var selector = '[data-eg-size-matrix], .basket-list-item, .eg-gallery-expand';
             var targets = new Map();
             var intersection = null;
             var frame = 0;

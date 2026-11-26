@@ -2,10 +2,9 @@
 
 ## Unveröffentlicht
 
-- Warenkorbbetrag und Währungszeichen stehen gemeinsam mittig unter dem Symbol. Beim Laden der Sitzung bleibt die Desktop-Navigation stabil.
-- Schmale Header reservieren Platz für längere Beträge und Währungskürzel. Auf der Produktseite funktioniert der Merkliste-Fallback auch bei fehlender ID-Liste unter striktem Twig.
-
-- Der Desktop-Header reserviert Platz für den bestätigten Warenkorbbetrag. Beim Einblenden der Summe bleibt der Warenkorblink an seiner Position.
+- Warenkorbsymbol, Mengenanzeige und Abstände zu Konto und Merkliste orientieren sich wieder am ursprünglichen Header. Bei schmalen Displays bleibt die Logobreite erhalten. Lange Währungskürzel können unter dem Betrag stehen.
+- Wenn der schwebende Kontaktbutton den Galeriezoom verdecken würde, bleibt der Zoom bedienbar.
+- Auf der Produktseite funktioniert der Merkliste-Fallback auch bei fehlender ID-Liste unter striktem Twig.
 
 - Persönliche IO-Seiten erhalten NOINDEX. Der Newsletter-Schließcookie ist mit sieben Tagen erfasst. Idealo und Salenti serialisieren Sonderzeichen korrekt. Der Warenkorb-dataLayer liest die Positionen einmal.
 

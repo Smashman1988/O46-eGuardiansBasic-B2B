@@ -37,6 +37,7 @@ function pageHtml(lang,single) {
         baseline:false,dialogShells:false,pdp:source('resources/views/Item/SingleItem.twig'),layout:source('resources/views/PageDesign/PageDesign.twig')});
     const head = source('resources/views/PageDesign/Partials/Head.twig');
     const baseStyle = head.match(/<style>@font-face[\s\S]*?<\/style>/)[0]
+        .replaceAll('{{ headThemePath }}','/plugin/GuardiansBasicB2B')
         .replaceAll("{{ plugin_path('GuardiansBasicB2B') }}",'/plugin/GuardiansBasicB2B');
     const galleryStyle = head.match(/<style data-eg-pdp-gallery>[\s\S]*?<\/style>/)[0];
     const alternates = ['de','en','fr','it','es'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="/'+l+'/artikel/">').join('');

@@ -27,7 +27,7 @@
                                 {%- set brand = brandDetails[0]|default(null) -%}
                                 {%- set initial = brand.name|first|upper -%}
                                 {% if firstSign != initial %}
-                                    {% set firstSign = initial %}
+                                    {%- set firstSign = initial -%}
                                     <div class="col-12"><hr><p class="firstletter"><a name="{{ firstSign  }}">{{ firstSign }}</a></p><hr></div>
                                 {% endif %}
                                 {% if brandDetails | length > 0 %}

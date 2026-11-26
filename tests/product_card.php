@@ -79,6 +79,23 @@ foreach (['de','en','fr','it','es'] as $language) {
             ['item'=>$sample,'translations'=>$translations,'cardAttributeMap'=>$fixture->maps[100],'percent'=>17]);
         cardCheck((strpos($single,'i-action-sale')!==false)===$sale && (strpos($single,'class="cat-rrp-price"')!==false)===$sale,'Invalid card sale label or price');
     }
+    // Render the original geometry refactor and the accepted later card design with
+    // the same products, stock, language and prices for the offline browser pairs.
+    foreach (['historical'=>'6e18519','design'=>'5d8756b'] as $stage=>$revision) {
+        static $templatesByRevision=[];
+        if (!isset($templatesByRevision[$revision])) {
+            foreach (['CategoryListItem','CategoryListItem2','CategoryAttributes','CategoryGridOnly','render-rating'] as $partial) {
+                $sub = $partial==='render-rating' ? 'Macros' : 'Item/Partials';
+                $path = 'Category/'.$sub.'/'.$partial;
+                $blob = shell_exec('git -C '.escapeshellarg(dirname(__DIR__)).' show '.escapeshellarg($revision.':resources/views/'.$path.'.twig'));
+                if (!is_string($blob) || trim($blob)==='') throw new RuntimeException('Missing card fixture '.$revision.' '.$path);
+                $templatesByRevision[$revision]['GuardiansBasicB2B::'.str_replace('/','.',$path)]=$blob;
+            }
+        }
+        $env=cardEnvironment('after',$fixture);
+        foreach ($templatesByRevision[$revision] as $id=>$blob) $env->getLoader()->setTemplate($id,$blob);
+        file_put_contents($dir.'/cards-'.$language.'-'.$stage.'.html',$env->render('GuardiansBasicB2B::Category.Item.Partials.CategoryGridOnly',$context));
+    }
     $html=[];
     foreach (['before','after'] as $version) {
         $html[$version]=$twig[$version]->render('GuardiansBasicB2B::Category.Item.Partials.CategoryGridOnly',$context);
