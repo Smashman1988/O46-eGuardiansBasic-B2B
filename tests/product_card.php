@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/fixtures/WishStock.php';
 // php tests/product_card.php <Twig autoload> <ac1138b-card-template-directory> <report.json>
 require $argv[1];
 require_once __DIR__.'/card_markup_contract.php';
@@ -45,7 +46,7 @@ foreach (['de','en','fr','it','es'] as $language) {
             'variation'=>['id'=>10000+$id,'itemId'=>$id], 'texts'=>['name1'=>$language.' Product "'.$id.'" & Größen / tailles'],
             'images'=>['all'=>$i%7?[['urlPreview'=>'/images/product-'.$id.'.jpg']]:[]], 'tags'=>$i%3===0?[['id'=>284]]:[],
             'prices'=>['default'=>['unitPrice'=>['value'=>4.99,'formatted'=>'4,99 €']],'rrp'=>['unitPrice'=>['value'=>$i%11?19.99:null,'formatted'=>'19,99 €']]]]];
-        $fixture->maps[$id]=['attributes'=>[$i%4===0?['type'=>'image','values'=>[['position'=>1,'name'=>'Blue']]]:['type'=>'box','values'=>$i%4===1?[]:[['position'=>2,'name'=>'L & XL'],['position'=>1,'name'=>'M']]]]];
+        $fixture->maps[$id]=fixtureAvailableCardMap(['attributes'=>[$i%4===0?['type'=>'image','values'=>[['position'=>1,'name'=>'Blue']]]:['type'=>'box','values'=>$i%4===1?[]:[['position'=>2,'name'=>'L & XL'],['position'=>1,'name'=>'M']]]]]);
     }
     $translations=[]; foreach (['tSustainability'=>'sustainability','tAvailSizes'=>'availsizes','tStatt'=>'statt','tInBasket'=>'inbasket'] as $key=>$source) $translations[$key]=$fixture->trans('GuardiansBasicB2B::Template.'.$source);
     foreach (['EUR','USD'] as $currency) foreach (['lazy','priority','eager'] as $mode) foreach (array_slice($items,0,12) as $item) {

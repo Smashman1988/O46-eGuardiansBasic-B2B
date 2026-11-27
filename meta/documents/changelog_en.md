@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Size labels and the wishlist use saleable variations with positive net stock. Opening the wishlist removes confirmed sold-out or missing variations from the current owner’s list. Inconclusive stock checks retain saved entries.
+
 - On narrow screens, amounts such as 179,88 € fit on one line. Longer amounts can still wrap before the currency.
 - Restored the original basket icon placement and spacing beside the account and wishlist. The mobile logo retains its width, and long currency labels can wrap beneath the amount.
 - The floating contact button now yields when it would cover the product gallery zoom control.

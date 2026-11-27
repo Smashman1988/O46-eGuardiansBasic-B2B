@@ -107,6 +107,7 @@ namespace {
         $docs[$id] = [
             'variation' => $variation, 'prices' => ['default' => ['unitPrice' => ['value' => 2.5 + $id]]],
             'stock' => ['net' => $id + 10],
+            'filter' => ['isSalable' => $id !== 2],
             'barcodes' => [
                 ['type'=>'CODE_128', 'name'=>'Kein GTIN', 'code'=>'internal'],
                 ['type'=>$barcodeTypes[$id] ?? 'custom', 'name'=>$id === 8 ? 'EAN_13' : 'Standard', 'code'=>'001'.$id],
@@ -131,7 +132,7 @@ namespace {
         $expectedMax = [1 => 3, 2 => '4', 8 => 44];
         if (array_key_exists('orderMax', $row) !== array_key_exists($id, $expectedMax) ||
             ($row['orderMax'] ?? null) !== ($expectedMax[$id] ?? null) ||
-            $row['stock'] !== $doc['stock']['net'] || $row['price'] !== $doc['prices']['default']['unitPrice']['value'] ||
+            $row['isSalable'] !== $doc['filter']['isSalable'] || $row['stock'] !== $doc['stock']['net'] || $row['price'] !== $doc['prices']['default']['unitPrice']['value'] ||
             $row['ean'] !== '001' . $id || array_column($row['images'], 'url') !== ['#first-' . $id, '#last-' . $id] ||
             array_column($row['images'], 'urlPreview') !== ['#first-preview-' . $id, '#last-preview-' . $id]) {
             throw new \RuntimeException('Wrong matrix projection for ' . $id);

@@ -104,7 +104,7 @@ async function run() {
             wrap.dataset.egVariations=JSON.stringify([{variationId:id,attributes:[]}]);
             if(!article.querySelector('[data-wish-notice]')) article.insertAdjacentHTML('beforeend','<span data-wish-notice role="status"></span>');
             if(!document.getElementById('eg-wish-picker')) article.insertAdjacentHTML('afterend','<div id="eg-wish-picker"><div data-wish-choices></div><p data-wish-status></p><button data-wish-save></button></div>');
-            Object.assign(document.getElementById('eg-wish-picker').dataset,{saved:'[]',attributes:'{}'});
+            Object.assign(document.getElementById('eg-wish-picker').dataset,{saved:'[]',attributes:'{}',available:JSON.stringify([id])});
             window.messages=[];window.messageServiceTranslations={wishlistplus:'Added',wishlistminus:'Removed'};
             O46Core.basketHeader={refreshAfterWrite(){}};
             window.eGuardians={item:{watchList:{

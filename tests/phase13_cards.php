@@ -89,7 +89,7 @@ foreach(['de','en','fr','it','es'] as $lang){
             $sizes=$i%3===0?[]:($i%3===1?['S']:['34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49']);
             if($i<6)$sizes=[['36','37','38','39'],[],['S','M','L'],[],['S','M','L','XL','XXL','3XL','4XL'],['39-42','43-46']][$i];
             $values=[];foreach($sizes as$n=>$size)$values[]=['position'=>$n,'name'=>$size];
-            $ctx=['item'=>$item,'translations'=>$translations,'transLabels'=>['availsizeonesize'=>$f['after']->trans('GuardiansBasicB2B::Template.availsizeonesize')],'cardAttributeMap'=>['attributes'=>$values?[['type'=>'box','values'=>$values]]:[]],'cardImageMinViewport'=>in_array($i,[2,3])?768:(in_array($i,[4,5])?1200:null)];
+            $ctx=['item'=>$item,'translations'=>$translations,'transLabels'=>['availsizeonesize'=>$f['after']->trans('GuardiansBasicB2B::Template.availsizeonesize')],'cardAttributeMap'=>fixtureAvailableCardMap(['attributes'=>$values?[['type'=>'box','values'=>$values]]:[]]),'cardImageMinViewport'=>in_array($i,[2,3])?768:(in_array($i,[4,5])?1200:null)];
             foreach(['before','after']as$v)$markup[$v].='<article class="post col-6 col-sm-6 col-md-3 col-lg-3 col-xl-2 col-xlg-2 col-xxlg-2">'.$t[$v]->render('GuardiansBasicB2B::Category.Item.Partials.CategoryListItem'.($i<2?'2':''),$ctx).'</article>';
             $ctx['cardImageMinViewport']=null;
             $next.='<article class="post col-6 col-sm-6 col-md-3 col-lg-3 col-xl-2 col-xlg-2 col-xxlg-2">'.$t['after']->render('GuardiansBasicB2B::Category.Item.Partials.CategoryListItem',$ctx).'</article>';

@@ -59,9 +59,13 @@ for (const [lang,dictionary] of Object.entries(dictionaries)) {
     assert.deepEqual(readGroup(rendered.translations),{
         ...dictionary,wishListInactiveItemAvailability:availability,wishListInactiveItemId:id
     },'Only missing labels may change: '+lang);
-    assert.equal(rendered.template, template.replace(original, '&& inactiveVariationIds.length === 0')
-        .replace('Ceres::Template.wishListInactiveItems','Ceres::Template.wishListInactiveItemAvailability'),
-        'Review upstream changes outside the empty condition and unresolved-entry label');
+    const saleable = 'row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0)';
+    const expected = template.replace('<div>', '<div data-wish-list>').replace('in wishListItems"', 'in wishListItems.filter('+saleable+')"')
+        .replace(/  <div class="mt-5 mb-0">[\s\S]*?(?=  <p class="h4 text-muted)/, '')
+        .replace(/!isLoading && \(!wishListItems \|\| wishListItems.length === 0\) \|\| inactiveVariationIds.length !== 0/,
+            '!isLoading && !wishListItems.some('+saleable+')')
+        .replace('v-if="wishListItems && wishListItems.length"', 'v-if="wishListItems.some('+saleable+')"');
+    assert.equal(rendered.template, expected, 'Review Ceres changes to the active rows, empty state and footer');
 }
 for (const lang of ['it','es']) {
     const defaults = {wishListInactiveItemAvailability:labels[lang][0],wishListInactiveItemId:labels[lang][1]};
@@ -226,15 +230,16 @@ async function run() {
             component:fixture.app.$children.find(child=>child.$options.name==='wish-list')?.$options.name,errors:fixture.problems
         }));
         assert.deepEqual(observed.errors,[]);assert.equal(observed.component,'wish-list');
-        assert.deepEqual(observed.active,a);assert.deepEqual(observed.inactive,i);
+        const shownInactive = fixed ? [] : i;
+        assert.deepEqual(observed.active,a);assert.deepEqual(observed.inactive,shownInactive);
         const availability=originalTranslations?'Ceres::Template.wishListInactiveItemAvailability':labels[lang][0];
         const idLabel=originalTranslations?'Ceres::Template.wishListInactiveItemId':labels[lang][1];
-        assert.deepEqual(observed.badges,i.map(()=>availability));
-        assert.deepEqual(observed.idLabels,i.map(()=>idLabel+':'));
+        assert.deepEqual(observed.badges,shownInactive.map(()=>availability));
+        assert.deepEqual(observed.idLabels,shownInactive.map(()=>idLabel+':'));
         assert.equal(observed.listCount,1);
-        assert.deepEqual(observed.rawKeys.sort(),originalTranslations?[availability,idLabel].sort():[]);
-        assert.equal(observed.unavailable,i.length?(fixed?availability:dictionaries[lang].wishListInactiveItems):null);
-        const shouldBeEmpty=!a.length&&!i.length;
+        assert.deepEqual(observed.rawKeys.sort(),originalTranslations && shownInactive.length?[availability,idLabel].sort():[]);
+        assert.equal(observed.unavailable,shownInactive.length?(fixed?availability:dictionaries[lang].wishListInactiveItems):null);
+        const shouldBeEmpty=!a.length && !shownInactive.length;
         assert.equal(observed.empty,(fixed?shouldBeEmpty:(!a.length||i.length))?dictionaries[lang].wishListNoItems:null);
         assert.deepEqual(requestLog,['GET /rest/io/itemWishList']);
         const savedAfter={active:[...articleIds],inactive:[...inactiveIds]};
@@ -279,15 +284,15 @@ async function run() {
             }
             const state=await boot({lang,i:[202],ssr:true});
             assert.ok(state.before.rootReused);
-            assert.equal(state.before.text,labels[lang][0]);
-            assert.equal(state.before.badge,labels[lang][0]);
-            assert.equal(state.before.idLabel,labels[lang][1]+':');
+            assert.equal(state.before.text,undefined);
+            assert.equal(state.before.badge,undefined);
+            assert.equal(state.before.idLabel,undefined);
             results.hydration.push({lang,i:[202],...state.before});
         }
         for(const [a,i] of [[[],[]],[[101],[202]],[[],[202]]]){
             const {before}=await boot({ssr:true,a,i});
-            assert.equal(before.empty,!a.length&&!i.length);assert.ok(before.rootReused);
-            if(i.length)assert.equal(before.text,dictionaries.de.wishListInactiveItemAvailability);
+            assert.equal(before.empty,!a.length);assert.ok(before.rootReused);
+            if(i.length)assert.equal(before.text,undefined);
             results.hydration.push({a,i,...before});
         }
         await boot({a:[101],i:[202],count:true,heart:true});
@@ -301,9 +306,10 @@ async function run() {
         results.persistence.push({step:'reload after manual removal',...await boot({a:[101],i:[202],count:true,heart:true,reload:true})});
         const remove=page.locator('[data-testing="remove-wlist-item"]');
         await clickAndCheck(remove.first(),'DELETE /rest/io/itemWishList/101',[202]);
-        await clickAndCheck(remove.last(),'DELETE /rest/io/itemWishList/202',[]);
+        await remove.first().waitFor({state:'detached'});
+        assert.equal(await remove.count(),0);
         assert.equal(await page.locator('p.text-muted.text-center').textContent(),dictionaries.de.wishListNoItems);
-        assert.deepEqual([articleIds,inactiveIds],[[],[]]);
+        assert.deepEqual([articleIds,inactiveIds],[[],[202]]);
         assert.deepEqual(unexpectedRequests,[]);
         assert.deepEqual(browserErrors,[]);
         results.browserErrors=browserErrors;
@@ -311,7 +317,7 @@ async function run() {
         const passed=fixed=>results.matrix.filter(m=>m.fixed===fixed&&m.meetsExpectation).length;
         assert.equal(passed(false),6);assert.equal(passed(true),10);
         console.log('Display original '+passed(false)+'/10; override '+passed(true)+'/10; 8 routes per language; '
-            +results.languages.length+' language checks; '+results.hydration.length+' SSR/hydration cases; 4 manual writes; persistence across reload and a fresh fixture session.');
+            +results.languages.length+' language checks; '+results.hydration.length+' SSR/hydration cases; 3 manual writes; persistence across reload and a fresh fixture session.');
         if(output)fs.writeFileSync(output,JSON.stringify(results,null,2)+'\n');
     } finally {await browser.close();}
 }

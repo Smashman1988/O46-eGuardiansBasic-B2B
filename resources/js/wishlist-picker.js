@@ -9,6 +9,7 @@ O46Core.wishPicker = (function () {
         if (!modal || !wrap) return;
         const matrix = wrap.querySelector('[data-eg-size-matrix]');
         const labels = modal.dataset;
+        const available = new Set(JSON.parse(labels.available).map(String));
         const names = JSON.parse(labels.attributes);
         const units = new Map(Object.values(JSON.parse(labels.units || '[]')));
         const variations = new Map();
@@ -53,32 +54,40 @@ O46Core.wishPicker = (function () {
             }).filter(Boolean);
             return [...parts, units.get(id), labels.variant + ' ' + id].filter(Boolean).join(' / ');
         }
+        function blocked(id) {
+            return stocks.has(id) ? stocks.get(id) !== 'available' : !available.has(id);
+        }
         function badges(id) {
-            return [stocks.get(id), saved.has(id) && labels.savedLabel].filter(Boolean).join(' · ');
+            return [(['missing','unavailable'].includes(stocks.get(id)) || (!stocks.has(id) && !available.has(id))) && labels.unavailable, !blocked(id) && saved.has(id) && labels.savedLabel].filter(Boolean).join(' · ');
         }
         function updateStatus() {
             for (const button of fields.querySelectorAll('[data-wish-id]')) {
+                button.disabled = blocked(button.dataset.wishId);
                 button.lastElementChild.textContent = badges(button.dataset.wishId);
             }
             status.textContent = error || (selected ? badges(selected) : '');
-            save.disabled = pending || !selected || saved.has(selected);
+            save.disabled = pending || !selected || blocked(selected) || saved.has(selected);
             modal.setAttribute('aria-busy', String(pending));
         }
         function sync(list) {
             saved.clear();
             for (const id of list) saved.add(String(id));
-            const marked = ids.some(id => saved.has(id));
+            renderSaved();
+            updateStatus();
+        }
+        function renderSaved() {
+            const marked = ids.some(id => !blocked(id) && saved.has(id));
             heart.classList.toggle('item-in-wishlist', marked);
             heart.setAttribute('aria-pressed', String(marked));
-            updateStatus();
         }
         function readStocks() {
             stocks = new Map();
             for (const row of matrix?.querySelectorAll('[data-eg-variation-id]') || []) {
-                if (['missing','unavailable'].includes(row.dataset.egVariationState)) {
-                    stocks.set(row.dataset.egVariationId, labels.unavailable);
-                }
+                const state = row.dataset.egVariationState;
+                stocks.set(row.dataset.egVariationId, state === 'available' && row.dataset.egWishAvailable !== 'true' ? 'unavailable' : state);
             }
+            if (selected && blocked(selected)) selected = '';
+            renderSaved();
             updateStatus();
         }
         const observer = new MutationObserver(readStocks);
@@ -137,7 +146,7 @@ O46Core.wishPicker = (function () {
             updateStatus();
         }
         function write(id, remove) {
-            if (pending || !variations.has(id) || (!remove && saved.has(id))) return;
+            if (pending || !variations.has(id) || (!remove && (saved.has(id) || blocked(id)))) return;
             pending = true;
             clearTimeout(noticeTimer);
             error = notice.textContent = '';
@@ -166,7 +175,8 @@ O46Core.wishPicker = (function () {
             });
         }
         save.addEventListener('click', () => write(selected, false));
-        $(modal).on('hidden.bs.modal', () => { observer.disconnect(); });
+        if (matrix) observer.observe(matrix, {subtree:true,childList:true,attributes:true,attributeFilter:['data-eg-variation-state','data-eg-wish-available']});
+        readStocks();
         if (ids.length > 1) {
             heart.setAttribute('aria-haspopup','dialog');
             heart.setAttribute('aria-controls',modal.id);
@@ -176,16 +186,19 @@ O46Core.wishPicker = (function () {
             if (pending) return;
             notice.textContent = error = '';
             if (!ids.length) { notice.textContent = labels.error; return; }
-            if (ids.length === 1) { write(ids[0], saved.has(ids[0])); return; }
+            if (ids.length === 1) {
+                if (blocked(ids[0])) notice.textContent = labels.unavailable;
+                else write(ids[0], saved.has(ids[0]));
+                return;
+            }
             const direct = location.pathname.match(/(?:\/|_)([0-9]+)_([0-9]+)\/?$/);
             const linked = direct && direct[1] === article.dataset.mainitemid ? direct[2] : '';
             const active = String(article.dataset.egWishSelection || $(wrap).data('activeVariationId') || linked || '');
-            selected = variations.has(active) ? active : '';
+            selected = variations.has(active) && !blocked(active) ? active : '';
             filters.clear();
             if (selected) for (const dim of filterGroups) filters.set(dim,value(selected,dim));
             render();
             readStocks();
-            if (matrix) observer.observe(matrix, {subtree:true,childList:true,attributes:true,attributeFilter:['data-eg-variation-state']});
             if (modal.parentElement !== document.body) document.body.append(modal);
             $(modal).modal('show', heart);
         }};

@@ -948,6 +948,7 @@ O46Core.matrix = function () {
 
           out = {
             id: variationId,
+            isSalable: d.filter?.isSalable,
             stock: (d.stock && typeof d.stock.net !== "undefined") ? d.stock.net : null,
             price: (d.prices && d.prices.default && d.prices.default.unitPrice && typeof d.prices.default.unitPrice.value !== "undefined")
               ? d.prices.default.unitPrice.value
@@ -1901,6 +1902,7 @@ O46Core.matrix = function () {
               var rawStock2 = (typeof net === "number" || (typeof net === "string" && net.trim())) && isFinite(net)
                 ? Number(net) : null;
 
+              row.dataset.egWishAvailable = String((v2.isSalable === true || v2.isSalable === 1) && rawStock2 > 0);
               setRowStock(row, rawStock2, true);
               row._egQtyEl.value = "0";
               row.dataset.egVariationState = rawStock2 != null && rawStock2 <= 0 ? "unavailable" : "available";

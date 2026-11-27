@@ -3,12 +3,12 @@
   "css/contact-widget.css": 3,
   "css/main.min.css": 43,
   "js/cat.min.js": 12,
-  "js/core.min.js": 32,
+  "js/core.min.js": 35,
   "js/facets.min.js": 2,
-  "js/item.min.js": 18,
+  "js/item.min.js": 21,
   "js/jquery-3.7.1.min.js": 1,
   "js/magiczoom.min.js": 1,
   "js/main.min.js": 7,
-  "js/matrix.min.js": 9,
+  "js/matrix.min.js": 10,
   "js/vue.min.js": 5
 }

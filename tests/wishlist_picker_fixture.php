@@ -17,7 +17,7 @@ $section = function ($source, $start, $end) {
 $heart = $section($item, '<span class="wishlist-info1">', '<a {% if galleryCount');
 $matrix = $section($item, '<div data-item-variation class="row"', '                {% if isQuickView %}');
 $context = [
-    'variationId'=>$in['base'], 'itemData'=>['variation'=>['id'=>$in['base']]],
+    'variationId'=>$in['base'], 'itemData'=>['variation'=>['id'=>$in['base']], 'filter'=>['isSalable'=>!in_array($in['base'],$in['unavailable'] ?? [],true)], 'stock'=>['net'=>6]],
     'variationsWithAttributes'=>$in['rows'], 'attributes'=>$in['attributes'],
     'basketItems'=>['itemWishListIds'=>$in['saved']], 'pdpQuickview'=>false, 'lang'=>$lang
 ];

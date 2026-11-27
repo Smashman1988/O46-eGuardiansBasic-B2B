@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/fixtures/WishStock.php';
 // php tests/card_image_loading.php <Twig autoload> <baseline views directory> <report.json>
 // Real Twig renders: media selection and image fallbacks may change; all other
 // card content, prices, URLs, order, attributes and service calls must not.
@@ -22,7 +23,7 @@ class ImageCardFixture {
     function noop() { return ''; }
     function url($data) { $this->count('itemURL');return '/'.$this->lang.'/product-'.$data['variation']['itemId'].'/'; }
     function name($data) { $this->count('itemName');return $data['texts']['name1']; }
-    function attributes($id) { $this->count('attributes');return ['attributes'=>[['type'=>'box','values'=>[['position'=>1,'name'=>'M'],['position'=>2,'name'=>'L & XL']]]]]; }
+    function attributes($id) { $this->count('attributes');return fixtureAvailableCardMap(['attributes'=>[['type'=>'box','values'=>[['position'=>1,'name'=>'M'],['position'=>2,'name'=>'L & XL']]]]]); }
     function batch($ids) { $this->count('batch');$maps=[];foreach($ids as $id)$maps[$id]=$this->attributes($id);return $maps; }
     function order($rows,$key) { usort($rows,function($a,$b)use($key){return $a[$key]<=>$b[$key];});return $rows; }
 }

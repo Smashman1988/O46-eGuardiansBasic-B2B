@@ -25,7 +25,7 @@ const shapes={single:[[],[[]]], sizes:[['size'],[[1],[2],[3]]], colors:[['color'
     duplicate:[['size'],[[1],[1]]], unit:[[],[[],[]]], many:[['size'],Array.from({length:72},(_,i)=>[i+1])]};
 function inputs(config, saved) {
     const [keys, combos] = shapes[config.shape];
-    return {lang:config.lang, baseline:!!config.baseline,base:101,saved:[...saved],
+    return {lang:config.lang, unavailable:config.unavailable || [], baseline:!!config.baseline,base:101,saved:[...saved],
         attributes:keys.map(k => ({attributeId:dims[k].id,name:dims[k].names[langs.indexOf(config.lang)],
             values:[...new Set(combos.map(c=>c[keys.indexOf(k)]))].map(v=>({attributeValueId:v,name:dims[k].values[v-1]||String(v)}))})),
         dialogShells:!!config.dialogShells, units:config.shape==='unit'?{31:'1 Stück',32:'6 Stück'}:{},
@@ -84,13 +84,14 @@ async function main(){
             const basket={itemQuantity:0,itemSum:0,currency:'EUR',shippingCountryId:1,itemWishListIds:[...saved]};
             if(p==='/rest/io/basket/')return route.fulfill({json:{data:basket}});
             if(p==='/rest/io/session/')return route.fulfill({json:{data:{basket}}});
-            if(p==='/rest/io/variations/batch')return route.fulfill({json:{data:{items:Object.fromEntries(url.searchParams.get('ids').split(',').map(id=>[id,{id:Number(id),stock:id==='103'?0:6}]))}}});
+            if(p==='/rest/io/variations/batch')return route.fulfill({json:{data:{items:Object.fromEntries(url.searchParams.get('ids').split(',').map(id=>[id,{id:Number(id),stock:id==='103'?0:6,isSalable:!(config.unavailable || []).includes(Number(id))}]))}}});
             if(p==='/info/')return route.fulfill({json:{data:{description1:'<nav aria-label="Sprache"><a href="/de/">Deutsch</a> · <a href="/en/">English</a> · <a href="/fr/">Français</a> · <a href="/it/">Italiano</a> · <a href="/es/">Español</a></nav>'}}});
             throw Error('Unexpected route: '+p);
         });
         await page.goto('https://'+(config.shop?'b2b.outlet46.de':'fixture.test')+'/produkt/');
         await expect(page.locator('body')).toHaveAttribute('data-ready','1');
         await expect(page.locator('.eg-row').first()).toBeVisible();
+        if(!config.baseline) await expect(page.locator('.eg-row').first()).toHaveAttribute('data-eg-wish-available',/true|false/);
     }
     async function check(name,fn) {
         try {await fn();results.push({name,pass:true});}
@@ -135,16 +136,22 @@ async function main(){
         for(const [shape,label,count] of [['sizes','Größe',3],['colors','Farbe',2]]){
             await check('Nur '+label,async()=>{await open(shape);await heart().click();await expect(modal().locator('legend')).toHaveText([label]);assert.equal(await modal().locator('[data-wish-id]').count(),count);});
         }
+        await check('Einzelvariante ohne Bestand ist auch ohne Matrix gesperrt',async()=>{
+            await open('single',{unavailable:[101]});await heart().click();
+            await expect(page.locator('[data-wish-notice]')).toContainText('Nicht verfügbar');
+            assert.deepEqual(writes,[]);
+        });
         await check('Farbe und Größe · echte Kombinationen, ausverkaufte Variante, Doppelklick und Reload',async()=>{
             await open();await heart().click();await expect(save()).toBeDisabled();await expect(modal().locator('legend')).toHaveText(['Farbe']);
             await modal().getByRole('button',{name:'Marine'}).click();await expect(modal().locator('legend')).toHaveText(['Farbe','Größe']);
             assert.deepEqual(await modal().locator('[data-wish-id]').evaluateAll(a=>a.map(b=>b.dataset.wishId)),['101','102']);
             await modal().getByRole('button',{name:'Olive'}).click();await expect(save()).toBeDisabled();await expect(option(103)).toContainText('Nicht verfügbar');
-            assert.equal(await modal().locator('[data-wish-id]').count(),1);await option(103).click();assert.equal(writes.length,0);
+            assert.equal(await modal().locator('[data-wish-id]').count(),1);await expect(option(103)).toBeDisabled();
+            await expect(save()).toBeDisabled();assert.equal(writes.length,0);
+            await modal().getByRole('button',{name:'Marine'}).click();await option(102).click();
             let release;gate=new Promise(r=>{release=r;});await save().click();await expect(save()).toBeDisabled();await expect(heart()).toHaveAttribute('aria-pressed','false');
             release();gate=null;await closed();await expect(heart()).toHaveAttribute('aria-pressed','true');
-            assert.deepEqual(writes,[{method:'POST',id:103}]);await page.reload();await expect(heart()).toHaveAttribute('aria-pressed','true');
-            await heart().click();await modal().getByRole('button',{name:'Olive'}).click();await option(103).click();await expect(option(103)).toContainText('Bereits auf der Merkliste');await expect(save()).toBeDisabled();assert.equal(writes.length,1);
+            assert.deepEqual(writes,[{method:'POST',id:102}]);await page.reload();await expect(heart()).toHaveAttribute('aria-pressed','true');
         });
         await check('PDP-Matrixauswahl und vorhandene Vormerkung',async()=>{
             await open('both',{saved:[102]});await page.locator('[data-eg-variation-id="102"] [data-eg-qty]').focus();
@@ -206,10 +213,10 @@ async function main(){
         });
         for(const lang of langs)await check('Sprache '+lang,async()=>{
             await open('both',{lang,saved:[103]});await heart().click();
-            await modal().getByRole('button',{name:'Olive'}).click();await option(103).click();
+            await modal().getByRole('button',{name:'Olive'}).click();await expect(option(103)).toBeDisabled();
             await expect(modal().locator('legend')).toHaveText([dims.color.names[langs.indexOf(lang)],dims.size.names[langs.indexOf(lang)]]);
             const expected={de:['Nicht verfügbar','Bereits auf der Merkliste'],en:['Not available','Already on your wish list'],fr:['Non disponible','Déjà dans votre liste de souhaits'],it:['Non disponibile','Già nella lista dei desideri'],es:['No disponible','Ya está en tu lista de deseos']}[lang];
-            for(const s of expected)await expect(option(103)).toContainText(s);
+            await expect(option(103)).toContainText(expected[0]);await expect(option(103)).not.toContainText(expected[1]);
             assert.doesNotMatch(await modal().innerText(),/::Template|wishAlreadySaved/);await expect(save()).toBeDisabled();
         });
         for(const width of [320,360,390,430,768,1024,1440])await check('Dialoge bei '+width+' px · Touch, Innen-Scroll und Trefferfläche',async()=>{
@@ -274,7 +281,7 @@ async function main(){
                 if(baseline){await heart().click();await expect(heart()).toHaveAttribute('aria-pressed','true');}
                 else {await heart().click();await expect(modal()).toBeVisible();await modal().getByRole('button',{name:'Marine'}).click();await option(102).click();}
                 await shot((baseline?'vorher':'nachher')+'-herz-'+width);if(!baseline){
-                    await modal().getByRole('button',{name:'Olive'}).click();await option(103).click();
+                    await modal().getByRole('button',{name:'Olive'}).click();await expect(option(103)).toBeDisabled();
                     await shot('nicht-verfuegbar-'+width);await modal().locator('.close').click();await closed();
                 }
                 await page.locator('#info').click();await expect(page.locator('.dynamicModal').getByText('Français')).toBeVisible();await page.waitForTimeout(350);

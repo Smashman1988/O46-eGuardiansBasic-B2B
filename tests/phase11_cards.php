@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/fixtures/WishStock.php';
 require_once __DIR__.'/card_markup_contract.php';
 // php tests/phase11_cards.php <Twig autoload> <before views directory> <report.json>
 // Byte-for-byte real Twig comparisons; platform services are local fixtures.
@@ -34,7 +35,7 @@ class Phase11CardFixture {
     function path($name) { $this->count('pluginPath'); return '/fixture/'.$name; }
     function url($data) { $this->count('itemURL'); return '/'.$this->language.'/product-'.$data['variation']['itemId'].'/'; }
     function name($data) { $this->count('itemName'); return $data['texts']['name1']; }
-    function attributes($id) { $this->count('attributes'); return ['attributes' => $id % 3 ? [['type'=>'box', 'values'=>[['position'=>2, 'name'=>'L & XL'], ['position'=>1, 'name'=>'M']]]] : []]; }
+    function attributes($id) { $this->count('attributes'); return fixtureAvailableCardMap(['attributes' => $id % 3 ? [['type'=>'box', 'values'=>[['position'=>2, 'name'=>'L & XL'], ['position'=>1, 'name'=>'M']]]] : []]); }
     function batch($ids) { $this->count('batchHelper'); $out=[]; foreach ($ids as $id) $out[$id]=$this->attributes($id); return $out; }
     function order($values, $key) { usort($values, function($a,$b) use ($key) { return $a[$key] <=> $b[$key]; }); return $values; }
     function partial($name) { return 'layout'; }

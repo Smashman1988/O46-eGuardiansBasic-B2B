@@ -22,13 +22,26 @@ set_error_handler(function ($level, $message) use (&$deprecations) {
 });
 function check($ok, $message) { if (!$ok) throw new \RuntimeException($message); }
 function pluginApp($class, $params = []) {
+    if ($class === \GuardiansBasicB2B\Services\WishListAvailability::class) {
+        require_once __DIR__.'/fixtures/WishStock.php';
+        return fixtureWishStock($class);
+    }
     if ($class === \UnexpectedValueException::class) return new \UnexpectedValueException($params['message']);
     check($class === \Plenty\Modules\Webshop\ItemSearch\Services\ItemSearchService::class, 'Unexpected service '.$class);
     return $GLOBALS['attributeService'];
 }
 class AttributeFixture {
     public $singles = [], $batches = [], $omit = false;
-    function result($id) { return ['attributes' => $id % 2 ? [['type'=>'box','values'=>[['position'=>2,'name'=>'L'],['position'=>1,'name'=>'M']]]] : [], 'documents'=>[['id'=>$id,'ignored'=>'same source payload']]]; }
+    function result($id) {
+        $values = [['attributeValueId'=>1,'position'=>2,'name'=>'L'],['attributeValueId'=>2,'position'=>1,'name'=>'M']];
+        $attrs = $id % 2 ? [['attributeId'=>1,'name'=>'Größe','type'=>'box','values'=>$values]] : [];
+        $rows = [];
+        foreach ($attrs ? [1,2] : [0] as $value) {
+            $rows[] = ['variationId'=>$id*10+$value,'isSalable'=>true,
+                'attributes'=>$value ? [['attributeId'=>1,'attributeValueId'=>$value]] : []];
+        }
+        return ['attributes'=>$attrs, 'variations'=>$rows, 'documents'=>[['id'=>$id,'ignored'=>'same source payload']]];
+    }
     function getResult($factory) { $this->singles[]=$factory; return $this->result($factory['itemId']); }
     function getResults($factories) {
         $this->batches[]=$factories; $results=[];

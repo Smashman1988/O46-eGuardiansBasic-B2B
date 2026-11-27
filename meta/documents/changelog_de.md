@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Größenanzeige und Merkliste berücksichtigen kaufbare Varianten mit positivem Nettobestand. Beim Öffnen der Merkliste entfernt IO bestätigt ausverkaufte oder fehlende Varianten aus der eigenen Liste. Unklare Bestandsantworten lassen gespeicherte Einträge bestehen.
+
 - Auf schmalen Displays bleibt z. B. 179,88 € in einer Zeile. Bei längeren Beträgen kann die Währung weiterhin unter dem Betrag stehen.
 - Warenkorbsymbol, Mengenanzeige und Abstände zu Konto und Merkliste orientieren sich wieder am ursprünglichen Header. Bei schmalen Displays bleibt die Logobreite erhalten. Lange Währungskürzel können unter dem Betrag stehen.
 - Wenn der schwebende Kontaktbutton den Galeriezoom verdecken würde, bleibt der Zoom bedienbar.

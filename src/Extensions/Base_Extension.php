@@ -123,8 +123,15 @@ class Base_Extension extends Twig_Extension
         return ['values' => $values, 'selected' => $selected, 'active' => $active];
     }
 
-    public function getAttributesWithImages($itemId){
-        return pluginApp(ItemSearchService::class)->getResult($this->cardAttributeFactory($itemId));
+    public function getAttributesWithImages($itemId, $itemData = null){
+        $result = pluginApp(ItemSearchService::class)->getResult($this->cardAttributeFactory($itemId));
+        $result['wishChoices'] = $this->cardWishChoices($result);
+        $maps = [$itemId => ['wishChoices' => $result['wishChoices'], 'attributes' => $result['attributes'] ?? []]];
+        $this->completeWishChoices($maps, [['data' => $itemData]]);
+        $result['wishChoices'] = $maps[$itemId]['wishChoices'];
+        $result['availableSizes'] = $maps[$itemId]['availableSizes'];
+        $result['attributes'] = $maps[$itemId]['attributes'];
+        return $result;
     }
 
     /** Index the existing item result once; the first property for an ID wins. */
@@ -150,7 +157,7 @@ class Base_Extension extends Twig_Extension
         return VariationAttributeMap::getSearchFactory(['itemId' => $itemId, 'afterKey' => null]);
     }
 
-    public function getCardAttributeMaps(array $itemIds, bool $firstBoxOnly = false): array
+    public function getCardAttributeMaps(array $itemIds, bool $firstBoxOnly = false, iterable $items = []): array
     {
         $mapsByItem = [];
         // Attribute maps can include documents and images. Keep only the attributes
@@ -170,11 +177,199 @@ class Base_Extension extends Twig_Extension
                 if ($firstBoxOnly && is_array($attributes)) {
                     $attributes = $this->firstCardBox($attributes);
                 }
-                $mapsByItem[$id] = ['attributes' => $attributes];
+                $mapsByItem[$id] = ['attributes' => $attributes, 'wishChoices' => $this->cardWishChoices($results[$key])];
             }
             unset($results);
         }
+        $this->completeWishChoices($mapsByItem, $items);
         return $mapsByItem;
+    }
+
+    /** IO paginates very large attribute maps. Batch only their outstanding pages. */
+    private function completeWishChoices(array &$maps, iterable $items): void
+    {
+        $pending = [];
+        foreach ($maps as $id => $map) {
+            if (isset($map['wishChoices']['afterKey'])) {
+                $pending[$id] = $map['wishChoices']['afterKey'];
+            }
+        }
+        $seen = [];
+        while ($pending) {
+            $next = [];
+            foreach (array_chunk($pending, 24, true) as $group) {
+                $factories = [];
+                foreach ($group as $id => $cursor) {
+                    $key = json_encode($cursor);
+                    if (isset($seen[$id][$key])) {
+                        throw pluginApp(\UnexpectedValueException::class, ['message' => 'Repeated variation map cursor for ' . $id]);
+                    }
+                    $seen[$id][$key] = true;
+                    $factories['item' . $id] = VariationAttributeMap::getSearchFactory(['itemId' => $id, 'afterKey' => $cursor]);
+                }
+                $results = pluginApp(ItemSearchService::class)->getResults($factories);
+                foreach ($group as $id => $cursor) {
+                    if (!isset($results['item' . $id]['variations'])) {
+                        throw pluginApp(\UnexpectedValueException::class, ['message' => 'Missing variation map page for ' . $id]);
+                    }
+                    $result = $results['item' . $id];
+                    $page = $this->cardWishChoices($result);
+                    $this->mergeCardSizeValues($maps[$id]['attributes'], $result['attributes'] ?? []);
+                    $choices = &$maps[$id]['wishChoices'];
+                    $choices['rows'] += $page['rows'];
+                    foreach ($page['names'] as $attributeId => $field) {
+                        if (isset($choices['names'][$attributeId])) {
+                            $choices['names'][$attributeId]['values'] += $field['values'];
+                        } else {
+                            $choices['names'][$attributeId] = $field;
+                        }
+                    }
+                    unset($choices['afterKey'], $choices);
+                    if (isset($page['afterKey'])) {
+                        $next[$id] = $page['afterKey'];
+                    }
+                }
+            }
+            $pending = $next;
+        }
+        $this->checkWishStock($maps, $items);
+        foreach ($maps as &$map) {
+            $sizes = ['any' => false, 'values' => []];
+            foreach ($map['wishChoices']['rows'] as $row) {
+                if ($row[0]) {
+                    $sizes['any'] = true;
+                    foreach ($row[1] as $attributeId => $valueId) {
+                        $sizes['values'][$attributeId][$valueId] = true;
+                    }
+                }
+            }
+            $map['availableSizes'] = $sizes;
+        }
+        unset($map);
+    }
+
+    private function mergeCardSizeValues(array &$attributes, array $page): void
+    {
+        $box = $this->firstCardBox($page)[0] ?? null;
+        if (!is_array($box) || ($box['type'] ?? null) !== 'box' || !isset($box['attributeId'])) {
+            return;
+        }
+        foreach ($attributes as &$field) {
+            if (!is_array($field) || ($field['type'] ?? null) !== 'box') {
+                continue;
+            }
+            if (($field['attributeId'] ?? null) == $box['attributeId']) {
+                $values = array_column($field['values'] ?? [], null, 'attributeValueId');
+                $field['values'] = array_values($values + array_column($box['values'] ?? [], null, 'attributeValueId'));
+            }
+            return;
+        }
+        unset($field);
+        $attributes[] = $box;
+    }
+
+    private $wishAvailability;
+
+    private function checkWishStock(array &$maps, iterable $items): void
+    {
+        $ids = [];
+        foreach ($maps as $map) {
+            foreach ($map['wishChoices']['rows'] as $id => $row) {
+                if ($row[0]) {
+                    $ids[$id] = true;
+                }
+            }
+        }
+        if (!$ids) {
+            return;
+        }
+        $this->wishAvailability = $this->wishAvailability ?? pluginApp(\GuardiansBasicB2B\Services\WishListAvailability::class);
+        $status = $this->wishAvailability->forPicker(array_keys($ids), $items);
+        foreach ($maps as &$map) {
+            foreach ($map['wishChoices']['rows'] as $id => &$row) {
+                $row[0] = $row[0] && ($status[$id] ?? false);
+            }
+            unset($row);
+        }
+        unset($map);
+    }
+
+    /** Send only the IDs, sale flags and labels used by the shared picker. */
+    private function cardWishChoices(array $result): array
+    {
+        $names = [];
+        foreach ($result['attributes'] ?? [] as $field) {
+            if (!is_array($field) || !isset($field['attributeId'], $field['name'])) {
+                continue;
+            }
+            $values = [];
+            foreach ($field['values'] ?? [] as $value) {
+                $values[$value['attributeValueId']] = $value['name'];
+            }
+            $names[$field['attributeId']] = ['name' => $field['name'], 'values' => $values];
+        }
+        $choices = $this->formatWishChoices($result['variations'] ?? [], $names);
+        if (!empty($result['afterKey'])) {
+            $choices['afterKey'] = $result['afterKey'];
+        }
+        return $choices;
+    }
+
+    private function formatWishChoices(iterable $variations, array $names, array $salability = [], array $units = [], $itemData = null, bool $selectorLabels = false): array
+    {
+        if ($selectorLabels) {
+            $labels = [];
+            foreach ($names as $field) {
+                $labels[$field['attributeId']] = ['name' => $field['name'],
+                    'values' => array_column($field['values'], 'name', 'attributeValueId')];
+            }
+            $names = $labels;
+        }
+        $rows = [];
+        foreach ($variations as $variation) {
+            $id = $variation['variationId'] ?? null;
+            if (preg_match('/\A[0-9]+\z/', (string)$id) !== 1 || (int)$id < 1) {
+                continue;
+            }
+            $attributes = [];
+            foreach ($variation['attributes'] ?? [] as $pair) {
+                [$attributeId, $valueId] = $this->attributeIds($pair, true);
+                $attributes[$attributeId] = $valueId;
+            }
+            $salable = $salability[$id] ?? $variation['isSalable'] ??
+                (($itemData['item']['flagTwo'] ?? null) == 3 ||
+                ($id == ($itemData['variation']['id'] ?? null) && ($itemData['filter']['isSalable'] ?? false)));
+            if ($id == ($itemData['variation']['id'] ?? null) && isset($itemData['filter']['isSalable']) && !$itemData['filter']['isSalable']) {
+                $salable = false;
+            }
+            $rows[$id] = [$salable === true || $salable === 1, $attributes];
+            $unit = $variation['unitName'] ?? $units[$variation['unitCombinationId'] ?? ''] ?? '';
+            if ($unit !== '') {
+                $rows[$id][] = $unit;
+            }
+        }
+        return ['rows' => $rows, 'names' => $names];
+    }
+
+    /** IO supplies offsets or public properties. When a model exposes both, offsets win. */
+    private function attributeIds($pair, bool $required): array
+    {
+        if (!is_object($pair) || get_class($pair) !== 'stdClass') {
+            try {
+                return $required
+                    ? [$pair['attributeId'], $pair['attributeValueId']]
+                    : [$pair['attributeId'] ?? null, $pair['attributeValueId'] ?? null];
+            } catch (\Error $error) {
+                // Only a property-only object falls back. Propagate errors from the model's own getter.
+                if (!is_object($pair) || $error->getFile() !== __FILE__ ||
+                    $error->getMessage() !== 'Cannot use object of type ' . explode("\0", get_class($pair), 2)[0] . ' as array') {
+                    throw $error;
+                }
+            }
+        }
+        return $required
+            ? [$pair->attributeId, $pair->attributeValueId]
+            : [$pair->attributeId ?? null, $pair->attributeValueId ?? null];
     }
 
     private function firstCardBox(array $attributes): array

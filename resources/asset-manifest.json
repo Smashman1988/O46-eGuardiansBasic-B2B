@@ -18,16 +18,16 @@
       "sha256": "c12f85d9e3235d50bc4c9bf7cf8d1e90188c8009da8fd0a983849ad3b015d0ca"
     },
     "js/core.min.js": {
-      "version": 32,
-      "sha256": "99f132c5ce2bba4e8b6bcd5ed7d8907e9073075ad04f88847c4ad7c2cc3d36a1"
+      "version": 35,
+      "sha256": "3faa3d0f5e5408c121c001ba266e5245b64618600145bad230245991252d693e"
     },
     "js/facets.min.js": {
       "version": 2,
       "sha256": "838495844a40d52b99cc50f1e7ef69be19dcaa27a5d3ec4591c0bc8b462cd2f3"
     },
     "js/item.min.js": {
-      "version": 18,
-      "sha256": "a855d01449c9974493aee05b6b3a5c3a2f7b61fdaa68cb823b56149a407c89c5"
+      "version": 21,
+      "sha256": "fc0d6f4f80e4a3f1429234e60ebdd04d542c1e62afa8559dcac2a73977ea569e"
     },
     "js/jquery-3.7.1.min.js": {
       "version": 1,
@@ -42,8 +42,8 @@
       "sha256": "0347bd5cdfe58c7317f683082b8c89ec78bbbc44afe3852499462d679fcc25b4"
     },
     "js/matrix.min.js": {
-      "version": 9,
-      "sha256": "cbb3f9e0aef148e8e94ddf77cd83b130de11c179b08ea79c83955f353a3c10f1"
+      "version": 10,
+      "sha256": "83c72d8ce5ec7b3c0aeffb274376058b5173a22d7238ca662c8122ef6a555793"
     },
     "js/vue.min.js": {
       "version": 5,

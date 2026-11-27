@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/fixtures/WishStock.php';
 // php tests/list_render_preparation.php <Twig autoload> <baseline resources/views> <report.json>
 require $argv[1];
 require_once __DIR__.'/card_markup_contract.php';
@@ -18,7 +19,7 @@ class ListPreparationFixture {
     function path($plugin) { $this->count('plugin_path'); return '/fixture/'.$plugin; }
     function url($data) { $this->count('itemURL'); return '/'.$this->language.'/product-'.($data['variation']['itemId']??'').'/'; }
     function name($data) { $this->count('itemName'); return $data['texts']['name1']??''; }
-    function map($id) { return ['attributes'=>[['type'=>'image','values'=>[]],['type'=>'box','values'=>[['position'=>2,'name'=>'L & XL'],['position'=>1,'name'=>'M']]]]]; }
+    function map($id) { return fixtureAvailableCardMap(['attributes'=>[['type'=>'image','values'=>[]],['type'=>'box','values'=>[['position'=>2,'name'=>'L & XL'],['position'=>1,'name'=>'M']]]]]); }
     function attributes($id) { $this->count('singleAttributes'); return $this->map($id); }
     function batch($ids) { $this->count('batchHelper'); $out=[]; foreach($ids as $id) $out[$id]=$this->map($id); return $out; }
     function order($rows,$key) { $this->count('orderByKey'); usort($rows,function($a,$b)use($key){return $a[$key]<=>$b[$key];});return $rows; }

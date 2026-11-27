@@ -165,6 +165,7 @@ class VariationBatchResource extends ApiResource
             $items[(string)$id] = [
                 'id'     => (int)$id,
                 'stock'  => $stock,
+                'isSalable' => $doc['filter']['isSalable'] ?? null,
                 'price'  => $price,
                 'ean'    => $ean,
                 'images' => $images
