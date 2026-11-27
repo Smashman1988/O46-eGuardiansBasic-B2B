@@ -25,9 +25,16 @@ async function main() {
                 panel.innerHTML='<div data-eg-size-matrix data-eg-mode="color"><div class="eg-size-matrix-table"><div class="eg-size-matrix-body"></div></div>'+
                     '<span data-eg-total-sum></span><button data-eg-matrix-add>Add</button><span data-eg-matrix-status data-partial="partial" data-unavailable="error"></span></div>';
                 document.body.append(panel);
-                egInitSizeMatrices(panel);
             };
             mount('pdp',[1,2,3,4,5]); mount('qv',[2,4,6]);
+        });
+        // Let the actual MutationObserver mount both roots before delivering API
+        // replies. A scan left pending here could otherwise retry the simulated
+        // 503 before the assertion that checks its error state.
+        await page.waitForFunction(() => requests.length >= 2);
+        await page.evaluate(() => {
+            egInitSizeMatrices(document.querySelector('#pdp'));
+            egInitSizeMatrices(document.querySelector('#qv'));
         });
         async function row(id, group='pdp') {
             return page.locator('#'+group+' [data-eg-variation-id="'+id+'"]').evaluate(el=>{
