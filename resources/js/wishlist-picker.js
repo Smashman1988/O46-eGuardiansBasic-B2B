@@ -218,11 +218,15 @@ O46Core.wishPicker = (function () {
             const ticket = owner;
             const method = remove ? 'remove' : 'add';
             eGuardians.item.watchList[method](id, (response, code) => {
-                if (ticket !== owner) return;
-                pending = false;
-                heart.removeAttribute('aria-busy');
                 const ok = !response?.error && (remove ? code === 200 && response?.data === true :
                     code === 201 && String(response?.data?.variationId) === id);
+                if (ticket !== owner) {
+                    // Reconcile only the current owner when this write outlives its original view.
+                    if (ok) O46Core.basketHeader.refreshAfterWrite(true);
+                    return;
+                }
+                pending = false;
+                heart.removeAttribute('aria-busy');
                 if (ok) {
                     if (remove) saved.delete(id); else saved.add(id);
                     sync(saved);

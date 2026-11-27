@@ -2,13 +2,13 @@
   "css/checkout.min.css": 1,
   "css/contact-widget.css": 3,
   "css/main.min.css": 44,
-  "js/cat.min.js": 12,
-  "js/core.min.js": 48,
+  "js/cat.min.js": 13,
+  "js/core.min.js": 49,
   "js/facets.min.js": 2,
-  "js/item.min.js": 25,
+  "js/item.min.js": 26,
   "js/jquery-3.7.1.min.js": 1,
   "js/magiczoom.min.js": 1,
-  "js/main.min.js": 7,
-  "js/matrix.min.js": 10,
-  "js/vue.min.js": 5
+  "js/main.min.js": 8,
+  "js/matrix.min.js": 11,
+  "js/vue.min.js": 6
 }

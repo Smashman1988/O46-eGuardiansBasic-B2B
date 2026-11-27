@@ -1259,12 +1259,7 @@ O46Core.matrix = function () {
 
   // === BASKET UI ===
   function showBasketConfirmation() {
-    window.eGuardians?.basket?.openBasketPreviewSmall?.(function () {
-      var $jq = window.jQuery || window.$;
-      if (!$jq) return;
-      $jq("html").addClass("basket-prev-small-open");
-      setTimeout(function () { $jq("html").removeClass("basket-prev-small-open"); }, 3000);
-    });
+    window.eGuardians?.basket?.openBasketPreviewSmall?.();
   }
 
   function addItemsToBasketBatch(items) {

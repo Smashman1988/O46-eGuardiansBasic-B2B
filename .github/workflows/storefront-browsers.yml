@@ -101,12 +101,22 @@ jobs:
           ref: 9b7c6212bccae75a4644da723dfa7e2af176f044
           path: .cache/test-io
           persist-credentials: false
+      - name: Load the tested Ceres wishlist component
+        if: matrix.project == 'chromium'
+        uses: actions/checkout@v4
+        with:
+          repository: plentymarkets/plugin-ceres
+          ref: ad08dd0f7b3a3cc6af3b4fc03f491287df47213b
+          path: .cache/test-ceres
+          persist-credentials: false
       - name: Check public card HTML and private session reads
         if: matrix.project == 'chromium'
         run: |
           node tests/wishlist_cache.cjs
           php tests/wishlist_logout.php .cache/test-io
           node tests/wishlist_isolation.cjs
+          npm run test:basket-toast
+          npm run test:wishlist-ceres
 
       - name: Identify anonymous preview from a fresh browser
         if: matrix.project == 'chromium' && startsWith(github.ref_name, 'b2b-browser-test-')

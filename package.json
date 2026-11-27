@@ -4,6 +4,8 @@
   "scripts": {
     "test": "npm run test:plentyone && npm run check:assets",
     "test:plentyone": "node tests/plentyone_php.cjs",
+    "test:wishlist-ceres": "node tests/wishlist_ceres.cjs",
+    "test:basket-toast": "node tests/basket_toast.cjs",
     "test:cross": "playwright test --config=playwright.config.cjs",
     "build": "node scripts/build-matrix-assets.cjs",
     "check:assets": "node scripts/build-matrix-assets.cjs --check",
