@@ -1,11 +1,14 @@
 <div id="eg-wish-picker" class="modal" data-eg-dialog role="dialog" tabindex="-1" aria-hidden="true"
      aria-labelledby="eg-wish-title" aria-describedby="eg-wish-hint"
-     data-saved="{{ savedWishIds|json_encode|e('html_attr') }}"
      data-available="{{ (itemData.filter.isSalable|default(false) and itemData.stock.net|default(0) > 0 ? [itemData.variation.id] : [])|json_encode|e('html_attr') }}"
      data-attributes="{{ itemAttributes.attributes|default({})|json_encode|e('html_attr') }}"
      {% if itemAttributes.units|default([])|length > 1 %}
      data-units="{{ variationsWithAttributes|map(v => [v.variationId ~ '', itemAttributes.units[v.unitCombinationId]|default('')])|json_encode|e('html_attr') }}"
      {% endif %}
+     data-add="{{ trans('GuardiansBasicB2B::Template.wishAdd') }}"
+     data-remove="{{ trans('GuardiansBasicB2B::Template.wishRemove') }}"
+     data-pack="{{ trans('GuardiansBasicB2B::Template.wishPack') }}"
+     data-unspecified="{{ trans('GuardiansBasicB2B::Template.wishUnspecified') }}"
      data-variant="{{ trans('GuardiansBasicB2B::Template.wishVariant') }}"
      data-saved-label="{{ trans('GuardiansBasicB2B::Template.wishAlreadySaved') }}"
      data-unavailable="{{ trans('GuardiansBasicB2B::Template.wishUnavailable') }}"

@@ -93,6 +93,11 @@ $result['gallery']=$twig->createTemplate($gallery)->render(['sortedItemImages'=>
 $matrix = divSource($pdp, '<div class="eg-size-matrix"');
 $colors = [['id'=>1,'name'=>'Grün','imageUrl'=>'/image/green.svg'],['id'=>2,'name'=>'Rot','imageUrl'=>'/image/red.svg']];
 $result['variations'] = array_map(fn($c) => ['variationId'=>100+$c['id'],'attributes'=>[['attributeId'=>9,'attributeValueId'=>$c['id']]]], $colors);
+$result['wishPicker'] = $twig->render('GuardiansBasicB2B::Item.Partials.WishListPicker', [
+    'itemData'=>['variation'=>['id'=>101],'filter'=>['isSalable'=>true],'stock'=>['net'=>5]],
+    'variationsWithAttributes'=>$result['variations'],
+    'itemAttributes'=>['attributes'=>[9=>['name'=>'Farbe','values'=>[1=>'Grün',2=>'Rot']]]]
+] + $context);
 $result['matrix'] = $twig->createTemplate($matrix)->render(['mode'=>'color','hasColor'=>true,'colorAttr'=>['attributeId'=>9,'values'=>$colors], 'variationsWithAttributes'=>$result['variations']]);
 $result['singleGallery']=$twig->createTemplate($gallery)->render(['sortedItemImages'=>[$images[0]],'mainImg'=>$images[0],'galleryCount'=>1,'itemData'=>[]]);
 $homepage=$templates['GuardiansBasicB2B::Homepage.Homepage'];

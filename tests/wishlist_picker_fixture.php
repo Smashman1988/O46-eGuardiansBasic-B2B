@@ -26,7 +26,7 @@ foreach ($in['attributes'] as $a) $names[$a['attributeId']] = [
     'name'=>$a['name'], 'values'=>array_column($a['values'], 'name', 'attributeValueId')
 ];
 $context['itemAttributes'] = ['attributes'=>$names, 'units'=>$in['units']];
-$prepare = $section($item, '{% set isInWishList', '{% set itemPrices');
+$prepare = $in['baseline'] ? $section($item, '{% set isInWishList', '{% set itemPrices') : '';
 $render = fn($s) => $twig->createTemplate($s)->render($context);
 $picker = $in['baseline'] ? '' : file_get_contents("$root/resources/views/Item/Partials/WishListPicker.twig");
 $dynamic = $section($in['layout'], $in['baseline'] ? '<div class="modal fade dynamicModal"' : '<div class="modal dynamicModal"', '<div data-eg-basket-preview');

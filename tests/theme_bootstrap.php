@@ -49,6 +49,7 @@ namespace Plenty\Plugin\Routing {
             $this->namespace = $options['namespace'];
             $callback($this);
         }
+        public function post($path, $controller) { $this->routes[$path] = $this->namespace . '\\' . $controller; }
         public function resource($path, $resource) { $this->routes[$path] = $this->namespace . '\\' . $resource; }
         public function get($path, $controller) { $this->routes[$path] = $this->namespace . '\\' . $controller; }
     }
@@ -102,10 +103,14 @@ namespace {
                   'getShopBuilderContent'=>'getShopBuilderContent', 'trackings'=>'getTrackings'] as $path => $method) {
             \BootstrapTest\check(($router->routes[$path] ?? null) === 'GuardiansBasicB2B\\Controllers\\ContentController@' . $method, 'HTML route ' . $path);
         }
-        \BootstrapTest\check(count($router->routes) === 7 && count($api->routes) === 4, 'all 11 route declarations retained');
+        \BootstrapTest\check(count($router->routes) === 7 && count($api->routes) === 8, 'all 15 route declarations retained');
         \BootstrapTest\check($api->routes['io/variations/batch'] === 'GuardiansBasicB2B\\Resources\\VariationBatchResource@index', 'batch route');
         \BootstrapTest\check($api->routes['guardiansbasicb2b/item/search/autocomplete'] === 'GuardiansBasicB2B\\Resources\\SearchAutocompleteResource@index', 'unique autocomplete route');
         \BootstrapTest\check(!isset($api->routes['io/item/search/autocomplete']), 'native IO autocomplete route is not overridden');
+        foreach (['io/basket'=>'WishListSessionResource@basket', 'io/session'=>'WishListSessionResource@index',
+                  'io/customer/login'=>'WishListLoginResource@store', 'guardiansbasic/wishlist/guest'=>'WishListResource@restoreGuest'] as $path=>$target) {
+            \BootstrapTest\check($api->routes[$path] === 'GuardiansBasicB2B\\Resources\\'.$target, 'private wishlist route '.$path);
+        }
         \BootstrapTest\check($api->routes['io/itemWishList'] === 'GuardiansBasicB2B\\Resources\\WishListResource', 'IO wishlist route uses availability guard');
     }
     echo "$assertions assertions passed; theme boot and routes preserved without native binding of plugin classes.\n";

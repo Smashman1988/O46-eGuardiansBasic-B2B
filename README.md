@@ -12,6 +12,29 @@ Ab Main-CSS v30 und Core v18 bleibt auch die geschlossene Navigation beim Größ
 
 `npm test` und der vorhandene Browserworkflow führen `npm run test:plentyone` aus. Der Test prüft den produktiven PHP-Code einschließlich aufgelöster Importe und eigener Methoden. Die Offline-Referenz liegt in `tests/fixtures/plentyone-stable7.json`. Bei einer Änderung der Plattformfreigaben die Funktions- und Klassenliste mit der [offiziellen Stable7-Referenz](https://developers.plentymarkets.com/en-gb/interface/stable7/NativePHPFunctionsAndClasses.html) abgleichen.
 
+### Merkliste, Sitzung und ShopBooster
+
+Kategorien liefern die öffentlichen Größen aus. Die zusätzlichen Kartenherzen warten auf die native B2C-Abnahme. Auf der Händler-Artikelseite liefern die vorhandene Variantenmatrix und der Bestand die kaufbaren Kombinationen. Der Merklisten-Picker enthält weder die persönliche ID-Liste noch einen individuell gesetzten Herzstatus im HTML.
+
+| Speicher | Inhalt und Lebensdauer |
+| --- | --- |
+| PlentyONE-Gastsitzung | IO speichert Varianten unter `SessionStorageRepositoryContract::GUEST_WISHLIST`, getrennt nach Plenty-ID. Das ist ein serverseitiger Sitzungsspeicher. |
+| Kundenkonto | IO persistiert Merklisteneinträge für Kontakt, Plenty-ID und konkrete Variante. |
+| Cookies | Die Plattform ordnet den Browser seiner Sitzung zu. Die Theme-Merkliste schreibt keine Cookies und speichert ihre Varianten-IDs in keinem Cookie. |
+| LocalStorage | Pro Origin, Theme, Plenty-ID und Webshop liegt höchstens eine Sicherung der bestätigten Gastvarianten vor. Sie enthält die exakten IDs und den Hash der letzten Gastsitzung. Der Headercache enthält Menge, Betrag, Währung, Versandland, einen Sitzungshash und Änderungsmetadaten. |
+| SessionStorage des Browsers | Der Header hält den Hash der bestätigten Sitzung. Kundenvarianten bleiben ausschließlich im Arbeitsspeicher der Seite und im persönlichen IO-Konto. |
+| Weitere Tabs | BroadcastChannel und das Storage-Ereignis melden eine Änderung ohne Varianten-IDs. Empfangende Tabs verwenden ihre eigene zentrale Sitzung. |
+
+Die privaten IO-Antworten von `/rest/io/session` und `/rest/io/basket` kennzeichnen Gast, Shop und Mandant serverseitig. Ceres verwendet seinen bestehenden Sitzungsabruf. Andere Seiten mit Merklistensteuerung verwenden einmal denselben zentralen Warenkorbabruf. Hover und Infinite Scroll arbeiten mit dem bestätigten JavaScript-Set. Eine Freigabe im Browsercache ersetzt keine aktuelle Bestätigung der persönlichen Liste.
+
+Bei erfolgreichem Login übernimmt die native IO-Migration die tatsächlichen Gastvarianten. Das Theme erfasst die Gastzeilen vor der Anmeldung und bestätigt die konkreten IDs im IO-Repository des aktuellen Kunden. Das gilt auch dann, wenn IO die Migration schon beim Erstellen der Loginantwort ausführt. Ein Schreib- oder Lesefehler erhält die unbestätigten Gastzeilen und die Wiederholungsmarkierung. Logout verwendet den originalen IO-Endpunkt. Der Browser verwirft den persönlichen Zustand und benachrichtigt andere Tabs. Jede neue Sitzung lädt ihre eigenen Daten.
+
+Ein Neustart mit gültiger Gastsitzung benötigt keine Wiederherstellungsschreibanfrage. Nach einem Sitzungsablauf kann nur ein serverseitig bestätigter Gast die gesicherten Varianten in dieselbe Shop-/Mandantenkombination übernehmen. Ein Schreibaufruf verarbeitet bis zu 5.000 IDs. Der Server prüft den Bestand in Gruppen von bis zu 100 IDs und übernimmt nur kaufbare Varianten. Nach einem unterbrochenen Login wird eine zur Anmeldung vorgemerkte Gastliste bis zur Klärung zurückgehalten. Bei gesperrtem oder gelöschtem LocalStorage arbeitet die native IO-Sitzung weiter. Ist auch die Sitzung abgelaufen, gibt es in diesem Browser keine Sicherung zur Wiederherstellung.
+
+`tests/wishlist_logout.php` prüft die privaten Routen und mit `O46_IO_ROOT` die originale IO-Migration. `tests/wishlist_isolation.cjs` startet einen echten lokalen Browserprozess mit demselben Profil erneut und prüft Gäste, zwei Kunden, weitere Tabs, verzögerte Antworten und Speicherausfälle. `tests/wishlist_cache.cjs` prüft öffentliches Karten-HTML und Netzwerkzugriffe bei 12, 24, 66, 100 und 500 Karten mit 0, 3 und 5.000 Einträgen.
+
+Einen öffentlichen ShopBooster-Treffer belegt der HTTP-Antwortheader `x-plenty-cache: hit` auf dem HTML-Dokument. Für Set 428 steht ausschließlich die private Vorschau zur Verfügung. Die dort gemessene Direktive `private, no-store` liefert keinen öffentlichen Nachweis. [PlentyONE-Handbuch zum Cache-Status](https://knowledge.plentyone.com/de-de/manual/main/webshop/ceres-einrichten.html)
+
 ### Browser- und Geräteprüfungen
 
 Der Workflow **B2B storefront browsers** prüft den getaggten B2B-Stand auf temporären Ubuntu-Runnern. Nach dem eigenen Commit und Push auf `develop` diese Befehle im Projektverzeichnis ausführen:

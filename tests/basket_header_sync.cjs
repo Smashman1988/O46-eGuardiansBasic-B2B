@@ -6,8 +6,8 @@ const { chromium } = require(process.env.O46_PLAYWRIGHT_MODULE || 'playwright');
 const origin = 'https://basket-header.test';
 const core = path.resolve(process.argv[2] || 'resources/js/core.js');
 const jquery = path.resolve('resources/js/jquery-3.7.1.min.js');
-const cacheKey = 'basketCache_header_v2';
-const scopeKey = 'o46-basket-scope';
+const cacheKey = 'basketCache_header_v3_b2b-default';
+const scopeKey = 'o46-basket-scope-b2b-default';
 
 function basket(quantity, itemSum) {
     return {
@@ -165,7 +165,7 @@ async function run(browser) {
         const record = JSON.parse(cache[cacheKey]);
         assert.ok(!Object.keys(cache).some(key => key.startsWith('basketCache_') && key !== cacheKey));
         assert.deepEqual(Object.keys(record.basket).sort(),
-            ['itemQuantity', 'itemSum', 'itemWishListIds', 'currency', 'shippingCountryId'].sort());
+            ['itemQuantity', 'itemSum', 'currency', 'shippingCountryId'].sort());
         assert.ok(!cache[cacheKey].includes('fixture-session-1'), 'raw IO session identity excluded from shared storage');
         assert.match(record.scope, /^[a-f\d]{64}$/);
         assert.equal(record.scope, await b.evaluate(key => sessionStorage.getItem(key), scopeKey));

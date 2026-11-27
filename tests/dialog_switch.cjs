@@ -48,7 +48,7 @@ function pageHtml(lang,single) {
         '<div class="relative eg-gallery-frame" data-eg-gallery-count="1">'+f.heart+'</div></div></div></div>'+f.matrix+'</div></article></main>'+
         f.dynamic+f.picker+headers.backdrop+'<button id="totop">↑</button><img alt="" width="1" height="1" src="/load-gate.svg">'+
         '<script id="app-data-custom" type="application/json">{"templateType":"item"}</script><script>window.activeLang='+JSON.stringify(lang)+
-        ';window.messageServiceTranslations={};window.addEventListener("load",()=>{eGuardians.initialize();document.body.dataset.ready=1;})</script>'+
+        ';window.messageServiceTranslations={};window.addEventListener("load",()=>{eGuardians.initialize();O46Core.basketHeader?.start();document.body.dataset.ready=1;})</script>'+
         '<script src="/assets/jquery-3.7.1.min.js"></script><script defer src="/assets/core.min.js"></script><script defer src="/assets/item.min.js" data-eg-matrix></script></body></html>';
     fragments.set(key,html);
     return html;
@@ -68,6 +68,7 @@ async function fixture(browser,lang,width,{early=false,single=false,height=850,s
     const pending = [], requests = [], errors = [], failed = [];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',r=>failed.push({path:new URL(r.url()).pathname,error:r.failure()?.errorText}));
+    const saved=new Set();
     let release;
     const gate = early ? new Promise(resolve=>release=resolve) : Promise.resolve();
     let releaseStock;
@@ -95,21 +96,27 @@ async function fixture(browser,lang,width,{early=false,single=false,height=850,s
         }
         if(p==='/rest/io/variations/batch') {
             await stockGate;
-            return route.fulfill({json:{data:{items:Object.fromEntries(variants.map(([id])=>[id,{id,stock:6}]))}}});
+            return route.fulfill({json:{data:{items:Object.fromEntries(variants.map(([id])=>[id,{id,stock:6,isSalable:true}]))}}});
         }
         if(req.isNavigationRequest() && p==='/accessoires-guenstig/')
             return route.fulfill({contentType:'text/html',body:'<title>Accessoires</title><h1>Accessoires</h1>'});
         if(p==='/rest/io/basket/' || p==='/rest/io/session/') {
-            const basket={itemQuantity:0,itemWishListIds:[],currency:'EUR'};
+            const basket={itemQuantity:0,itemSum:0,shippingCountryId:1,itemWishListIds:[...saved],currency:'EUR',sessionId:'dialog-fixture'};
             return route.fulfill({json:{data:p.includes('session')?{basket}:basket}});
         }
-        if(p==='/rest/io/itemWishList/' && single && req.method()==='POST')
-            return route.fulfill({status:201,json:{data:{variationId:Number(new URLSearchParams(req.postData()).get('variationId'))}}});
+        if(p==='/rest/io/itemWishList/' && single && req.method()==='POST') {
+            const variationId=Number(new URLSearchParams(req.postData()).get('variationId'));
+            saved.add(variationId);
+            return route.fulfill({status:201,json:{data:{variationId}}});
+        }
         errors.push('Unexpected request '+req.method()+' '+p);
         return route.abort();
     });
     await page.goto('https://fixture.test/produkt/',{waitUntil:'domcontentloaded'});
-    const ready=()=>expect(page.locator('body')).toHaveAttribute('data-ready','1');
+    const ready=async()=>{
+        await expect(page.locator('body')).toHaveAttribute('data-ready','1');
+        if(!baseline) await expect(page.locator(heartSelector)).toHaveAttribute('aria-pressed', /true|false/);
+    };
     if(!early) await ready();
     const modal=page.locator('.dynamicModal'), heart=page.locator(heartSelector);
     async function open(kind){

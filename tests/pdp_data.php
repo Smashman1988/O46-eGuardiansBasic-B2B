@@ -32,7 +32,7 @@ function preparation($source) {
     $start = strpos($source, '{# === Services & Daten === #}');
     $end = strpos($source, '{% import ', $start);
     if ($start === false || $end === false) { throw new RuntimeException('Preparation block missing'); }
-    return substr($source, $start, $end - $start) . '{{ [detailurl, variationsWithAttributes, basketItems, crossSellingList|default(null), enabledRoutes, lang, itemAttributes|default(null), isInWishList, itemPrices, hasRRP]|json_encode|raw }}';
+    return substr($source, $start, $end - $start) . '{{ [detailurl, variationsWithAttributes, basketItems, crossSellingList|default(null), enabledRoutes, lang, itemAttributes|default(null), isInWishList|default(null), itemPrices, hasRRP]|json_encode|raw }}';
 }
 $old = file_get_contents($argv[2]);
 $new = file_get_contents(__DIR__ . '/../resources/views/Item/SingleItem.twig');
@@ -59,8 +59,9 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $lang) {
                         'services' => array_fill_keys(['item','url','basket','localizationRepository','wishList'], $service), 'itemData' => ['prices' => $prices]]);
                     $results[$version] = ['data' => json_decode(trim($html), true, 512, JSON_THROW_ON_ERROR), 'calls' => $service->calls];
                 }
-                $removed = ['getVariationList','getBasePriceList'];
+                $removed = ['getVariationList','getBasePriceList','isItemInWishList'];
                 $expectedData = $results['old']['data'];
+                $expectedData[7] = null;
                 if (!$fullPage) {
                     $removed = array_merge($removed, ['getItemCrossSellingList','getAttributeNameMap']);
                     $expectedData[3] = null;
@@ -69,7 +70,7 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $lang) {
                 $kept = array_values(array_filter($results['old']['calls'], function ($name) use ($removed) { return !in_array($name, $removed, true); }));
                 // Both historical (two legacy unused getters) and immediately previous sources are accepted.
                 $legacyRemoved = strpos($old, 'getVariationList(') !== false ? 2 : 0;
-                $expectedRemoved = $legacyRemoved + ($fullPage ? 0 : 2);
+                $expectedRemoved = $legacyRemoved + ($fullPage ? 0 : 2) + count(array_keys($results['old']['calls'], 'isItemInWishList', true));
                 if ($expectedData !== $results['new']['data'] || $kept !== $results['new']['calls'] || count($results['old']['calls']) - count($kept) !== $expectedRemoved) {
                     throw new RuntimeException('Data or required service sequence changed');
                 }

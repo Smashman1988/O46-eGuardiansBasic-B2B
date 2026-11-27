@@ -71,6 +71,7 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts
           npm run test:plentyone
           php tests/wishlist_availability.php
+          php tests/wishlist_logout.php
           npx --no-install playwright test --list --project="$PROJECT" --reporter=json > .cache/cross-browser/planned.json
           composer --working-dir=.cache/browser-twig require --no-interaction --no-plugins --no-scripts --prefer-dist \
             twig/twig:3.30.0 symfony/deprecation-contracts:3.6.0 symfony/polyfill-mbstring:1.33.0 symfony/polyfill-ctype:1.33.0
@@ -92,6 +93,21 @@ jobs:
       - id: launch
         name: Launch and identify browser
         run: xvfb-run -a node tests/cross-browser/cloud-report.cjs launch
+      - name: Load the tested native IO migration implementation
+        if: matrix.project == 'chromium'
+        uses: actions/checkout@v4
+        with:
+          repository: plentymarkets/plugin-io
+          ref: 9b7c6212bccae75a4644da723dfa7e2af176f044
+          path: .cache/test-io
+          persist-credentials: false
+      - name: Check public card HTML and private session reads
+        if: matrix.project == 'chromium'
+        run: |
+          node tests/wishlist_cache.cjs
+          php tests/wishlist_logout.php .cache/test-io
+          node tests/wishlist_isolation.cjs
+
       - name: Identify anonymous preview from a fresh browser
         if: matrix.project == 'chromium' && startsWith(github.ref_name, 'b2b-browser-test-')
         run: node tests/cross-browser/preview-check.cjs >> "$GITHUB_STEP_SUMMARY"

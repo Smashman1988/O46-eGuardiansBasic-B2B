@@ -519,17 +519,17 @@ O46Core.apiservice.call(window);
         };
         this.watchList = {
             add: function(variationId, callback){
-                 var searchParams = {
+                 var searchParams = O46Core.basketHeader.wishParams({
                     variationId: variationId,
                     templateEvent: "tpl.item"
-                }
+                });
                 eGuardians.apiservice.post('/rest/io/itemWishList/', searchParams, callback);
             },
             remove: function(variationId, callback){
-                 var searchParams = {
+                 var searchParams = O46Core.basketHeader.wishParams({
                     variationId: variationId,
                     templateEvent: "tpl.item"
-                }
+                });
                 eGuardians.apiservice.delete('/rest/io/itemWishList/'+variationId, searchParams, callback);
             }
         };

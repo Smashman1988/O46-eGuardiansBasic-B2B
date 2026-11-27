@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The wish list picker shows sorted attribute choices and relevant pack sizes. Personal heart states are resolved in the browser. Signing out keeps personal wishlists in their respective accounts. With local storage available, guest favourites survive session expiry and merge into the current account on successful login.
+
 - Size labels and the wishlist use saleable variations with positive net stock. Opening the wishlist removes confirmed sold-out or missing variations from the current owner’s list. Inconclusive stock checks retain saved entries.
 
 - On narrow screens, amounts such as 179,88 € fit on one line. Longer amounts can still wrap before the currency.

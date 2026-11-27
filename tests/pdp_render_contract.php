@@ -92,10 +92,10 @@ function comparableProductHtml($html, $legacy) {
                 ($counter->hasAttribute('hidden') !== (count($thumbs)<2)) ||
                 (count($thumbs)>1 && trim($counter->textContent)!=='1 / '.count($thumbs)) ||
                 $xp->query('//button[@type="button" and @class="eg-gallery-expand" and @aria-label!=""]')->length!==1 ||
-                !in_array($wish->getAttribute('aria-pressed'),['true','false'],true)) throw new RuntimeException('Gallery controls or count changed');
+                $wish->hasAttribute('aria-pressed') || strpos($wish->getAttribute('class'),'item-in-wishlist') !== false) throw new RuntimeException('Gallery controls or count changed');
         }
         return json_encode([$photo->getAttribute('href'),$img->getAttribute('src'),$img->getAttribute('alt'),$img->getAttribute('fetchpriority'),$thumbs,
-            $wish->getAttribute('class'),$wish->getAttribute('data-eg-event'),trim($discount->textContent ?? '')],JSON_THROW_ON_ERROR);
+            ($legacy ? str_replace(' item-in-wishlist','',$wish->getAttribute('class')) : $wish->getAttribute('class')),$wish->getAttribute('data-eg-event'),trim($discount->textContent ?? '')],JSON_THROW_ON_ERROR);
     },$html);
     $html = str_replace(' data-eg-basket-currency="EUR"','',$html);
     if ($legacy) {
@@ -240,12 +240,9 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
     $pair[$version]=['html'=>$html,'sha256'=>hash('sha256',$html),'bytes'=>strlen($html),'texts'=>$svc->texts,'calls'=>$svc->calls,'containers'=>$svc->containers,'sorts'=>$svc->sorts,'fullPage'=>$full==='full','externalStyle'=>substr_count($html,'<style data-probe>'),'externalScript'=>substr_count($html,'<script data-probe>')];
 }
     $full=$pair['before']['fullPage'];$expected=$pair['before']['calls'];
-    $shouldUseSnapshot = is_array($case['snapshot'] ?? null) && $case['variation'] > 0;
-    if ($shouldUseSnapshot) {
-        $expected = array_values(array_filter($expected, fn ($call) => $call !== 'isItemInWishList'));
-    }
-    if (in_array('isItemInWishList', $pair['after']['calls'], true) === $shouldUseSnapshot) {
-        throw new RuntimeException('Unexpected wishlist lookup or missing fallback');
+    $expected = array_values(array_filter($expected, fn ($call) => $call !== 'isItemInWishList'));
+    if (in_array('isItemInWishList', $pair['after']['calls'], true) || strpos($pair['after']['html'], 'data-saved="') !== false) {
+        throw new RuntimeException('Private wishlist state in the public PDP');
     }
     if($full){$seen=false;foreach($expected as $index=>$call){if($call==='getBasketForTemplate'){if($seen){unset($expected[$index]);}else{$seen=true;}}}$expected=array_values($expected);}
     if ($full && strpos($headers['before'], '{% if isVueView %}') !== false) {

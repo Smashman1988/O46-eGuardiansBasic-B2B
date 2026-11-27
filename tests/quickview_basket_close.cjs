@@ -259,8 +259,10 @@ async function run() {
             assert.equal(pdp.page.url(),url);await expect(pdp.page.locator('.modal.show,.modal-backdrop')).toHaveCount(0);
             await pdp.heart.click();const picker=pdp.page.locator('#eg-wish-picker');
             await expect(picker).toBeVisible();
-            await expect(picker.locator('[data-wish-key="9-1"]')).toHaveText('Rosa');
-            await picker.locator('[data-wish-key="9-1"]').click();await picker.locator('[data-wish-id="1453158"]').click();
+            const color=picker.getByRole('group',{name:'Farbe'}).getByRole('button',{pressed:true});
+            await expect(color).toHaveText('Rosa');
+            await color.click();
+            await picker.locator('[data-wish-id="1453158"]').click();
             await expect(picker.locator('[data-wish-save]')).toBeEnabled();await pdp.page.keyboard.press('Escape');await expect(pdp.heart).toBeFocused();
             const account=await pdp.open('account'); await pdp.reply(account);await expect(pdp.modal.locator('form')).toBeVisible();
             await pdp.modal.locator('.close').click();await expect(pdp.modal).toBeHidden();assert.deepEqual(pdp.errors,[]);

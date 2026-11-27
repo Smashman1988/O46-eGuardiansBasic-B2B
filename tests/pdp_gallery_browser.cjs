@@ -104,7 +104,7 @@ async function run() {
             wrap.dataset.egVariations=JSON.stringify([{variationId:id,attributes:[]}]);
             if(!article.querySelector('[data-wish-notice]')) article.insertAdjacentHTML('beforeend','<span data-wish-notice role="status"></span>');
             if(!document.getElementById('eg-wish-picker')) article.insertAdjacentHTML('afterend','<div id="eg-wish-picker"><div data-wish-choices></div><p data-wish-status></p><button data-wish-save></button></div>');
-            Object.assign(document.getElementById('eg-wish-picker').dataset,{saved:'[]',attributes:'{}',available:JSON.stringify([id])});
+            Object.assign(document.getElementById('eg-wish-picker').dataset,{attributes:'{}',available:JSON.stringify([id])});
             window.messages=[];window.messageServiceTranslations={wishlistplus:'Added',wishlistminus:'Removed'};
             O46Core.basketHeader={refreshAfterWrite(){}};
             window.eGuardians={item:{watchList:{
@@ -113,6 +113,7 @@ async function run() {
             }}};
         });
         await page.addScriptTag({path:'resources/js/wishlist-picker.js'});
+        await page.evaluate(()=>O46Core.wishPicker.sync([]));
         await page.addScriptTag({content:source.slice(a,b).replace('this.watchListTrigger = ','window.watchListTrigger = ')});
         const wish=page.locator('.eg-gallery-frame [data-eg-handler="watchListTrigger"]');
         await wish.evaluate(el=>el.addEventListener('click',()=>window.watchListTrigger(el)));

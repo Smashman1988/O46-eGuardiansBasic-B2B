@@ -20,6 +20,7 @@ const dims = {
 };
 const langs=['de','en','fr','it','es'];
 const shapes={single:[[],[[]]], sizes:[['size'],[[1],[2],[3]]], colors:[['color'],[[1],[2]]],
+    sorted:[['size'],[[3],[2],[1]]],
     both:[['color','size'],[[1,1],[1,2],[2,3]]], material:[['fabric'],[[1],[2]]],
     mixed:[['size','fabric','color'],[[1,1,1],[1,2,1],[2,2,2]]],
     duplicate:[['size'],[[1],[1]]], unit:[[],[[],[]]], many:[['size'],Array.from({length:72},(_,i)=>[i+1])]};
@@ -54,7 +55,7 @@ async function main(){
         context=await browser.newContext({viewport:{width:config.width,height:config.height||800},hasTouch:!!config.touch,serviceWorkers:'block'});
         page=await context.newPage(); page.setDefaultTimeout(4000);
         page.on('pageerror',e=>errors.push(e.stack || e.message));
-        await page.route('**/*',async route=>{
+        await context.route('**/*',async route=>{
             const req=route.request(), url=new URL(req.url()), p=url.pathname;
             assert.equal(url.hostname,config.shop?'b2b.outlet46.de':'fixture.test');
             requests.push(req.method()+' '+p);
@@ -67,7 +68,7 @@ async function main(){
                     '<button id="info" data-eg-event="click" data-eg-handler="modalContent" data-eg-href="/info/" data-eg-title="Sprache">Sprache</button></main>'+
                     f.picker+f.dynamic+(config.shop?f.shop:'')+launchers+f.shells+'<button id="totop">↑</button>';
                 return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!DOCTYPE html><html lang="'+config.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+galleryStyle+'<link rel="stylesheet" href="/main.min.css"><body data-eg-shop-dialogs>'+body+
-                    '<script id="app-data-custom" type="application/json">{"templateType":"item"}</script><script>window.activeLang='+JSON.stringify(config.lang)+';window.messageServiceTranslations='+JSON.stringify({wishlistplus:f.added,wishlistminus:f.removed})+';window.addEventListener("load",()=>{eGuardians.initialize(); document.body.dataset.ready=1;})</script><script src="/jquery-3.7.1.min.js"></script><script src="/core.min.js"></script><script src="/item.min.js" data-eg-matrix></script></body></html>'});
+                    '<script id="app-data-custom" type="application/json">{"templateType":"item"}</script><script>window.activeLang='+JSON.stringify(config.lang)+';window.messageServiceTranslations='+JSON.stringify({wishlistplus:f.added,wishlistminus:f.removed})+';window.addEventListener("load",()=>{eGuardians.initialize(); O46Core.basketHeader?.start(); document.body.dataset.ready=1;})</script><script src="/jquery-3.7.1.min.js"></script><script src="/core.min.js"></script><script src="/item.min.js" data-eg-matrix></script></body></html>'});
             }
             if(p==='/brand.png')return route.fulfill({path:path.resolve('resources/images/b2b-outlet46-logo.png')});
             if(p.includes('/documents/fonts/'))return route.fulfill({path:path.resolve('resources/documents/fonts',path.basename(p))});
@@ -81,10 +82,10 @@ async function main(){
                 if(method==='POST'){saved.add(id);return route.fulfill({status:201,json:{data:{variationId:id,contactId:config.guest?0:17}}});}
                 assert.equal(p,'/rest/io/itemWishList/'+id);assert.equal(method,'DELETE');saved.delete(id);return route.fulfill({json:{data:true}});
             }
-            const basket={itemQuantity:0,itemSum:0,currency:'EUR',shippingCountryId:1,itemWishListIds:[...saved]};
+            const basket={itemQuantity:0,itemSum:0,currency:'EUR',shippingCountryId:1,sessionId:'fixture-session',customerId:config.guest?0:17,itemWishListIds:[...saved]};
             if(p==='/rest/io/basket/')return route.fulfill({json:{data:basket}});
             if(p==='/rest/io/session/')return route.fulfill({json:{data:{basket}}});
-            if(p==='/rest/io/variations/batch')return route.fulfill({json:{data:{items:Object.fromEntries(url.searchParams.get('ids').split(',').map(id=>[id,{id:Number(id),stock:id==='103'?0:6,isSalable:!(config.unavailable || []).includes(Number(id))}]))}}});
+            if(p==='/rest/io/variations/batch')return route.fulfill({json:{data:{items:Object.fromEntries(url.searchParams.get('ids').split(',').map(id=>[id,{id:Number(id),stock:id==='103' && config.shape!=='sorted'?0:6,isSalable:!(config.unavailable || []).includes(Number(id))}]))}}});
             if(p==='/info/')return route.fulfill({json:{data:{description1:'<nav aria-label="Sprache"><a href="/de/">Deutsch</a> · <a href="/en/">English</a> · <a href="/fr/">Français</a> · <a href="/it/">Italiano</a> · <a href="/es/">Español</a></nav>'}}});
             throw Error('Unexpected route: '+p);
         });
@@ -125,6 +126,26 @@ async function main(){
             assert.ok((await glyph()).includes('\ue924'));
             assert.equal(writes.length,0);
         });
+        await check('Zwei Tabs gleichen gespeicherte Varianten und den Wechsel zum Gast ab',async()=>{
+            await open('single',{saved:[101]});
+            const peer=await context.newPage();
+            try {
+                await peer.goto(page.url());
+                const other=peer.locator('.btn-watch-h');
+                await expect(other).toHaveAttribute('aria-pressed','true');
+                await heart().click();
+                await expect(other).toHaveAttribute('aria-pressed','false');
+                assert.deepEqual(writes,[{method:'DELETE',id:101}]);
+                await heart().click();
+                await expect(other).toHaveAttribute('aria-pressed','true');
+                config.guest=true;
+                saved.clear();
+                await page.evaluate(()=>O46Core.basketHeader.invalidate());
+                await expect(heart()).toHaveAttribute('aria-pressed','false');
+                await expect(other).toHaveAttribute('aria-pressed','false');
+                assert.deepEqual(writes,[{method:'DELETE',id:101},{method:'POST',id:101}]);
+            } finally {await peer.close();}
+        });
         await check('Einzelvariante · IO-Antwort abwarten, hinzufügen, erneut laden und manuell entfernen',async()=>{
             await open('single');let release;gate=new Promise(r=>{release=r;});await heart().click();
             await expect.poll(()=>writes.length).toBe(1);await expect(heart()).toHaveAttribute('aria-pressed','false');
@@ -145,8 +166,8 @@ async function main(){
             await open();await heart().click();await expect(save()).toBeDisabled();await expect(modal().locator('legend')).toHaveText(['Farbe']);
             await modal().getByRole('button',{name:'Marine'}).click();await expect(modal().locator('legend')).toHaveText(['Farbe','Größe']);
             assert.deepEqual(await modal().locator('[data-wish-id]').evaluateAll(a=>a.map(b=>b.dataset.wishId)),['101','102']);
-            await modal().getByRole('button',{name:'Olive'}).click();await expect(save()).toBeDisabled();await expect(option(103)).toContainText('Nicht verfügbar');
-            assert.equal(await modal().locator('[data-wish-id]').count(),1);await expect(option(103)).toBeDisabled();
+            await expect(modal().getByRole('button',{name:'Olive'})).toBeDisabled();
+            await expect(option(103)).toHaveCount(0);
             await expect(save()).toBeDisabled();assert.equal(writes.length,0);
             await modal().getByRole('button',{name:'Marine'}).click();await option(102).click();
             let release;gate=new Promise(r=>{release=r;});await save().click();await expect(save()).toBeDisabled();await expect(heart()).toHaveAttribute('aria-pressed','false');
@@ -155,7 +176,8 @@ async function main(){
         });
         await check('PDP-Matrixauswahl und vorhandene Vormerkung',async()=>{
             await open('both',{saved:[102]});await page.locator('[data-eg-variation-id="102"] [data-eg-qty]').focus();
-            await heart().click();await expect(option(102)).toHaveAttribute('aria-pressed','true');await expect(save()).toBeDisabled();assert.equal(writes.length,0);
+            await heart().click();await expect(option(102)).toHaveAttribute('aria-pressed','true');await expect(save()).toHaveText('Von der Merkliste entfernen');
+            await save().click();await closed();assert.deepEqual(writes,[{method:'DELETE',id:102}]);
         });
         await check('IO-Variantenlink öffnet mit der verlinkten Größe',async()=>{
             await open('sizes');await page.goto('https://fixture.test/produkt/42_102/');
@@ -170,11 +192,17 @@ async function main(){
                 O46Core.basketHeader.start();
             });
             await expect(heart()).toHaveAttribute('aria-pressed','true');await heart().click();
-            await option(102).click();await expect(save()).toBeDisabled();assert.equal(writes.length,0);
+            await option(102).click();await expect(save()).toHaveText('Von der Merkliste entfernen');assert.equal(writes.length,0);
+        });
+        await check('Kaufbare Größen erscheinen natürlich sortiert und ohne interne ID',async()=>{
+            await open('sorted');await heart().click();
+            await expect(modal().locator('[data-wish-id]')).toHaveText(['S','M','L']);
+            await modal().getByRole('button',{name:'L',exact:true}).click();
+            await save().click();await closed();assert.deepEqual(writes,[{method:'POST',id:101}]);
         });
         for(const shape of ['material','duplicate','unit'])await check('Konkrete Varianten · '+shape,async()=>{
-            await open(shape);await heart().click();await expect(modal().locator('legend')).toHaveText(['Variante']);
-            await expect(option(102)).toContainText(shape==='material'?'Material · Cotton':'Variante 102');
+            await open(shape);await heart().click();await expect(modal().locator('legend')).toHaveText([({material:'Material', duplicate:'Variante', unit:'Packungsgröße'})[shape]]);
+            await expect(option(102)).toHaveText(({material:'Cotton',duplicate:'Variante B',unit:'6 Stück'})[shape]);
             if(shape==='unit'){
                 await expect(option(101)).toContainText('1 Stück');
                 await expect(option(102)).toContainText('6 Stück');
@@ -184,7 +212,7 @@ async function main(){
         await check('Farbe, Größe und zusätzliches Material',async()=>{
             await open('mixed');await heart().click();
             await modal().getByRole('button',{name:'Marine'}).click();await modal().getByRole('button',{name:'S',exact:true}).click();
-            await expect(modal().locator('legend')).toHaveText(['Farbe','Größe','Variante']);
+            await expect(modal().locator('legend')).toHaveText(['Farbe','Größe','Material']);
             await expect(option(102)).toContainText('Cotton');await option(102).click();await save().click();await closed();
             assert.deepEqual(writes,[{method:'POST',id:102}]);
         });
@@ -213,10 +241,10 @@ async function main(){
         });
         for(const lang of langs)await check('Sprache '+lang,async()=>{
             await open('both',{lang,saved:[103]});await heart().click();
-            await modal().getByRole('button',{name:'Olive'}).click();await expect(option(103)).toBeDisabled();
+            await expect(modal().getByRole('button',{name:'Olive'})).toBeDisabled();
+            await modal().getByRole('button',{name:'Marine'}).click();
             await expect(modal().locator('legend')).toHaveText([dims.color.names[langs.indexOf(lang)],dims.size.names[langs.indexOf(lang)]]);
-            const expected={de:['Nicht verfügbar','Bereits auf der Merkliste'],en:['Not available','Already on your wish list'],fr:['Non disponible','Déjà dans votre liste de souhaits'],it:['Non disponibile','Già nella lista dei desideri'],es:['No disponible','Ya está en tu lista de deseos']}[lang];
-            await expect(option(103)).toContainText(expected[0]);await expect(option(103)).not.toContainText(expected[1]);
+            await expect(option(103)).toHaveCount(0);
             assert.doesNotMatch(await modal().innerText(),/::Template|wishAlreadySaved/);await expect(save()).toBeDisabled();
         });
         for(const width of [320,360,390,430,768,1024,1440])await check('Dialoge bei '+width+' px · Touch, Innen-Scroll und Trefferfläche',async()=>{
@@ -281,7 +309,7 @@ async function main(){
                 if(baseline){await heart().click();await expect(heart()).toHaveAttribute('aria-pressed','true');}
                 else {await heart().click();await expect(modal()).toBeVisible();await modal().getByRole('button',{name:'Marine'}).click();await option(102).click();}
                 await shot((baseline?'vorher':'nachher')+'-herz-'+width);if(!baseline){
-                    await modal().getByRole('button',{name:'Olive'}).click();await expect(option(103)).toBeDisabled();
+                    await expect(modal().getByRole('button',{name:'Olive'})).toBeDisabled();await expect(option(103)).toHaveCount(0);
                     await shot('nicht-verfuegbar-'+width);await modal().locator('.close').click();await closed();
                 }
                 await page.locator('#info').click();await expect(page.locator('.dynamicModal').getByText('Français')).toBeVisible();await page.waitForTimeout(350);

@@ -9,7 +9,7 @@ const imageFor = color => ({url:'/image/'+color+'.svg',urlMiddle:'/image/'+color
 function article(f, id, quick, single = false) {
     const gallery=single ? f.singleGallery : f.gallery;
     const matrix = '<div data-item-variation data-eg-variations=\''+JSON.stringify(f.variations)+'\'>'+f.matrix+'</div>';
-    return '<article class="single container" data-item><h1>Artikel '+id+'</h1><div class="row">'+(quick?gallery.replaceAll('ItemImgZoom','ItemImgZoom2'):gallery)+'</div>'+(quick?'':matrix)+'</article>';
+    return '<article class="single container" data-item data-eg-active-variation="101"><h1>Artikel '+id+'</h1><div class="row">'+(quick?gallery.replaceAll('ItemImgZoom','ItemImgZoom2'):gallery)+'</div>'+(quick?'':matrix)+'</article>';
 }
 function facetKey(f,url) {
     const selected=(url.searchParams.get('facets')||'').split(',');
@@ -31,9 +31,9 @@ function storefront(f,url) {
     const title = home?'LiveShopping':url.pathname.includes('/search/')?'Suchergebnisse':'Alle Artikel';
     const listing = '<section class="categoriegrid page-content container"><h1>'+title+'</h1><div class="row"><div class="col-12"><div class="leftsidecat">'+(home?'':parts.controls+(lang==='de'?f.filters[filterKey]:parts.filter).replaceAll('https://b2b.outlet46.de/damen-bekleidung/',origin+url.pathname))+'</div></div><div class="col-12">'+(url.pathname==='/search/'?f.sorting[sorting]:'')+(url.searchParams.get('query')==='Nulltreffer'?'<p>Keine Treffer</p>':cards)+pagination+ '</div></div></section>';
     return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="alternate" hreflang="en" href="/en/category/">'+critical+'<link rel="stylesheet" href="/assets/main.min.css"><link rel="stylesheet" href="/assets/contact-widget.css"></head><body>'+parts.header+
-        '<main id="page-body" class="'+(home?'isHome':'')+'">'+(pdp?article(f,url.pathname,false,url.searchParams.has('single')):home?f.slider+listing+f.strip:listing)+(url.searchParams.has('long-page')?'<div aria-hidden="true" style="height:2400px"></div>':'')+'</main>'+f.footer+f.contact+f.newsletter+f['modal-cross']+f.dynamicModal+f.backdrop+
+        '<main id="page-body" class="'+(home?'isHome':'')+'">'+(pdp?article(f,url.pathname,false,url.searchParams.has('single')):home?f.slider+listing+f.strip:listing)+(url.searchParams.has('long-page')?'<div aria-hidden="true" style="height:2400px"></div>':'')+'</main>'+f.footer+f.contact+f.newsletter+f['modal-cross']+f.dynamicModal+(pdp?f.wishPicker:'')+f.backdrop+
         '<button id="totop">Nach oben</button><script type="application/json" id="app-data-custom">{"templateType":"'+(home?'home':pdp?'item':'category')+'"}</script>'+
-        '<script>window.activeLang='+JSON.stringify(lang)+';window.messageServiceTranslations={searchexample:"Beispiele"};window.addEventListener("load",function(){eGuardians.initialize();document.body.dataset.ready="1"})</script>'+
+        '<script>window.activeLang='+JSON.stringify(lang)+';window.messageServiceTranslations={searchexample:"Beispiele"};window.addEventListener("load",function(){eGuardians.initialize();O46Core.basketHeader.start();document.body.dataset.ready="1"})</script>'+
         '<script src="/assets/jquery-3.7.1.min.js"></script><script defer src="/assets/core.min.js" data-eg-magiczoom-src="/assets/magiczoom.min.js" data-eg-matrix-src="/assets/matrix.min.js"></script>'+
         '<script defer src="/assets/'+bundle+'.min.js"'+(pdp?' data-eg-matrix':'')+'></script>'+(pdp?'<script defer src="/assets/magiczoom.min.js" data-eg-magiczoom></script>':'')+'<script defer src="/assets/facets.min.js"></script></body></html>';
 }
@@ -74,6 +74,7 @@ const test = base.extend({
                         if(p==='/plugin/GuardiansBasicB2B/images/b2b-outlet46-logo.png') return route.fulfill({path:path.join(root,'resources/images/b2b-outlet46-logo.png')});
                         return pic(p.includes('green')?'green':p.includes('red')?'red':'steelblue');
                     }
+                    if(p==='/rest/io/basket/') return json({itemQuantity:0,itemSum:0,currency:'EUR',shippingCountryId:1,sessionId:'browser-fixture',itemWishListIds:[]});
                     if(p==='/rest/io/session/') return json({basket:{itemQuantity:0,itemWishListIds:[]}});
                     if(p==='/rest/io/facet/') return json({itemList:{total:f.filteredLists[facetKey(f,u)]?.total || 6},facets:f.groups});
                     if(p.includes('/search/autocomplete/')) return json({item:[],suggestion:[{label:'Laufschuh'}]});
@@ -83,7 +84,7 @@ const test = base.extend({
                         if (template) return json({description1:f.languages.de[template]});
                     }
                     if(p==='/getShopBuilderContent/') return json({description1:'<a href="/en/">English</a>'});
-                    if(p==='/rest/io/variations/batch') return json({items:Object.fromEntries([101,102].map((id,i)=>[id,{id,stock:5,images:[imageFor(i?'red':'green')]}]))});
+                    if(p==='/rest/io/variations/batch') return json({items:Object.fromEntries([101,102].map((id,i)=>[id,{id,isSalable:true,stock:5,images:[imageFor(i?'red':'green')]}]))});
                     if(p.startsWith('/product-') && u.searchParams.get('quickViewItem')==='true') return html(article(f,p,true));
                     if(/^\/(?:|category\/|alle-artikel\/|category-\d+\/|search\/|scroll\/|(?:en|fr|it|es)\/category\/|product-\d+\/)$/.test(p)) return html(storefront(f,u));
                     if(p==='/favicon.ico') return route.fulfill({status:204});
