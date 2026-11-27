@@ -18,8 +18,8 @@
       "sha256": "c12f85d9e3235d50bc4c9bf7cf8d1e90188c8009da8fd0a983849ad3b015d0ca"
     },
     "js/core.min.js": {
-      "version": 43,
-      "sha256": "2a708196cc3cb7618cd58f15d05791c13db27dd8688278e5c7141e33f79e25c1"
+      "version": 48,
+      "sha256": "b56a4a22691cf1895ac0563af05006afc5d2b4f59c993dda7a7561a83a1691f4"
     },
     "js/facets.min.js": {
       "version": 2,

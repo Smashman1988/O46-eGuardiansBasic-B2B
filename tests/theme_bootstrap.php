@@ -103,7 +103,7 @@ namespace {
                   'getShopBuilderContent'=>'getShopBuilderContent', 'trackings'=>'getTrackings'] as $path => $method) {
             \BootstrapTest\check(($router->routes[$path] ?? null) === 'GuardiansBasicB2B\\Controllers\\ContentController@' . $method, 'HTML route ' . $path);
         }
-        \BootstrapTest\check(count($router->routes) === 7 && count($api->routes) === 8, 'all 15 route declarations retained');
+        \BootstrapTest\check(count($router->routes) === 7 && count($api->routes) === 13, 'all 20 route declarations retained');
         \BootstrapTest\check($api->routes['io/variations/batch'] === 'GuardiansBasicB2B\\Resources\\VariationBatchResource@index', 'batch route');
         \BootstrapTest\check($api->routes['guardiansbasicb2b/item/search/autocomplete'] === 'GuardiansBasicB2B\\Resources\\SearchAutocompleteResource@index', 'unique autocomplete route');
         \BootstrapTest\check(!isset($api->routes['io/item/search/autocomplete']), 'native IO autocomplete route is not overridden');
