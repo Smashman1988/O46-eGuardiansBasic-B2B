@@ -64,10 +64,24 @@ async function run() {
         await page.waitForTimeout(650); // Let the vendor finish the preceding swipe before the desktop click.
         await page.setViewportSize({width:1440,height:900});
         await page.locator('.single-prev-images a').nth(2).click();await count('3 / 3');
+        // The stage image becomes visible during the expansion animation.
+        // The vendor accepts close() once it has confirmed the expansion.
+        await page.evaluate(() => {
+            window.galleryTransitions = [];
+            for (const event of ['onExpandOpen', 'onExpandClose']) {
+                MagicZoom.registerCallback(event, id => {
+                    if (id === 'ItemImgZoom') window.galleryTransitions.push(event);
+                });
+            }
+        });
         await page.locator('.eg-gallery-expand').press('Enter');
         await page.locator('.mz-expand .mz-image-stage img').first().waitFor({state:'visible'});
+        await page.waitForFunction(() => window.galleryTransitions.includes('onExpandOpen'));
         await page.evaluate(()=>MagicZoom.close('ItemImgZoom'));
         await page.locator('.mz-expand').waitFor({state:'hidden'});
+        await page.waitForFunction(() => window.galleryTransitions.includes('onExpandClose'));
+        assert.deepEqual(await page.evaluate(() => window.galleryTransitions), ['onExpandOpen', 'onExpandClose']);
+        assert.equal(await page.locator('.eg-gallery-expand').evaluate(button => document.activeElement === button), true);
         results.push({thumbnail:'3 / 3',zoom:'open and close'});save();
         await page.evaluate(()=>{document.querySelectorAll('[data-eg-size-matrix]').forEach(x=>x.remove());window.O46Core={installed:{}};});
         await page.addScriptTag({path:'resources/js/matrix.js'});
