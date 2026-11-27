@@ -27,7 +27,9 @@ class GuardiansBasicRouteServiceProvider extends RouteServiceProvider
             $api->post('guardiansbasicb2b/wishlist/login', 'WishListLoginResource@store');
             $api->resource('guardiansbasicb2b/wishlist/items', 'WishListResource');
             $api->post('guardiansbasicb2b/wishlist/guest', 'WishListResource@restoreGuest');
+            $api->post('guardiansbasicb2b/wishlist/removals', 'WishListResource@reconcileRemovals');
             $api->post('guardiansbasic/wishlist/guest', 'WishListResource@restoreGuest');
+            $api->post('guardiansbasic/wishlist/removals', 'WishListResource@reconcileRemovals');
             // Keep IO's route untouched; plugin registration order must not select the adapter.
             $api->get('guardiansbasicb2b/item/search/autocomplete', 'SearchAutocompleteResource@index');
 

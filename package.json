@@ -6,6 +6,8 @@
     "test:plentyone": "node tests/plentyone_php.cjs",
     "test:wishlist-ceres": "node tests/wishlist_ceres.cjs",
     "test:basket-toast": "node tests/basket_toast.cjs",
+    "test:wishlist-persistence": "node tests/wishlist_isolation.cjs",
+    "pretest:cross": "npm run test:wishlist-persistence",
     "test:cross": "playwright test --config=playwright.config.cjs",
     "build": "node scripts/build-matrix-assets.cjs",
     "check:assets": "node scripts/build-matrix-assets.cjs --check",
