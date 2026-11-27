@@ -69,6 +69,7 @@ jobs:
         run: |
           mkdir -p .cache/cross-browser .cache/browser-twig
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts
+          npm run test:plentyone
           npx --no-install playwright test --list --project="$PROJECT" --reporter=json > .cache/cross-browser/planned.json
           composer --working-dir=.cache/browser-twig require --no-interaction --no-plugins --no-scripts --prefer-dist \
             twig/twig:3.30.0 symfony/deprecation-contracts:3.6.0 symfony/polyfill-mbstring:1.33.0 symfony/polyfill-ctype:1.33.0

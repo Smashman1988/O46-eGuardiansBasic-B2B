@@ -8,6 +8,10 @@ Ab Main-CSS v29 bleibt der geschlossene Filter auch beim Wechsel vom Desktop ins
 
 Ab Main-CSS v30 und Core v18 bleibt auch die geschlossene Navigation beim Größenwechsel außerhalb des Fensters. Die vorhandenen Menü- und Filtertasten steuern jeweils ein Panel. Escape, Schließen und der Hintergrund geben den Fokus an die auslösende Taste zurück. Beim Wechsel ab 992 CSS-Pixeln werden mobile Öffnungszustände und die Scrollsperre aufgehoben.
 
+### PHP-Kompatibilität
+
+`npm test` und der vorhandene Browserworkflow führen `npm run test:plentyone` aus. Der Test prüft den produktiven PHP-Code einschließlich aufgelöster Importe und eigener Methoden. Die Offline-Referenz liegt in `tests/fixtures/plentyone-stable7.json`. Bei einer Änderung der Plattformfreigaben die Funktions- und Klassenliste mit der [offiziellen Stable7-Referenz](https://developers.plentymarkets.com/en-gb/interface/stable7/NativePHPFunctionsAndClasses.html) abgleichen.
+
 ### Browser- und Geräteprüfungen
 
 Der Workflow **B2B storefront browsers** prüft den getaggten B2B-Stand auf temporären Ubuntu-Runnern. Nach dem eigenen Commit und Push auf `develop` diese Befehle im Projektverzeichnis ausführen:
