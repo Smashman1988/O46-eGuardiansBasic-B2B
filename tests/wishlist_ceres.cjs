@@ -66,6 +66,7 @@ function row(id) {
             return route.fulfill({status:204});
         });
         await page.goto('https://fixture.test/');
+        await page.addStyleTag({path:path.resolve(dist,'../../css/ceres-base.css')});
         if (afterLogout) await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({
             scope:'a'.repeat(64), ids:[], imported:[], customerIds:[202,203], restoreAfterLogin:true
         })),backupKey);
@@ -125,7 +126,11 @@ function row(id) {
         const first=reads;ids.delete(101);ids.add(104);
         await page.evaluate(()=>O46Core.basketHeader.refresh());
         await rowElement(104).waitFor();
-        assert.equal(await rowElement(101).count(),0);assert.equal(reads,first+1);
+        const storeIds = await page.evaluate(()=>ceresStore.state.wishList.wishListItems.map(item=>item.id));
+        assert.ok(storeIds.includes(104) && !storeIds.includes(101));
+        // The transition group retains the removed row until its leave animation finishes.
+        await rowElement(101).waitFor({state:'detached'});
+        assert.equal(reads,first+1);
         ids.delete(104);await page.evaluate(()=>O46Core.basketHeader.refresh());
         await rowElement(104).waitFor({state:'detached'});assert.equal(reads,first+1);
         const visible=await page.locator('[data-row]').evaluateAll(rows=>rows.map(r=>Number(r.dataset.row)));

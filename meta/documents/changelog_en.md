@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Known multi-device limitation. If the same variation is removed and saved again on a second device, an older guest removal can delete the new account entry at the next sign-in.
+
 - Signing in also transfers newly saved guest favourites when IO has already initialised its wishlist service for the guest.
 
 - Confirmed wish list removals survive logout and a browser restart. When a signed-out customer removes a variation previously saved in their account, the shop applies the removal the next time they sign in to that account. This also covers confirmed out-of-stock removals.
