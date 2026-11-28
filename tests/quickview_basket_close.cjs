@@ -246,16 +246,22 @@ async function run() {
             await t.page.locator('.mz-button-close:visible').click();await t.page.waitForFunction(()=>galleryEvents.includes('onExpandClose'));
             await expect(t.modal).toBeVisible();assert.equal(t.posts.length,0);
         });
-        const pdp=await pdpFixture(browser,'de',1440);
+        let pdpQuantity=0;
+        const pdp=await pdpFixture(browser,'de',1440,{basketQuantity:()=>pdpQuantity});
         const row={name:'Desktop-PDP, Merklistenauswahl und Kontodialog',width:1440};results.push(row);
         try {
             let posted=0;
             await pdp.page.route('**/rest/io/basket/items/',async route=>{
                 if(route.request().method()==='GET') return route.fulfill({json:{data:[]}});
-                posted++;return route.fulfill({status:201,json:{data:true,events:{AfterBasketChanged:{basket:summary(1)}}}});
+                const selection=new URLSearchParams(route.request().postData());
+                pdpQuantity+=Number(selection.get('basketItems[0][quantity]'));
+                posted++;
+                return route.fulfill({status:201,json:{data:true,events:{AfterBasketChanged:{basket:summary(pdpQuantity)}}}});
             });
             const url=pdp.page.url();await pdp.page.locator('[data-eg-qty]').first().fill('1');await pdp.page.locator('[data-eg-matrix-add]').click();
             await expect(pdp.page.locator('[data-eg-basket-quantity]').first()).toHaveText('1');assert.equal(posted,1);
+            await pdp.page.evaluate(()=>O46Core.basketHeader.refresh());
+            await expect(pdp.page.locator('[data-eg-basket-quantity]').first()).toHaveText('1');
             assert.equal(pdp.page.url(),url);await expect(pdp.page.locator('.modal.show,.modal-backdrop')).toHaveCount(0);
             await pdp.heart.click();const picker=pdp.page.locator('#eg-wish-picker');
             await expect(picker).toBeVisible();

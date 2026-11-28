@@ -60,7 +60,7 @@ const content = {
     language:{description1:'<nav data-result="language"><a href="/en/">English</a></nav>'},
     info:{description1:'<section data-result="info">Information</section>'}
 };
-async function fixture(browser,lang,width,{early=false,single=false,height=850,stylesheet,beforeScripts}={}) {
+async function fixture(browser,lang,width,{early=false,single=false,height=850,stylesheet,beforeScripts,basketQuantity=()=>0}={}) {
     const context = await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
     if (beforeScripts) await context.addInitScript(beforeScripts);
     const page = await context.newPage();
@@ -101,7 +101,7 @@ async function fixture(browser,lang,width,{early=false,single=false,height=850,s
         if(req.isNavigationRequest() && p==='/accessoires-guenstig/')
             return route.fulfill({contentType:'text/html',body:'<title>Accessoires</title><h1>Accessoires</h1>'});
         if(p==='/rest/io/basket/' || p==='/rest/io/session/') {
-            const basket={itemQuantity:0,itemSum:0,shippingCountryId:1,itemWishListIds:[...saved],currency:'EUR',sessionId:'dialog-fixture'};
+            const basket={itemQuantity:basketQuantity(),itemSum:0,shippingCountryId:1,itemWishListIds:[...saved],currency:'EUR',sessionId:'dialog-fixture'};
             return route.fulfill({json:{data:p.includes('session')?{basket}:basket}});
         }
         if(p==='/rest/io/itemWishList/' && single && req.method()==='POST') {
