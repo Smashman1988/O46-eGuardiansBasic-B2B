@@ -71,6 +71,18 @@ function normalizedHeaderIndent($html) {
     return preg_replace('/\s+(?=<div class="container nopadding">|<nav class="d-print-none">|<\/header>)/', "\n", $html);
 }
 function comparableProductHtml($html, $legacy) {
+    if (!$legacy) {
+        // This fixture has zero stock and supplies a single localized size name on full pages.
+        $html = str_replace('<span class="eg-quick-wish" data-wish-matrix></span>', '', $html);
+        $html = preg_replace_callback('~\s+data-wish-base-available="false"\s+data-wish-names="([^"]*)"\s+(?=data-eg-variations)~', function ($m) {
+            $names = json_decode(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5), true, 512, JSON_THROW_ON_ERROR);
+            if ($names !== [] && !(count($names) === 1 && ($names[0]['id'] ?? 0) === 1 &&
+                preg_match('/^size-(de|en|fr|it|es)$/D', $names[0]['name'] ?? ''))) {
+                throw new RuntimeException('Unexpected public attribute map in wishlist controls');
+            }
+            return "\n     ";
+        }, $html);
+    }
     // Check the retained gallery data while allowing the explicit new controls.
     $html = preg_replace_callback('~<div class="row eg-item-gallery">.*?(?=<div class="col-12 col-xl-6 pull-lg-right")~s', function ($part) use ($legacy) {
         $dom = new DOMDocument(); $dom->loadHTML('<?xml encoding="UTF-8">'.$part[0],LIBXML_NOERROR|LIBXML_NOWARNING);
@@ -181,12 +193,8 @@ if (strpos($headers['before'], 'data-eg-title="Currency"') !== false) {
 // retired numeric placeholders to the historical HTML expectation.
 $headers['before'] = preg_replace('~(data-eg-basket-quantity class="header-quant-info2?">)0</span>~', '$1</span>', $headers['before']);
 $headers['before'] = preg_replace('~(data-basket-sum=""[^>]*>)0,00</span>~', '$1</span>', $headers['before']);
-// The full PDP gained the wishlist dialog in 77138b3. Feed it the fixture's
-// independent saved-ID expectation while retaining the original wishlist call.
-if (strpos($before, 'Item.Partials.WishListPicker') === false) {
-    $before = preg_replace('~(</article>\s*{% if isQuickView %})~', '$1{% include "GuardiansBasicB2B::Item.Partials.WishListPicker" with {savedWishIds: expectedSavedIds} %}', $before, 1, $count);
-    if ($count !== 1) throw new RuntimeException('Historical full-PDP dialog insertion point missing');
-}
+// Both sides inherit the current document layout, which supplies the one shared dialog.
+$before = preg_replace('~{% include [^%]*::Item\.Partials\.WishListPicker[^%]*%}~','',$before);
 $actual=[];
 foreach(['PageDesign'=>'PageDesign/PageDesign','Head'=>'PageDesign/Partials/Head','Metadata'=>'PageDesign/Partials/PageMetadata'] as $key=>$relative)$actual[$key]=file_get_contents($root.'/resources/views/'.$relative.'.twig');
 // Framework macros/components are boundaries; own rendered main templates remain actual source.
@@ -304,6 +312,11 @@ foreach($cases as $case){$pair=[];foreach(['before'=>$before,'after'=>$after] as
                 array_splice($expected,-count($inheritedTemplateCalls));
             }
         }
+    }
+    $expectedDialogs = $full ? 1 : 0;
+    if (substr_count($pair['after']['html'], 'id="eg-wish-picker"') !== $expectedDialogs ||
+        substr_count($pair['after']['html'], 'class="eg-quick-wish" data-wish-matrix') !== ($full ? 0 : 1)) {
+        throw new RuntimeException('Shared wishlist dialog or Quickview heart outside its intended scope');
     }
     $normalizeSpace = static function ($html) { return trim(preg_replace('~>\s+<~','><',$html)); };
     $expectedHtml = comparableProductHtml($pair['before']['html'],true);

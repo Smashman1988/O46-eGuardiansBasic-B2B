@@ -102,6 +102,8 @@ function phase11Compare($twig, $fixture, $template, $context, $label) {
     foreach (['before','after'] as $version) {
         $fixture[$version]->calls=[]; $twig[$version]->ratingLoads=0;
         $html=$twig[$version]->render($template,$context);
+        // Counters are keyed by helper. The card now reads the same map before rendering its heart.
+        ksort($fixture[$version]->calls);
         $result[$version]=['html'=>$html,'calls'=>$fixture[$version]->calls,'ratingLoads'=>$twig[$version]->ratingLoads];
     }
     phase11Check(cardMarkupContract($result['before']['html'],true)===cardMarkupContract($result['after']['html']),'Card DOM contract changed: '.$label);

@@ -491,6 +491,11 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
     // Ceres and the theme share these existing reads and writes. Keep IO's query, headers and events.
     let routedJquery, loginRequests = 0, wishRead = null;
     const wishWrites = new Set();
+    function trackWishWrite(task) {
+        wishWrites.add(task);
+        const done = () => wishWrites.delete(task);
+        task.then(done, done);
+    }
     function routeWishRequests() {
         const jq = window.jQuery;
         if (!wishApi || !jq?.ajaxPrefilter || routedJquery === jq) return;
@@ -529,26 +534,32 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                 if (source?.scope && (method === 'DELETE' || method === 'POST') && !url.searchParams.has('wishScope') &&
                     !new URLSearchParams(settings.data).has('wishScope')) url.searchParams.set('wishScope', source.scope);
                 const addedId = method === 'POST' ? Number(new URLSearchParams(settings.data).get('variationId')) : 0;
+                const revisionAtAdd = addedId ? storage('localStorage','getItem',signalKey) : null;
                 let prior;
                 if (source && ['POST','DELETE','GET'].includes(method)) {
                     try { prior = JSON.parse(guestStorage('getItem',wishKey(source))); } catch (_) {}
                 }
+                if (addedId && source?.guest && prior?.ownerScope === source.scope &&
+                    prior?.pendingRemovals?.[accountKey(prior.account)]?.[addedId]) {
+                    // The guest is re-adding a copy that still belongs to the previous account.
+                    url.searchParams.set('customerCopy','1');
+                }
                 let receipt;
                 xhr.done(response => {
                     if (response?.error) return;
-                    if (method === 'DELETE' && response?.data === true) {
+                    if (method === 'DELETE' && xhr.status === 200 && response?.data === true) {
                         const id = Number(path.split('/').filter(Boolean).pop());
                         receipt = rememberWishResult(source,[id],true,prior);
-                    } else if (method === 'POST' && addedId > 0 && Number(response?.data?.variationId) === addedId) {
-                        receipt = rememberWishResult(source,[addedId],false,prior);
+                    } else if (method === 'POST' && xhr.status === 201 && addedId > 0 && Number(response?.data?.variationId) === addedId) {
+                        const currentAdd = source?.guest && revisionAtAdd === storage('localStorage','getItem',signalKey);
+                        receipt = rememberWishResult(source,[addedId],false,prior,currentAdd);
                     } else if (method === 'GET' && Array.isArray(response?.data?.wishListPrunedIds)) {
                         receipt = rememberWishResult(response.data.wishListPrunedOwner,response.data.wishListPrunedIds,true,prior);
                     }
                 });
                 if (method === 'POST' || method === 'DELETE') {
                     const finished = new Promise(resolve => xhr.always(() => queueMicrotask(() => resolve(Promise.all([receipt,wishRead])))));
-                    wishWrites.add(finished);
-                    finished.then(() => wishWrites.delete(finished));
+                    trackWishWrite(finished);
                 }
             }
             if (path) settings.url = wishApi + path + url.search;
@@ -610,7 +621,6 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
         if (!Array.isArray(basket.itemWishListIds)) return;
         document.querySelectorAll('.wishlist-link').forEach(el => el.classList.toggle('noWishListItems', !basket.itemWishListIds.length));
         O46Core.wishPicker?.sync(basket.itemWishListIds);
-        if (document.querySelector('[data-wish-list]')) O46Core.reconcileWishList?.(true);
         document.querySelectorAll('.single[data-item]').forEach(el => {
             const selected = basket.itemWishListIds.some(id => String(id) === el.dataset.egActiveVariation);
             el.querySelectorAll('.btn-watch').forEach(btn => btn.classList.toggle('item-in-wishlist', selected));
@@ -671,13 +681,17 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
     function removalStamp() {
         return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
     }
-    function rememberWishResult(owner, ids, removed, prior) {
+    const guestAddWindow = 30_000;
+    function rememberWishResult(owner, ids, removed, prior, currentAdd = false) {
         if (!owner || !ids.length) return;
         const key = wishKey(owner);
         return withWishLock(key, () => {
             const raw = guestStorage('getItem',key);
             let backup;
             try { backup = JSON.parse(raw); } catch (_) { return; }
+            if (!backup && currentAdd && wishContext?.scope === owner.scope && scope) {
+                backup = {scope, ownerScope:owner.scope, ids:[]};
+            }
             if (!backup || !Array.isArray(backup.ids)) return;
             const matches = !backup.ownerScope || backup.ownerScope === owner.scope;
             const origin = prior?.ownerScope === owner.scope ? prior : matches ? backup : null;
@@ -698,6 +712,11 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                     } else if (queue[id] && queue[id] === prior?.pendingRemovals?.[target]?.[id]) {
                         // A successful re-add may only cancel a removal that predated its own request.
                         delete queue[id];
+                        if (owner.guest && matches && target === account && backup.account === account && currentAdd) {
+                            customer.add(id);
+                            backup.customerIds ||= [];
+                            if (!backup.customerIds.includes(id)) backup.customerIds.push(id);
+                        }
                     }
                 }
                 if (Object.keys(queue).length) pending[target] = queue;
@@ -708,14 +727,30 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                     if (Array.isArray(backup[field])) backup[field] = backup[field].filter(id=>!affected.has(id));
                 }
             }
+            if (matches && owner.guest && (removed || currentAdd)) {
+                const recent = backup.recentAdds && typeof backup.recentAdds === 'object' && !Array.isArray(backup.recentAdds) ? backup.recentAdds : {};
+                for (const id of affected) {
+                    if (removed) delete recent[id];
+                    else if (!pending.guest?.[id] && !pending[account]?.[id]) {
+                        recent[id] = {time:Date.now(), remaining:2};
+                        if (!customer.has(id) && !backup.ids.includes(id)) backup.ids.push(id);
+                    }
+                }
+                if (Object.keys(recent).length) backup.recentAdds = recent;
+                else delete backup.recentAdds;
+            }
             if (Object.keys(pending).length) backup.pendingRemovals = pending;
             else delete backup.pendingRemovals;
             writeWishBackup(key,backup,raw);
         });
     }
-    async function applyRemovals(owner, known, pending, ticket) {
-        const target = owner.guest ? 'guest' : accountKey(owner.account);
-        const queue = pending[target];
+    async function applyRemovals(owner, known, pending, ticket, account) {
+        const target = owner.guest ? 'guest' : account;
+        // A later IO read can bring an account copy back into the guest list after a confirmed DELETE.
+        // Its account receipt remains valid until the owner signs in or explicitly re-adds the variant.
+        const queue = owner.guest && pending[account]
+            ? {...pending[account], ...pending.guest}
+            : pending[target];
         if (!queue) return false;
         const ids = Object.keys(queue).map(Number);
         const outstanding = new Set(ids.filter(id=>known.has(id)));
@@ -774,7 +809,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
     async function reconcileFavorites(basket, ids, verified, ticket, backupKey) {
         const owner = basket.wishListOwner;
         guestKey = owner.guest ? backupKey : '';
-        const raw = guestStorage('getItem', backupKey);
+        let raw = guestStorage('getItem', backupKey);
         let previous;
         try { previous = JSON.parse(raw); } catch (_) {}
         const validIds = list => Array.isArray(list) && list.every(id => Number.isSafeInteger(id) && id > 0);
@@ -802,7 +837,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                 customerIds.delete(Number(id));
             }
         }
-        const reconciled = await applyRemovals(owner,known,pending,ticket);
+        const reconciled = await applyRemovals(owner,known,pending,ticket,account);
         if (generation !== ticket) return ids;
         function save(record) {
             record.ownerScope = owner.scope;
@@ -839,9 +874,35 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
         if (previous?.loginPending) for (const id of guestIds) protectedIds.add(id);
         // A fresh page can also receive an empty IO guest list under the same basket session ID.
         const emptyOnArrival = !known.size && !verifiedHere && !invalidating && !writeVersion && !staleBootstrap;
-        if (previous && (previous.scope !== verified || previous.restoreAfterLogin || previous.loginPending || emptyOnArrival)) {
+        const recoverSession = previous && (previous.scope !== verified || previous.restoreAfterLogin || previous.loginPending || emptyOnArrival);
+        // A navigation can return an older, nonempty guest list after IO already confirmed an add.
+        // Repair only recent writes from this guest. A newer delete or a stock prune cancels its receipt.
+        const recent = {};
+        const missingAdds = [];
+        const now = Date.now();
+        if (previous?.ownerScope === owner.scope) {
+            for (const [key,receipt] of Object.entries(previous.recentAdds || {})) {
+                const id = Number(key);
+                if (!(guestIds.has(id) || customerIds.has(id)) || !Number.isFinite(receipt?.time) ||
+                    receipt.time > now || now - receipt.time > guestAddWindow || ![0,1,2].includes(receipt.remaining)) continue;
+                if (known.has(id)) recent[key] = receipt;
+                else if (receipt.remaining > 0) {
+                    missingAdds.push(id);
+                    recent[key] = {...receipt, remaining:receipt.remaining - 1};
+                } else {
+                    guestIds.delete(id);
+                    customerIds.delete(id);
+                }
+            }
+        }
+        if (missingAdds.length) {
+            // Reserve each attempt under the shop lock. An overlapping page load can revert the first repair.
+            writeWishBackup(backupKey,{...previous,recentAdds:recent},raw);
+            raw = guestStorage('getItem',backupKey);
+        }
+        if (recoverSession || missingAdds.length) {
             if (refusedGuestScope === verified) return ids;
-            const saved = new Set([...guestIds, ...customerIds]);
+            const saved = recoverSession ? new Set([...guestIds, ...customerIds]) : missingAdds;
             const missing = [...saved].filter(id => !known.has(id) || (protectedIds.has(id) && !serverImported.has(id)));
             for (let offset = 0; offset < missing.length; offset += 5000) {
                 if (generation !== ticket) return ids;
@@ -851,7 +912,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                 }
                 const batchIds = missing.slice(offset, offset + 5000);
                 try {
-                    const reply = await fetch((wishApi || '/rest/guardiansbasic/wishlist') + '/guest', {method:'POST', credentials:'same-origin',
+                    const reply = await fetch((wishApi || '/rest/guardiansbasicb2b/wishlist') + '/guest', {method:'POST', credentials:'same-origin',
                         cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json'},
                         body:JSON.stringify({plenty:owner.plenty,shop:owner.shop,session:basket.sessionId,ids:batchIds,
                             imported:batchIds.filter(id => protectedIds.has(id)),
@@ -891,9 +952,12 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
             const guest = [...known].filter(id => guestIds.has(id) || !customerIds.has(id));
             const customer = [...known].filter(id => customerIds.has(id));
             save({scope:verified,ids:guest,imported:guest.filter(id => protectedIds.has(id)),
+                ...(Object.keys(recent).length ? {recentAdds:recent} : {}),
                 ...(customer.length ? {customerIds:customer} : {})});
         }
-        if (restored || reconciled) signal('wish');
+        if (restored) O46Core.wishPicker?.invalidateDocuments();
+        // The original deletion already notified peers. Signalling its guest repair can bounce stale reads between tabs.
+        if (restored) signal('wish',true);
         return [...known];
     }
     async function accept(basket, changed = true, authoritative = false, bootstrap = false, revision = storage('localStorage','getItem',signalKey)) {
@@ -982,8 +1046,9 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
         request = pending;
         return pending;
     }
-    function signal(kind) {
+    function signal(kind, restored = false) {
         const message = {kind, nonce:Date.now() + '-' + Math.random().toString(36).slice(2)};
+        if (restored) message.restored = true;
         storage('localStorage', 'setItem', signalKey, JSON.stringify(message));
         if (channel) channel.postMessage(message);
     }
@@ -991,6 +1056,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
     function onSignal(message) {
         if (!message || typeof message.nonce !== 'string' || message.nonce === lastSignal) return;
         lastSignal = message.nonce;
+        if (message.kind === 'wish' && message.restored === true) O46Core.wishPicker?.invalidateDocuments();
         if (initialCeres && (message.kind === 'auth' || message.kind === 'wish')) staleBootstrap = true;
         if (message.kind === 'auth') invalidate(false);
         if (message.kind === 'wish' && hasWishes() && !initialCeres) {
@@ -1135,7 +1201,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
             initialCeres = !store.state.basket.isBasketInitiallyLoaded;
             store.subscribe((mutation, state) => {
                 if (mutation.type === 'removeWishListId' && !initialCeres) refreshAfterWrite(true);
-                if (mutation.type === 'setIsWishListLoading' && !state.wishList.isLoading) O46Core.reconcileWishList?.();
+                if (mutation.type === 'setIsWishListLoading' && !state.wishList.isLoading) O46Core.wishPicker?.reconcileList();
                 if (mutation.type === 'setBasket' && !initialCeres) accept(state.basket.data, false);
                 if (mutation.type === 'setIsBasketInitiallyLoaded') {
                     initialCeres = false;
@@ -1171,7 +1237,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
         }
         if (!receive(record(), false) || hasWishes()) return refresh();
     }
-    return { start, accept, refresh, refreshAfterWrite, invalidate, get ownerEpoch() { return ownerEpoch; },
+    return { start, accept, refresh, refreshAfterWrite, trackWishWrite, invalidate, get ownerEpoch() { return ownerEpoch; },
         get pendingRead() { return request; },
         get pendingWishWrite() { return wishWrites.size ? Promise.all([...wishWrites, wishRead]) : wishRead; },
         wishParams(data) { return ownerToken ? {...data,wishScope:ownerToken} : data; }
@@ -1729,53 +1795,8 @@ O46Core.matrixUrl = O46Core.matrixUrl || (document.currentScript && document.cur
     window.egInitSizeMatrices = window.egInitSizeMatrices || initializeMatrix;
 })();
 
-// Ceres owns the wishlist documents.
+// Ceres owns the list documents. Only an actual stock cleanup needs fresh owner IDs.
 (function () {
-    // The list page owns product documents in Vuex. Remove confirmed rows locally.
-    // Only a newly added, unknown ID needs the list endpoint to supply its document.
-    let listRequest = null, lastIds = null, lastOwner;
-    function reconcileList(skipUnchanged = false) {
-        const ids = window.egSessionData?.basket?.itemWishListIds;
-        if (!Array.isArray(ids)) return;
-        const owner = O46Core.basketHeader.ownerEpoch;
-        if (skipUnchanged && lastOwner === owner && lastIds?.size === ids.length && ids.every(id => lastIds.has(String(id)))) return;
-        const saved = new Set(ids.map(String));
-        const store = window.ceresStore;
-        const state = store?.state.wishList;
-        if (!document.querySelector('[data-wish-list]') || !state?.isWishListInitiallyLoading || state.isLoading) return;
-        lastOwner = owner;
-        lastIds = saved;
-        const documents = state.wishListItems.filter(row => saved.has(String(row.id)));
-        const inactive = (state.inactiveVariationIds || []).filter(id => saved.has(String(id)));
-        if (documents.length !== state.wishListItems.length) store.commit('setWishListItems', documents);
-        if (inactive.length !== state.inactiveVariationIds?.length) store.commit('setInactiveVariationIds', inactive);
-        store.commit('setWishListIds', [...saved]);
-        if (documents.length + inactive.length === saved.size || listRequest) return;
-        const expected = saved;
-        listRequest = expected;
-        eGuardians.apiservice.get('/rest/io/itemWishList', {}, (response, code) => {
-            listRequest = null;
-            const ids = window.egSessionData?.basket?.itemWishListIds;
-            if (!Array.isArray(ids)) return;
-            if (owner !== O46Core.basketHeader.ownerEpoch || ids.length !== expected.size || ids.some(id => !expected.has(String(id)))) {
-                reconcileList();
-                return;
-            }
-            const data = response?.data;
-            if (code !== 200 || !Array.isArray(data?.documents)) return;
-            const missing = data.inactiveVariationIds || [];
-            const returned = new Set([...data.documents.map(row => row.id), ...missing].map(String));
-            if (returned.size !== saved.size || [...saved].some(id => !returned.has(id))) {
-                // Ceres can finish a pruning GET before this script mounts. Confirm the owner's IDs via IO.
-                if ([...saved].some(id => !returned.has(id))) O46Core.basketHeader.refreshAfterWrite(true);
-                return;
-            }
-            store.commit('setWishListItems', data.documents);
-            store.commit('setInactiveVariationIds', missing);
-        });
-    }
-
-    O46Core.reconcileWishList = reconcileList;
     function start() {
         if (!document.querySelector('[data-component="wish-list"], [data-wish-list], wish-list')) return;
         function refreshIds() {

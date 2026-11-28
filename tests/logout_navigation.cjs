@@ -107,7 +107,8 @@ async function run() {
     reset();
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     origin = 'http://127.0.0.1:' + server.address().port;
-    const browser = await chromium.launch({channel: 'chrome', ignoreDefaultArgs: ['--disable-back-forward-cache']});
+    const withBfcache = () => chromium.launch({channel: 'chrome', ignoreDefaultArgs: ['--disable-back-forward-cache']});
+    let browser = await withBfcache();
     try {
         evidence.chrome = browser.version();
         async function check(name, fn, engine = browser) {
@@ -187,9 +188,11 @@ async function run() {
             assert.deepEqual(row.restoration, {path: '/fr/konto/bestellungen/', hidden: true});
             assert.ok(!requests.some(r => !r.member && r.url === '/fr/konto/bestellungen/'));
         });
-        const noBfcache = await chromium.launch({channel:'chrome'});
-        try {
-            for (const [label, engine] of [['BFCache', browser], ['neues Dokument', noBfcache], ['ohne HTTP-Cache', noBfcache]]) {
+        for (const label of ['BFCache','neues Dokument','ohne HTTP-Cache']) {
+                if (label === 'neues Dokument') {
+                    await browser.close();
+                    browser = await chromium.launch({channel:'chrome'});
+                }
                 await check('Zurück auf persönlichen Link mit Gastschlüssel · ' + label, async (page, row) => {
                     const link = '/it/retoure/?orderAccessKey=fixture-only' + (label === 'ohne HTTP-Cache' ? '&fresh=1' : '');
                     await page.goto(origin + link);
@@ -211,9 +214,10 @@ async function run() {
                         row.newGuestRequest = requests.some(r => !r.member && r.url === link);
                         if (label === 'ohne HTTP-Cache') assert.equal(row.newGuestRequest, true);
                     }
-                }, engine);
-            }
-        } finally { await noBfcache.close(); }
+                });
+        }
+        await browser.close();
+        browser = await withBfcache();
         await check('Zurück bei weiter angemeldeter Sitzung', async page => {
             await page.goto(origin + '/konto/');
             await page.goto(origin + '/alle-artikel/');

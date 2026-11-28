@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+- Ein Klick auf das rote Herz entfernt die ausgewählte Variante direkt. Ohne ausgewählte Größe entfernt das Herz alle gemerkten Varianten dieses Artikels. Die Merkliste zeigt den von IO bestätigten Stand.
+
+- Kartenherzen und Quickview verwenden dieselben bestätigten Merklistenänderungen wie Artikelseite und Merkliste. Die Quickview übernimmt verfügbare Größen und Farben aus der Händlermatrix. Der Picker kann während der Bestandsabfrage geöffnet werden und gibt bestätigte Kombinationen direkt frei. Erneut gemerkte und danach entfernte Varianten bleiben beim nächsten Login im selben Konto entfernt.
+
 - Bekannte Einschränkung bei mehreren Geräten. Wird dieselbe Variante auf einem zweiten Gerät entfernt und erneut gemerkt, kann eine ältere Gastlöschung beim nächsten Login den neuen Kontoeintrag entfernen.
 
 - Beim Anmelden übernimmt IO neu gemerkte Gastartikel auch dann, wenn der Merklistendienst vor der Anmeldung bereits aktiv war.

@@ -156,11 +156,15 @@ async function run(output = path.join(project, '.cache/asset-versioning.json')) 
     });
     await test('contact request cannot retire with an old core bundle manifest', async () => {
         const file = 'build/js/manifest.json', original = json(root, file);
-        const old = structuredClone(original);
-        old.files.find(entry => entry.target === 'resources/js/core.min.js').sources.pop();
-        writeJson(root, file, old);
-        try { assertReadOnlyError(root, () => versioning.prepare({root}), /Contact bundle requires/); }
-        finally { writeJson(root, file, original); }
+        for (const missing of ['resources/js/contact-widget.js','resources/js/wishlist-picker.js']) {
+            const old = structuredClone(original);
+            const core = old.files.find(entry => entry.target === 'resources/js/core.min.js');
+            assert.ok(core.sources.includes(missing));
+            core.sources = core.sources.filter(source => source !== missing);
+            writeJson(root, file, old);
+            try { assertReadOnlyError(root, () => versioning.prepare({root}), /Contact bundle requires/); }
+            finally { writeJson(root, file, original); }
+        }
     });
     await test('current --check is read-only', async () => {
         const before = snapshot(root); await combined.build({root, check: true}); assert.deepEqual(snapshot(root), before);

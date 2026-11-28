@@ -36,7 +36,27 @@ if ($in['dialogShells']) {
     $quickview = $section($in['layout'], '<div class="modal fade modal-cross"', '{# The brands directory');
     $shells = $render($login.$quickview);
 }
+$card = '';
+$quickHeart = '';
+$quickMatrix = '';
+if (!empty($in['cardQuickview'])) {
+    $template = file_get_contents("$root/resources/views/Category/Item/Partials/CategoryListItem.twig");
+    $control = $section($template, '{%- if cardAttributeMap.wishChoices.rows', '{%- endif -%}') . '{%- endif -%}';
+    $rows = [];
+    foreach ($in['rows'] as $row) {
+        $rows[$row['variationId']] = [true, array_column($row['attributes'],'attributeValueId','attributeId')];
+    }
+    $card = $twig->createTemplate($control)->render(['cardAttributeMap'=>['wishChoices'=>['rows'=>$rows,'names'=>$names]]]);
+    $publicRows = [];
+    foreach ($in['rows'] as $row) $publicRows[] = $row + ['unitName'=>$in['units'][$row['unitCombinationId']] ?? ''];
+    $quickContext = ['pdpQuickview'=>true, 'itemAttributes'=>[], 'attributes'=>[],
+        'variationAttributeMap'=>['attributes'=>$in['attributes'], 'variations'=>$publicRows]] + $context;
+    unset($quickContext['attributes']);
+    $quickMatrix = $twig->createTemplate($section($item, '{% set publicWishRows', '<div data-item-variation class="row"').$matrix)->render($quickContext);
+    $quickHeart = $twig->createTemplate($section($item,'{% if pdpQuickview %}<span class="eg-quick-wish"','<h1'))->render(['pdpQuickview'=>true]);
+}
 echo json_encode([
+    'card'=>$card, 'quickHeart'=>$quickHeart, 'quickMatrix'=>$quickMatrix,
     'heart'=>$render($prepare.$heart), 'matrix'=>$render($matrix), 'picker'=>$render($prepare.$picker),
     'dynamic'=>$render($dynamic), 'shop'=>$render(file_get_contents("$root/resources/views/PageDesign/Components/b2babfrage".strtoupper($lang).'.twig')),
     'shells'=>$shells, 'added'=>$labels['wishlistplus'], 'removed'=>$labels['wishlistminus']

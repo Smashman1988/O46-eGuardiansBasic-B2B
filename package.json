@@ -4,6 +4,7 @@
   "scripts": {
     "test": "npm run test:plentyone && npm run check:assets",
     "test:plentyone": "node tests/plentyone_php.cjs",
+    "test:wishlist-cards": "node tests/wishlist_picker.cjs --cards",
     "test:wishlist-ceres": "node tests/wishlist_ceres.cjs",
     "test:basket-toast": "node tests/basket_toast.cjs",
     "test:wishlist-persistence": "node tests/wishlist_isolation.cjs",

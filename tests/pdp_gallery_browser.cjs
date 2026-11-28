@@ -98,20 +98,24 @@ async function run() {
         const a=source.indexOf('this.watchListTrigger = '),b=source.indexOf('this.initLiveSearch',a);
         // Keep this gallery fixture on the direct, single-variation branch.
         // The picker tests render the full multiple-variation component in Twig.
-        await page.evaluate(()=>{
-            const article=document.querySelector('article.single'),id=article.dataset.egActiveVariation;
+        const controls=fs.readFileSync('resources/views/Item/Partials/WishListPicker.twig','utf8');
+        await page.evaluate(controls=>{
+            const article=document.querySelector('article.single'), id=article.dataset.egActiveVariation;
             const wrap=article.querySelector('[data-eg-variations]') || article.appendChild(document.createElement('div'));
             wrap.dataset.egVariations=JSON.stringify([{variationId:id,attributes:[]}]);
-            if(!article.querySelector('[data-wish-notice]')) article.insertAdjacentHTML('beforeend','<span data-wish-notice role="status"></span>');
-            if(!document.getElementById('eg-wish-picker')) article.insertAdjacentHTML('afterend','<div id="eg-wish-picker"><div data-wish-choices></div><p data-wish-status></p><button data-wish-save></button></div>');
-            Object.assign(document.getElementById('eg-wish-picker').dataset,{attributes:'{}',available:JSON.stringify([id])});
+            wrap.dataset.wishBaseAvailable='true';
+            document.querySelectorAll('#eg-wish-picker,#eg-wish-control').forEach(el=>el.remove());
+            article.insertAdjacentHTML('afterend',controls);
+            const gallery=article.querySelector('.wishlist-info1');
+            if(!gallery.querySelector('[data-wish-notice]')) gallery.insertAdjacentHTML('beforeend','<span data-wish-notice role="status"></span>');
             window.messages=[];window.messageServiceTranslations={wishlistplus:'Added',wishlistminus:'Removed'};
-            O46Core.basketHeader={refreshAfterWrite(){}};
-            window.eGuardians={item:{watchList:{
-                add:(id,cb)=>{messages.push(['add',id]);cb({data:{variationId:id}},201);},
-                remove:(id,cb)=>{messages.push(['remove',id]);cb({data:true},200);}
-            }}};
-        });
+            const saved=new Set();
+            O46Core.basketHeader={wishParams:data=>data,refreshAfterWrite(){O46Core.wishPicker.sync([...saved]);return true;}};
+            window.eGuardians={apiservice:{
+                post:(url,data,cb)=>{saved.add(data.variationId);messages.push(['add',data.variationId]);cb({data:{variationId:data.variationId}},201);},
+                delete:(url,data,cb)=>{saved.delete(data.variationId);messages.push(['remove',data.variationId]);cb({data:true},200);}
+            }};
+        },controls);
         await page.addScriptTag({path:'resources/js/wishlist-picker.js'});
         await page.evaluate(()=>O46Core.wishPicker.sync([]));
         await page.addScriptTag({content:source.slice(a,b).replace('this.watchListTrigger = ','window.watchListTrigger = ')});

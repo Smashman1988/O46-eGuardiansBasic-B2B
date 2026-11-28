@@ -266,6 +266,7 @@
            {% if isQuickView %}
             <div class="col-12 col-xl-6 pull-lg-right" data-eg-loading-attr>
                 {% endif %}
+                {% if pdpQuickview %}<span class="eg-quick-wish" data-wish-matrix></span>{% endif %}
                 <h1 class="item-title" data-eg-item-title>{{ itemData | itemName }}</h1>
                  {% if isQuickView %}
                     {% if pdpFeedbackCount > 0 and validRating %}
@@ -361,9 +362,13 @@
                               </span>
                             </div>
                             {% endif %}                           
+{% set publicWishRows = variationAttributeMap.variations|default(variations|default([])) %}
 <div data-item-variation class="row"
      data-eg-handler="initVariation"
      data-eg-event="load"
+     data-wish-base-available="{{ itemData.filter.isSalable|default(false) and itemData.stock.net|default(0) > 0 ? 'true' : 'false' }}"
+     data-wish-names="{{ (itemAttributes.attributes|default({}) ?: attributes|default(variationAttributeMap.attributes|default([])))|json_encode|e('html_attr') }}"
+     {% if itemAttributes.units|default([])|length > 1 %}data-wish-units="{{ variationsWithAttributes|map(v => [v.variationId ~ '', itemAttributes.units[v.unitCombinationId]|default('')])|json_encode|e('html_attr') }}"{% elseif publicWishRows|length > 1 and publicWishRows|filter(v => v.unitName|default('') != (publicWishRows|first).unitName|default(''))|length %}data-wish-units="{{ publicWishRows|map(v => [v.variationId ~ '', v.unitName|default('')])|json_encode|e('html_attr') }}"{% endif %}
      data-eg-variations="{{ variationsWithAttributes | map(v => {variationId: v.variationId, attributes: v.attributes}) | json_encode | e('html_attr') }}">
 
 {% set sizeAttr = null %}
@@ -647,7 +652,6 @@
     {% endif %} 
 </article>
 {% if isQuickView %}
-{% include 'GuardiansBasicB2B::Item.Partials.WishListPicker' %}
 {# PageDesign's isQuickView flag is true for a full page, false for the AJAX fragment. #}
 <script>
 window.dataLayer = window.dataLayer || [];

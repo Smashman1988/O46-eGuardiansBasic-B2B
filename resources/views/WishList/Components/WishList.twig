@@ -8,6 +8,7 @@
     <wish-list-item
         v-for="wishListItem in wishListItems.filter(row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0))"
         :key="wishListItem.id"
+        :data-wish-entry="wishListItem.data.variation.id"
         :wish-list-item-raw="wishListItem"
         :item-details-data="itemDetailsData">
     </wish-list-item>

@@ -1,4 +1,4 @@
-// node tests/wishlist_ceres.cjs <reference Ceres directory>
+// node tests/wishlist_ceres.cjs <reference Ceres directory> <rendered PDP HTML>
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -10,6 +10,7 @@ assert.ok(base.includes(startup));
 const chunks = fs.readdirSync(path.join(dist,'chunks')).filter(name => /^ceres-\d+\.js$/.test(name))
     .map(name => fs.readFileSync(path.join(dist,'chunks',name),'utf8')).join('\n');
 const template = fs.readFileSync('resources/views/WishList/Components/WishList.twig','utf8').split('{% verbatim %}')[1].split('{% endverbatim %}')[0];
+const controls = fs.readFileSync(process.argv[3] || 'resources/views/Item/Partials/WishListPicker.twig','utf8').match(/<template id="eg-wish-control">[\s\S]*?<div id="eg-wish-picker"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/div>/)[0];
 function row(id) {
     return {id,data:{variation:{id,intervalOrderQuantity:1,availability:{id:1,names:{name:'Available'}}},item:{id:45},properties:[],attributes:[],unit:{unitOfMeasurement:'C62',content:1},
         texts:{name1:'Fixture'},prices:{default:{unitPrice:{value:5}}},images:{},filter:{isSalable:true}}};
@@ -21,17 +22,18 @@ function row(id) {
         await checkMount(true);
         await checkMount(false, true);
         await checkMount(true, true);
-        console.log('Both mount orders passed.');
+        console.log('Ceres wishlist: both mount orders, HTTP 503, retry, hidden missing and unsaleable variants, remote addition, cross-currency removal and request counts passed.');
     } finally { await browser.close(); }
 
     async function checkMount(coreFirst, afterLogout = false) {
         const page = await browser.newPage(), errors = [], writes = [];
+        const listPaths = [];
         page.setDefaultTimeout(6000);
         page.on('pageerror', e => errors.push(e.message));
         const ids = new Set(afterLogout ? [] : [101,102,103,106,999]);
         const recovery = [];
         const backupKey = 'o46-guest-wish-b2b-17-0';
-        let reads = 0;
+        let accept = false, reads = 0, pruneOnRead = false, delayDelete;
         const basket = () => ({itemQuantity:0,itemSum:0,currency:'EUR',shippingCountryId:1,sessionId:'customer-session-fixture',customerId:afterLogout ? 0 : 17,
             itemWishListIds:[...ids],wishListOwner:{guest:afterLogout,shop:0,plenty:17,scope:afterLogout ? 'guest-scope' : 'customer-scope',
                 ...(afterLogout ? {imported:[...ids],customerIds:[...ids]} : {})}});
@@ -47,26 +49,28 @@ function row(id) {
                 return route.fulfill({json:{data:{available:[...ids]}}});
             }
             if (u.pathname === '/') return route.fulfill({contentType:'text/html',body:
-                '<body id="isVueView" data-eg-wish-api="/rest/guardiansbasicb2b/wishlist" data-eg-wish-shop="0"><header id="page-header" data-eg-basket-currency="EUR"></header><main id="page-body"><div id="app"><wish-list></wish-list></div></main>' + '</body>'});
+                '<body id="isVueView" data-eg-wish-api="/rest/guardiansbasicb2b/wishlist" data-eg-wish-shop="0"><header id="page-header" data-eg-basket-currency="EUR"></header><main id="page-body"><div id="app"><wish-list></wish-list></div></main>'+controls+'</body>'});
             if (['/rest/io/itemWishList','/rest/guardiansbasicb2b/wishlist/items'].includes(u.pathname)) {
+                listPaths.push(u.pathname);
                 reads++;
+                const pruned = pruneOnRead && ids.delete(105);
                 const documents = [...ids].filter(id=>id!==999).map(row);
                 for (const item of documents) {
                     item.data.filter.isSalable = item.id !== 103;
                     item.data.stock = {net: item.id === 106 ? 0 : 2};
                 }
-                return route.fulfill({json:{data:{documents,inactiveVariationIds:ids.has(999)?[999]:[],wishListPruned:false}}});
+                return route.fulfill({json:{data:{documents,inactiveVariationIds:ids.has(999)?[999]:[],wishListPruned:pruned}}});
             }
             if (route.request().method()==='DELETE') {
                 const id = Number(u.pathname.split('/').pop()); writes.push(id);
-                const deleted = ids.delete(id);
-                return route.fulfill({status:deleted?200:404,json:{data:deleted}});
+                if (delayDelete) await delayDelete;
+                if (accept) ids.delete(id);
+                return route.fulfill({status:accept?200:503,json:{data:accept,error:!accept}});
             }
             if (u.pathname==='/rest/guardiansbasicb2b/wishlist/basket/') return route.fulfill({json:{data:basket()}});
             return route.fulfill({status:204});
         });
         await page.goto('https://fixture.test/');
-        await page.addStyleTag({path:path.resolve(dist,'../../css/ceres-base.css')});
         if (afterLogout) await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({
             scope:'a'.repeat(64), ids:[], imported:[], customerIds:[202,203], restoreAfterLogin:true
         })),backupKey);
@@ -85,34 +89,27 @@ function row(id) {
             Vue.config.errorHandler = error => { setTimeout(()=>{throw error;}); };
             Vue.prototype.$translate=key=>key;
             Vue.prototype.$ceres={config:{global:{shippingCostsCategoryId:0}}};
-            Vue.component('loading-animation',{render:h=>h('span')});
+            for(const [name,fn] of Object.entries({itemImages:()=>[],itemImage:()=>'',itemURL:()=>'/item/',itemName:()=>'Fixture',
+                currency:String,hasItemDefaultPrice:()=>true})) Vue.filter(name,fn);
+            for (const component of ['quantity-input','add-to-basket','loading-animation']) Vue.component(component,{render:h=>h('span')});
             const mod=name=>ceresRequire('./resources/js/src/app/store/modules/'+name+'Module.js').default;
             window.ceresStore=new Vuex.Store({modules:{basket:mod('Basket'),wishList:mod('WishList')}});
             ceresStore.commit('setBasket',basket);
             ceresStore.commit('setIsBasketInitiallyLoaded');
-            // Keep Ceres's native list and store. The row exposes its ID and native removal action.
-            const WishListItem = {
-                props: ['wishListItemRaw'],
-                render(h) {
-                    const item = this.wishListItemRaw;
-                    return h('button', {attrs:{'data-row':item.id}, on:{click:()=>this.$store.dispatch('removeWishListItem', {
-                        id:item.id, wishListItem:item, index:this.$store.state.wishList.wishListItems.indexOf(item)
-                    })}}, String(item.id));
-                }
-            };
-            const component = ceresRequire('./resources/js/src/app/components/wishList/WishList.vue').default;
-            const WishList = {...component, ...Vue.compile(template), components:{...component.components, WishListItem}};
+            const WishList={...ceresRequire('./resources/js/src/app/components/wishList/WishList.vue').default,...Vue.compile(template)};
             new Vue({store:ceresStore,render:h=>h(WishList)}).$mount('#app');
         },{template,basket:basket()});
         if (!coreFirst) await page.addScriptTag({path:'resources/js/core.min.js'});
         await page.addScriptTag({path:'resources/js/main.min.js'});
         await page.evaluate(()=>O46Core.basketHeader.start());
-        const rowElement=id=>page.locator('[data-row="'+id+'"]');
+        const control=id=>page.locator('[data-wish-entry="'+id+'"] .eg-wish-heart');
         if (afterLogout) {
-            await rowElement(202).waitFor();
-            await rowElement(203).waitFor();
-            await rowElement(202).click();
-            await rowElement(202).waitFor({state:'detached'});
+            await control(202).waitFor();
+            await control(203).waitFor();
+            assert.equal(await control(202).getAttribute('aria-pressed'),'true');
+            accept=true;
+            await control(202).click();
+            await control(202).waitFor({state:'detached'});
             await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.customerIds?.join(',')==='203',backupKey);
             assert.deepEqual([...ids],[203]);
             assert.deepEqual(await page.evaluate(()=>ceresStore.state.wishList.wishListIds),[203]);
@@ -122,27 +119,59 @@ function row(id) {
             await page.close();
             return;
         }
-        await rowElement(101).waitFor();
-        const first=reads;ids.delete(101);ids.add(104);
+        await control(101).waitFor();
+        assert.equal(await control(103).count(),0);
+        assert.equal(await control(106).count(),0);
+        assert.equal(await control(999).count(),0);
+        assert.equal(await control(101).getAttribute('aria-pressed'),'true');
+        await control(101).click();
+        await page.waitForFunction(()=>document.querySelector('[data-wish-entry="101"] [role=status]').textContent.length>0);
+        assert.deepEqual(await page.evaluate(()=>ceresStore.state.wishList.wishListItems.map(i=>i.id)),[101,102,103,106]);
+        accept=true;
+        await control(101).press('Space'); await control(101).waitFor({state:'detached'});
+        assert.deepEqual(writes,[101,101]);
+        assert.equal(reads,1);
+        ids.delete(999); ids.delete(103); ids.delete(106); ids.add(104);
         await page.evaluate(()=>O46Core.basketHeader.refresh());
-        await rowElement(104).waitFor();
-        const storeIds = await page.evaluate(()=>ceresStore.state.wishList.wishListItems.map(item=>item.id));
-        assert.ok(storeIds.includes(104) && !storeIds.includes(101));
-        // The transition group retains the removed row until its leave animation finishes.
-        await rowElement(101).waitFor({state:'detached'});
-        assert.equal(reads,first+1);
-        ids.delete(104);await page.evaluate(()=>O46Core.basketHeader.refresh());
-        await rowElement(104).waitFor({state:'detached'});assert.equal(reads,first+1);
-        const visible=await page.locator('[data-row]').evaluateAll(rows=>rows.map(r=>Number(r.dataset.row)));
-        assert.deepEqual(visible,[102]);
-        await rowElement(102).click();
-        await page.waitForFunction(()=>!window.egSessionData?.basket?.itemWishListIds.includes(102));
-        assert.deepEqual(writes,[102]);
-        assert.ok(!ids.has(102));
-        await rowElement(102).waitFor({state:'detached'});
-        assert.equal(reads,first+1);
+        await control(104).waitFor();
+        assert.equal(reads,2);
+        assert.deepEqual(await page.evaluate(()=>ceresStore.state.wishList.wishListIds),[102,104]);
+        // A peer only signals the write. The recipient reads its own current IO session.
+        ids.delete(102);
+        await page.evaluate(() => {
+            const key='o46-wish-change-b2b-0';
+            const message={kind:'wish',nonce:'peer-wish-delete'};
+            dispatchEvent(new StorageEvent('storage',{key,newValue:JSON.stringify(message)}));
+        });
+        await control(102).waitFor({state:'detached'});
+        assert.equal(await page.evaluate(()=>window.egSessionData.basket.currency),'EUR');
+        assert.equal(await control(104).getAttribute('aria-pressed'),'true');
+        assert.equal(reads,2);
+        pruneOnRead = true;
+        ids.add(105);
+        await page.evaluate(()=>O46Core.basketHeader.refresh());
+        await page.waitForFunction(()=>ceresStore.state.wishList.wishListIds.join(',')==='104');
+        assert.deepEqual([...ids],[104]);
+        assert.equal(await control(105).count(),0);
+        assert.equal(reads,3);
+        await Promise.all([
+            page.waitForResponse(response=>new URL(response.url()).pathname==='/rest/guardiansbasicb2b/wishlist/items'),
+            page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})))
+        ]);
+        assert.equal(reads,4);
         assert.deepEqual(errors,[]);
-        console.log('Real B2B Vue/Vuex/Ceres list mounted, coreFirst='+coreFirst+', additions and removals reconciled.');
+        assert.equal(listPaths[0],coreFirst ? '/rest/guardiansbasicb2b/wishlist/items' : '/rest/io/itemWishList');
+        assert.ok(listPaths.slice(1).every(path=>path==='/rest/guardiansbasicb2b/wishlist/items'));
+        // Switching back to this tab verifies the owner while the last DELETE is still in flight.
+        let finishDelete;
+        delayDelete = new Promise(resolve => { finishDelete = resolve; });
+        await control(104).click();
+        await page.waitForFunction(() => document.querySelector('[data-wish-entry="104"] button.eg-wish-heart')?.getAttribute('aria-busy') === 'true');
+        await page.evaluate(() => O46Core.basketHeader.invalidate(false, false));
+        finishDelete();
+        await control(104).waitFor({state:'detached'});
+        assert.deepEqual([...ids], []);
+        assert.deepEqual(await page.evaluate(()=>ceresStore.state.wishList.wishListItems), []);
         await page.close();
     }
 })().catch(error=>{console.error(error);process.exitCode=1;});

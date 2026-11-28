@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Clicking a saved heart removes the selected variation immediately. With no size selected, the heart removes all saved variations of that product. The wish list shows the result confirmed by IO.
+
+- Product cards and Quickview share confirmed wishlist changes with product and wishlist pages. Quickview uses the available sizes and colours from the wholesale matrix. The picker can open while stock loads and enables each confirmed combination. Items saved again and subsequently removed stay removed when the same customer signs back in.
+
 - Known multi-device limitation. If the same variation is removed and saved again on a second device, an older guest removal can delete the new account entry at the next sign-in.
 
 - Signing in also transfers newly saved guest favourites when IO has already initialised its wishlist service for the guest.

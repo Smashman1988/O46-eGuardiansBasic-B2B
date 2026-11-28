@@ -29,7 +29,7 @@ function inputs(config, saved) {
     return {lang:config.lang, unavailable:config.unavailable || [], baseline:!!config.baseline,base:101,saved:[...saved],
         attributes:keys.map(k => ({attributeId:dims[k].id,name:dims[k].names[langs.indexOf(config.lang)],
             values:[...new Set(combos.map(c=>c[keys.indexOf(k)]))].map(v=>({attributeValueId:v,name:dims[k].values[v-1]||String(v)}))})),
-        dialogShells:!!config.dialogShells, units:config.shape==='unit'?{31:'1 Stück',32:'6 Stück'}:{},
+        cardQuickview:!!config.cardQuickview, dialogShells:!!config.dialogShells, units:config.shape==='unit'?{31:'1 Stück',32:'6 Stück'}:{},
         rows:combos.map((c,i)=>({variationId:101+i,unitCombinationId:31+i,attributes:c.map((v,j)=>({attributeId:dims[keys[j]].id,attributeValueId:v}))})),
         pdp:source('resources/views/Item/SingleItem.twig',config.baseline), layout:source('resources/views/PageDesign/PageDesign.twig',config.baseline)};
 }
@@ -39,9 +39,10 @@ function render(data) {
     return JSON.parse(cp.execFileSync(php,[...args,'tests/wishlist_picker_fixture.php',process.env.O46_TWIG_AUTOLOAD||'.cache/contact-widget/autoload3.php'],
         {input:JSON.stringify(data),encoding:'utf8',maxBuffer:3e6}));
 }
+const cardsOnly=process.argv.includes('--cards');
 const results=[];
 async function main(){
-    const browser=await chromium.launch({channel:'chrome'});
+    const browser=await chromium.launch(cardsOnly ? {executablePath:process.env.O46_BROWSER_EXECUTABLE} : {channel:'chrome'});
     let context, page, writes, saved, config, fail, gate, requests;
     const errors=[];
     const heart=()=>page.locator('.btn-watch-h');
@@ -66,7 +67,11 @@ async function main(){
                 const body='<header style="padding:14px 5%;border-bottom:1px solid #ddd"><img alt="Outlet46 B2B" width="136" src="/brand.png"></header>'+
                     '<main class="container" style="padding-block:24px"><article class="single" data-item data-mainitemid="42" data-eg-active-variation="101"><div class="eg-gallery-frame" data-eg-gallery-count="0" style="min-height:80px"><h1>Leinenhemd</h1>'+f.heart+'</div>'+f.matrix+'</article>'+
                     '<button id="info" data-eg-event="click" data-eg-handler="modalContent" data-eg-href="/info/" data-eg-title="Sprache">Sprache</button></main>'+
-                    f.picker+f.dynamic+(config.shop?f.shop:'')+launchers+f.shells+'<button id="totop">↑</button>';
+                    (config.cardQuickview ? '<div class="cat-item"><div class="cat-item-image">'+f.card+'</div></div>'+
+                    '<button id="preview" data-toggle="modal" data-target=".modal-cross">Quickview</button>'+
+                    '<div class="modal modal-cross" tabindex="-1"><div class="modal-dialog"><div class="modal-content">'+
+                    '<article class="single" data-item data-mainitemid="42" data-eg-active-variation="101">'+f.quickHeart+f.quickMatrix+
+                    '</article><button data-dismiss="modal">Schließen</button></div></div></div>' : '')+f.picker+f.dynamic+(config.shop?f.shop:'')+launchers+f.shells+'<button id="totop">↑</button>';
                 return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!DOCTYPE html><html lang="'+config.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+galleryStyle+'<link rel="stylesheet" href="/main.min.css"><body data-eg-shop-dialogs>'+body+
                     '<script id="app-data-custom" type="application/json">{"templateType":"item"}</script><script>window.activeLang='+JSON.stringify(config.lang)+';window.messageServiceTranslations='+JSON.stringify({wishlistplus:f.added,wishlistminus:f.removed})+';window.addEventListener("load",()=>{eGuardians.initialize(); O46Core.basketHeader?.start(); document.body.dataset.ready=1;})</script><script src="/jquery-3.7.1.min.js"></script><script src="/core.min.js"></script><script src="/item.min.js" data-eg-matrix></script></body></html>'});
             }
@@ -94,10 +99,11 @@ async function main(){
         await expect(page.locator('.eg-row').first()).toBeVisible();
         if(!config.baseline) await expect(page.locator('.eg-row').first()).toHaveAttribute('data-eg-wish-available',/true|false/);
     }
-    async function check(name,fn) {
+    async function check(name,fn,cardCase=false) {
+        if(cardsOnly && !cardCase) return;
         try {await fn();results.push({name,pass:true});}
         catch(e){results.push({name,pass:false,error:e.message});throw e;}
-        finally {fs.writeFileSync(path.join(out,'popup-tests.json'),JSON.stringify({browser:browser.version(),results,errors},null,2));}
+        finally {fs.writeFileSync(path.join(out,cardsOnly?'karten-quickview.json':'popup-tests.json'),JSON.stringify({browser:browser.version(),results,errors},null,2));}
     }
     async function closed(){
         await expect(modal()).toBeHidden();await expect(heart()).toBeFocused();
@@ -126,6 +132,55 @@ async function main(){
             assert.ok((await glyph()).includes('\ue924'));
             assert.equal(writes.length,0);
         });
+        await check('Kartenherz und Quickview teilen die exakte Händlergröße und vier Herzzustände',async()=>{
+            await open('sizes',{cardQuickview:true});
+            const card=page.locator('.eg-card-wish button');
+            const quick=page.locator('.modal-cross .eg-quick-wish button');
+            const color=value=>expect(card).toHaveCSS('color',value);
+            await expect(card).toHaveAttribute('aria-pressed','false');
+            await color('rgb(96, 155, 0)'); await expect(card).toHaveCSS('fill','none');
+            await card.screenshot({path:path.join(out,'kartenherz-leer.png')});
+            await card.hover(); await color('rgb(222, 68, 58)');
+            await card.screenshot({path:path.join(out,'kartenherz-leer-hover.png')});
+            await card.click();await option(102).click();await save().click();
+            await expect(card).toHaveAttribute('aria-pressed','true');
+            await page.mouse.move(0,0); await color('rgb(222, 68, 58)');
+            await expect(card).toHaveCSS('fill','rgb(222, 68, 58)');
+            await card.screenshot({path:path.join(out,'kartenherz-gemerkt.png')});
+            await card.hover();await color('rgb(96, 155, 0)');await expect(card).toHaveCSS('fill','none');
+            await card.screenshot({path:path.join(out,'kartenherz-gemerkt-hover.png')});
+            await page.locator('#preview').click();await expect(quick).toHaveAttribute('aria-pressed','true');
+            await quick.click();
+            await expect(page.locator('.modal-cross .eg-wish-content')).toBeHidden();
+            await expect(page.locator('.modal-cross article.single')).toBeVisible();
+            await expect(quick).toHaveAttribute('aria-pressed','false');
+            await expect(card).toHaveAttribute('aria-pressed','false');
+            await expect(heart()).toHaveAttribute('aria-pressed','false');
+            assert.deepEqual(writes,[{method:'POST',id:102},{method:'DELETE',id:102}]);
+        },true);
+        await check('Sammelherz entfernt alle gemerkten Größen dieses Artikels direkt',async()=>{
+            await open('sizes',{cardQuickview:true,saved:[101,102,300]});
+            const card=page.locator('.eg-card-wish button');
+            await expect(card).toHaveAttribute('aria-pressed','true');
+            const reads=()=>requests.filter(r=>r==='GET /rest/io/basket/').length;
+            const before=reads();
+            await card.click();await expect(modal()).toBeHidden();
+            await expect(card).toHaveAttribute('aria-pressed','false');
+            assert.deepEqual(writes,[{method:'DELETE',id:101},{method:'DELETE',id:102}]);
+            assert.deepEqual([...saved],[300]);assert.equal(reads(),before+1);
+        },true);
+        await check('Quickview unterscheidet kaufrelevante Packungsgrößen aus den vorhandenen IO-Daten',async()=>{
+            await open('unit',{cardQuickview:true});
+            await page.locator('#preview').click();
+            await page.locator('.eg-quick-wish button').click();
+            const picker=page.locator('.modal-cross .eg-wish-content');
+            await expect(picker.locator('legend')).toHaveText('Packungsgröße');
+            await picker.getByRole('button',{name:'6 Stück'}).click();
+            await picker.screenshot({path:path.join(out,'quickview-groesse.png')});
+            await picker.locator('[data-wish-save]').click();
+            await expect(page.locator('.eg-quick-wish button')).toHaveAttribute('aria-pressed','true');
+            assert.deepEqual(writes,[{method:'POST',id:102}]);
+        },true);
         await check('Zwei Tabs gleichen gespeicherte Varianten und den Wechsel zum Gast ab',async()=>{
             await open('single',{saved:[101]});
             const peer=await context.newPage();
@@ -149,7 +204,9 @@ async function main(){
         await check('Einzelvariante · IO-Antwort abwarten, hinzufügen, erneut laden und manuell entfernen',async()=>{
             await open('single');let release;gate=new Promise(r=>{release=r;});await heart().click();
             await expect.poll(()=>writes.length).toBe(1);await expect(heart()).toHaveAttribute('aria-pressed','false');
-            await expect(modal()).toBeHidden();await heart().click();assert.equal(writes.length,1);
+            await expect(modal()).toBeHidden();await expect(heart()).toHaveAttribute('aria-busy','true');
+            const button=await heart().boundingBox();await page.mouse.click(button.x+button.width/2,button.y+button.height/2);
+            assert.equal(writes.length,1);
             release();gate=null;await expect(heart()).toHaveAttribute('aria-pressed','true');await page.reload();
             await expect(heart()).toHaveAttribute('aria-pressed','true');await heart().click();await expect(heart()).toHaveAttribute('aria-pressed','false');
             assert.deepEqual(writes,[{method:'POST',id:101},{method:'DELETE',id:101}]);
@@ -175,9 +232,10 @@ async function main(){
             assert.deepEqual(writes,[{method:'POST',id:102}]);await page.reload();await expect(heart()).toHaveAttribute('aria-pressed','true');
         });
         await check('PDP-Matrixauswahl und vorhandene Vormerkung',async()=>{
-            await open('both',{saved:[102]});await page.locator('[data-eg-variation-id="102"] [data-eg-qty]').focus();
-            await heart().click();await expect(option(102)).toHaveAttribute('aria-pressed','true');await expect(save()).toHaveText('Von der Merkliste entfernen');
-            await save().click();await closed();assert.deepEqual(writes,[{method:'DELETE',id:102}]);
+            await open('both',{saved:[101,102]});await page.locator('[data-eg-variation-id="102"] [data-eg-qty]').focus();
+            await heart().click();await expect(modal()).toBeHidden();
+            await expect(heart()).toHaveAttribute('aria-pressed','false');
+            assert.deepEqual(writes,[{method:'DELETE',id:102}]);assert.deepEqual([...saved],[101]);
         });
         await check('IO-Variantenlink öffnet mit der verlinkten Größe',async()=>{
             await open('sizes');await page.goto('https://fixture.test/produkt/42_102/');
@@ -192,7 +250,8 @@ async function main(){
                 O46Core.basketHeader.start();
             });
             await expect(heart()).toHaveAttribute('aria-pressed','true');await heart().click();
-            await option(102).click();await expect(save()).toHaveText('Von der Merkliste entfernen');assert.equal(writes.length,0);
+            await expect(modal()).toBeHidden();await expect(heart()).toHaveAttribute('aria-pressed','false');
+            assert.deepEqual(writes,[{method:'DELETE',id:102}]);
         });
         await check('Kaufbare Größen erscheinen natürlich sortiert und ohne interne ID',async()=>{
             await open('sorted');await heart().click();
@@ -316,7 +375,7 @@ async function main(){
                 await shot((baseline?'vorher':'nachher')+'-dialog-'+width);
             }
         });
-        await check('JavaScript ohne Laufzeitfehler',async()=>assert.deepEqual(errors,[]));
+        await check('JavaScript ohne Laufzeitfehler',async()=>assert.deepEqual(errors,[]),true);
         console.log(results.filter(r=>r.pass).length+' Fälle bestanden');
     }finally{await browser.close();}
 }

@@ -28,7 +28,7 @@ function card13Contract($html) {
 }
 function card13Pair($twigs,$fixtures,$name,$ctx,$label) {
     $r=[];
-    foreach(['before','after'] as $v){$fixtures[$v]->calls=[];$twigs[$v]->ratingLoads=0;$html=$twigs[$v]->render($name,$ctx);$r[$v]=['html'=>$html,'counts'=>cardMarkupCounts($html),'calls'=>$fixtures[$v]->calls,'ratingLoads'=>$twigs[$v]->ratingLoads];}
+    foreach(['before','after'] as $v){$fixtures[$v]->calls=[];$twigs[$v]->ratingLoads=0;$html=$twigs[$v]->render($name,$ctx);ksort($fixtures[$v]->calls);$r[$v]=['html'=>$html,'counts'=>cardMarkupCounts($html),'calls'=>$fixtures[$v]->calls,'ratingLoads'=>$twigs[$v]->ratingLoads];}
     phase11Check(card13Contract(cardProjectedHtml($r['before']['html']))===card13Contract($r['after']['html']),'Content/image/action contract: '.$label);
     if (in_array('--same-markup', $GLOBALS['argv'], true)) {
         phase11Check(cardMarkupContract($r['before']['html'],true) === cardMarkupContract($r['after']['html']), 'Complete element/text/attribute contract: '.$label);

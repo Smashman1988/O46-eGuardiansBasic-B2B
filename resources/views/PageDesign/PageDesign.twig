@@ -480,6 +480,7 @@
        {% if not services.template.shouldBeCached() %}
             <input type="hidden" id="csrf-token" value="{{ csrf_token() }}">
         {% endif %}
+{% include "GuardiansBasicB2B::Item.Partials.WishListPicker" only %}
 <div class="modal fade modal-cross" data-eg-dialog aria-labelledby="eg-quick-title" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -511,13 +512,13 @@
             {% elseif category.id or isSearch %}
                 {% set themePageScript = 'cat.min.js?v=13' %}
             {% elseif isItem %}
-                {% set themePageScript = 'item.min.js?v=26' %}
+                {% set themePageScript = 'item.min.js?v=27' %}
                 {% set matrixInPageScript = true %}
             {% endif %}
             {% if themeNeedsJquery %}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/jquery-3.7.1.min.js?v=1"></script>
             {% endif %}
-            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=51" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=11" defer></script>
+            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=53" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=11" defer></script>
             {% if isItem and not matrixInPageScript %}
                 {# A PDP routed to another page bundle still needs the matrix before it. #}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=11" data-eg-matrix defer></script>

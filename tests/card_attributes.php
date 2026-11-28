@@ -90,6 +90,10 @@ $twig->addFilter(new \Twig\TwigFilter('itemName', callback(function ($data) { re
 $twig->addFilter(new \Twig\TwigFilter('orderByKey', callback(function ($rows,$key) {
     usort($rows,function ($a,$b) use ($key) { return $a[$key] <=> $b[$key]; }); return $rows;
 })));
+if (getenv('O46_WISH_CACHE_FIXTURES')) {
+    $picker = file_get_contents(dirname(__DIR__).'/resources/views/Item/Partials/WishListPicker.twig');
+    file_put_contents(getenv('O46_WISH_CACHE_FIXTURES').'/controls.html', $twig->createTemplate($picker)->render([]));
+}
 $report = [];
 foreach (['category','content','simple'] as $template) {
     foreach ([1,2] as $page) {

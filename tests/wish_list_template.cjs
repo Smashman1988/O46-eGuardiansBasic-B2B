@@ -60,7 +60,8 @@ for (const [lang,dictionary] of Object.entries(dictionaries)) {
         ...dictionary,wishListInactiveItemAvailability:availability,wishListInactiveItemId:id
     },'Only missing labels may change: '+lang);
     const saleable = 'row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0)';
-    const expected = template.replace('<div>', '<div data-wish-list>').replace('in wishListItems"', 'in wishListItems.filter('+saleable+')"')
+    const expected = template.replace(':key="wishListItem.id"', ':key="wishListItem.id"\n        :data-wish-entry="wishListItem.data.variation.id"')
+        .replace('<div>', '<div data-wish-list>').replace('in wishListItems"', 'in wishListItems.filter('+saleable+')"')
         .replace(/  <div class="mt-5 mb-0">[\s\S]*?(?=  <p class="h4 text-muted)/, '')
         .replace(/!isLoading && \(!wishListItems \|\| wishListItems.length === 0\) \|\| inactiveVariationIds.length !== 0/,
             '!isLoading && !wishListItems.some('+saleable+')')

@@ -1,8 +1,192 @@
-/* The PDP supplies IO's visible variation map and translated names. The central session supplies saved IDs.
- * The matrix remains the sole owner of availability reads. */
+/* Session IDs come from the existing IO/Ceres basket lifecycle. Product markup
+ * contains only public variation choices. One dialog serves all product surfaces. */
 O46Core.wishPicker = (function () {
-    const initial = window.egSessionData?.basket?.itemWishListIds;
-    let picker, ownerIds = Array.isArray(initial) ? new Set(initial.map(String)) : null, owner = 0;
+    const selector = '[data-wish-product], [data-wish-entry], .wishlist-info1, [data-wish-matrix]';
+    const products = new Map();
+    let saved = null, pending = null, dialog = null, session = 0;
+    let modal, template, labels, fields, status, save, title, content;
+    const noticeTimers = new WeakMap();
+
+    function notice(product, message) {
+        clearTimeout(noticeTimers.get(product));
+        product.notice.textContent = message;
+        if (message) noticeTimers.set(product, setTimeout(() => { product.notice.textContent = ''; }, 5000));
+    }
+
+    function matrixChoices(article) {
+        const wrap = article?.querySelector('[data-eg-variations]');
+        if (!wrap) return;
+        const matrix = wrap.querySelector('[data-eg-size-matrix]');
+        const rawNames = JSON.parse(wrap.dataset.wishNames || '{}');
+        const names = {};
+        for (const [key, field] of Object.entries(rawNames)) {
+            if (field.attributeId == null) names[key] = field;
+            else names[field.attributeId] = {name:field.name, values:Object.fromEntries(
+                Object.values(field.values || {}).map(v => [v.attributeValueId, v.name]))};
+        }
+        const units = new Map(Object.values(JSON.parse(wrap.dataset.wishUnits || '[]')));
+        const base = article.dataset.egActiveVariation;
+        const baseAvailable = wrap.dataset.wishBaseAvailable === 'true';
+        const rows = {};
+        for (const v of Object.values(JSON.parse(wrap.dataset.egVariations || '[]'))) {
+            const id = String(v.variationId);
+            if (!/^[1-9]\d*$/.test(id)) continue;
+            rows[id] = [id === base && baseAvailable, Object.fromEntries(
+                Object.values(v.attributes || {}).map(a => [a.attributeId, a.attributeValueId])), units.get(id) || ''];
+        }
+        if (!Object.keys(rows).length && /^[1-9]\d*$/.test(base)) rows[base] = [baseAvailable, {}];
+        const order = [...new Set([matrix?.dataset.egColorAttributeId, matrix?.dataset.egSizeAttributeId,
+            ...Object.keys(names)])].filter(key => key && names[key]);
+        return {rows, names, matrix, order};
+    }
+
+    function refreshMatrix(product) {
+        for (const row of product.matrix.querySelectorAll('[data-eg-variation-id]')) {
+            const choice = product.rows[row.dataset.egVariationId];
+            if (choice) choice[0] = row.dataset.egVariationState === 'available' && row.dataset.egWishAvailable === 'true';
+        }
+        renderHeart(product);
+        if (dialog?.product === product) renderDialog();
+    }
+
+    function selectedId(product) {
+        return product.article?.dataset.egWishSelection || product.linked || '';
+    }
+
+    function isMarked(product, active) {
+        return !!saved && (active ? saved.has(active) : product.ids.some(id => product.rows[id][0] && saved.has(id)));
+    }
+
+    function renderHeart(product) {
+        const {heart, ids} = product;
+        const active = selectedId(product);
+        const marked = isMarked(product, active);
+        if (product.gallery) heart.classList.toggle('item-in-wishlist', marked);
+        if (saved) heart.setAttribute('aria-pressed', String(marked));
+        else heart.removeAttribute('aria-pressed');
+        heart.setAttribute('aria-label', (marked ? labels.remove : labels.add) + (product.title ? ' · ' + product.title : ''));
+        const busy = !!pending && ids.some(id => pending.ids.has(id));
+        heart.setAttribute('aria-busy', String(busy || !saved));
+        heart.setAttribute('aria-disabled', String(!!pending));
+        const needsChoice = !marked && ids.length > 1 && (product.article || !active);
+        if (needsChoice) {
+            heart.setAttribute('aria-haspopup', 'dialog');
+            heart.setAttribute('aria-controls', modal.id);
+        } else {
+            heart.removeAttribute('aria-haspopup');
+            heart.removeAttribute('aria-controls');
+        }
+    }
+
+    // The list page owns product documents in Vuex. Remove confirmed rows locally.
+    // Only a newly added, unknown ID needs the list endpoint to supply its document.
+    let listRequest = null, documentsInvalidated = false;
+    function invalidateDocuments() {
+        // A guest restore can leave the same IDs in Vuex while its last document response is stale.
+        listRequest = null;
+        documentsInvalidated = true;
+    }
+    function reconcileList() {
+        const store = window.ceresStore;
+        const state = store?.state.wishList;
+        if (!saved || !document.querySelector('[data-wish-list]') || !state?.isWishListInitiallyLoading || state.isLoading) return;
+        documentsInvalidated = false;
+        const documents = state.wishListItems.filter(row => saved.has(String(row.id)));
+        const inactive = (state.inactiveVariationIds || []).filter(id => saved.has(String(id)));
+        if (documents.length !== state.wishListItems.length) store.commit('setWishListItems', documents);
+        if (inactive.length !== state.inactiveVariationIds?.length) store.commit('setInactiveVariationIds', inactive);
+        store.commit('setWishListIds', [...saved]);
+        if (documents.length + inactive.length === saved.size || listRequest) return;
+        const expected = new Set(saved);
+        const owner = session;
+        listRequest = expected;
+        eGuardians.apiservice.get('/rest/io/itemWishList', {}, (response, code) => {
+            if (listRequest !== expected) return;
+            listRequest = null;
+            if (!saved) return;
+            if (session !== owner) { reconcileList(); return; }
+            if (saved.size !== expected.size || [...saved].some(id => !expected.has(id))) { reconcileList(); return; }
+            const data = response?.data;
+            if (code !== 200 || !Array.isArray(data?.documents)) return;
+            const missing = data.inactiveVariationIds || [];
+            const returned = new Set([...data.documents.map(row => row.id), ...missing].map(String));
+            if (returned.size !== saved.size || [...saved].some(id => !returned.has(id))) {
+                // Ceres can finish a pruning GET before this script mounts. Confirm the owner's IDs via IO.
+                if ([...saved].some(id => !returned.has(id))) O46Core.basketHeader.refreshAfterWrite(true);
+                return;
+            }
+            store.commit('setWishListItems', data.documents);
+            store.commit('setInactiveVariationIds', missing);
+        });
+    }
+
+    function sync(list) {
+        if (list === null) { session++; pending = null; }
+        const next = list === null ? null : new Set(list.map(String));
+        if (next && saved && next.size === saved.size && [...next].every(id => saved.has(id))) {
+            if (documentsInvalidated) reconcileList();
+            return;
+        }
+        saved = next;
+        for (const product of products.values()) renderHeart(product);
+        reconcileList();
+        if (dialog) {
+            if (!saved) closeDialog();
+            else renderDialog();
+        }
+    }
+
+    function write(product, ids, remove) {
+        if (pending || !saved || !ids.length || ids.some(id => !product.rows[id] || saved.has(id) !== remove ||
+            (!remove && (product.entry || !product.rows[id][0])))) return;
+        const ticket = pending = {ids:new Set(ids)};
+        const params = O46Core.basketHeader.wishParams({templateEvent:'tpl.item'});
+        notice(product, '');
+        for (const entry of products.values()) renderHeart(entry);
+        if (dialog) { save.disabled = true; modal.setAttribute('aria-busy', 'true'); }
+
+        function send(id, done) {
+            const data = {...params, variationId:id};
+            const complete = (response, code) => done(!response?.error && (remove
+                ? code === 200 && response?.data === true
+                : code === 201 && String(response?.data?.variationId) === id));
+            if (remove) eGuardians.apiservice.delete('/rest/io/itemWishList/' + id, data, complete);
+            else eGuardians.apiservice.post('/rest/io/itemWishList/', data, complete);
+        }
+
+        async function finish(confirmed) {
+            // A tab can revalidate its session during the write. Read the current owner after a confirmed change.
+            const verified = confirmed > 0 && await O46Core.basketHeader.refreshAfterWrite(true);
+            if (pending !== ticket) return;
+            pending = null;
+            modal.removeAttribute('aria-busy');
+            if (verified && confirmed === ids.length && saved && ids.every(id => saved.has(id) === !remove)) {
+                if (dialog?.product === product) closeDialog();
+                if (!remove) notice(product, window.messageServiceTranslations?.wishlistplus || '');
+            } else if (dialog?.product === product) {
+                dialog.error = labels.error;
+            } else {
+                notice(product, labels.error);
+            }
+            for (const entry of products.values()) renderHeart(entry);
+            if (dialog) renderDialog();
+        }
+        if (ids.length === 1) {
+            send(ids[0], written => finish(Number(written)));
+            return;
+        }
+        async function removeGroup() {
+            let confirmed = 0;
+            for (const id of ids) {
+                if (pending !== ticket) break;
+                if (await new Promise(resolve => send(id, resolve))) confirmed++;
+            }
+            await finish(confirmed);
+        }
+        // Serialize the IO session writes and let login/logout wait for the whole user action.
+        O46Core.basketHeader.trackWishWrite(removeGroup());
+    }
+
     // Build the picker only when opened. A leaf always points to one exact IO variation.
     function choiceGroups(ids, allIds, attributes, unit, filters, labels) {
         const compare = new Intl.Collator(document.documentElement.lang || 'de', {numeric:true, sensitivity:'base'});
@@ -52,7 +236,7 @@ O46Core.wishPicker = (function () {
             choices = options.get(filters[dim.key]);
         }
         // A catalog can contain identical public attributes and packs. Use a stable,
-        // product-relative letter only for those rows, including in removal mode.
+        // product-relative letter only for those rows.
         function signature(id) { return JSON.stringify([...attributes.map(dim => dim.text(id)), unit(id)]); }
         function letter(index) {
             let result = '';
@@ -77,231 +261,232 @@ O46Core.wishPicker = (function () {
     }
 
 
-    function init(heart) {
-        const article = heart.closest('article[data-item]');
-        const modal = document.getElementById('eg-wish-picker');
-        const wrap = article.querySelector('[data-eg-variations]');
-        if (!modal || !wrap) return;
-        const matrix = wrap.querySelector('[data-eg-size-matrix]');
-        const labels = modal.dataset;
-        const available = new Set(JSON.parse(labels.available).map(String));
-        const names = JSON.parse(labels.attributes);
-        const units = new Map(Object.values(JSON.parse(labels.units || '[]')));
-        const variations = new Map();
-        for (const row of Object.values(JSON.parse(wrap.dataset.egVariations))) {
-            if (/^[1-9]\d*$/.test(row.variationId)) variations.set(String(row.variationId), Object.values(row.attributes || {}));
-        }
-        const base = article.dataset.egActiveVariation;
-        if (!variations.size && /^[1-9]\d*$/.test(base)) variations.set(base, []);
-        const ids = [...variations.keys()];
-        const fields = modal.querySelector('[data-wish-choices]');
-        const status = modal.querySelector('[data-wish-status]');
-        const notice = article.querySelector('[data-wish-notice]');
-        const save = modal.querySelector('[data-wish-save]');
-        let saved = new Set();
-        let selected = '', error = '', pending = false, reading = false, noticeTimer;
-        let filters = {};
-        let stocks = new Map();
-        const priority = ['color','size'].map(kind => matrix?.getAttribute('data-eg-' + kind + '-attribute-id'));
-        const attributes = [...new Set([...priority, ...Object.keys(names)])].filter(key => key && names[key]).map(key => ({
-            key, name:names[key].name, text:id => {
-                const pair = variations.get(id).find(a => String(a.attributeId) === key);
-                return pair && names[key].values?.[pair.attributeValueId] || '';
-            }
+    function group(title) {
+        const field = document.createElement('fieldset');
+        const legend = document.createElement('legend');
+        legend.textContent = title;
+        field.append(legend);
+        fields.append(field);
+        return field;
+    }
+    function option(field, label, key, value, chosen) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'eg-wish-option';
+        button.textContent = label;
+        button.dataset.wishKey = key;
+        button.dataset.wishValue = value;
+        if (key === 'id') button.dataset.wishId = value;
+        button.setAttribute('aria-pressed', String(chosen));
+        field.append(button);
+        return button;
+    }
+    function renderDialog() {
+        const {product, filters} = dialog;
+        const {rows, names} = product;
+        const choices = product.article ? product.ids : product.ids.filter(id => rows[id][0] && !saved.has(id));
+        if (dialog.selected && (!rows[dialog.selected]?.[0] || saved.has(dialog.selected))) dialog.selected = '';
+        if (!choices.includes(dialog.selected)) dialog.selected = '';
+        fields.replaceChildren();
+        const attributes = (product.order || Object.keys(names)).map(key => ({
+            key, name:names[key].name, text:id => names[key].values?.[rows[id][1][key]] || ''
         }));
-        function blocked(id) {
-            return stocks.has(id) ? stocks.get(id) !== 'available' : !available.has(id);
-        }
-        function badges(id) {
-            return [(['missing','unavailable'].includes(stocks.get(id)) || (!stocks.has(id) && !available.has(id))) && labels.unavailable, !blocked(id) && saved.has(id) && labels.savedLabel].filter(Boolean).join(' · ');
-        }
-        function updateStatus() {
-            for (const button of fields.querySelectorAll('[data-wish-id]')) {
-                button.disabled = blocked(button.dataset.wishId);
-                button.lastElementChild.textContent = badges(button.dataset.wishId);
+        const groups = choiceGroups(choices, product.ids, attributes, id => rows[id][2] || '', filters, labels);
+        for (const {name, options} of groups) {
+            const field = group(name);
+            for (const {key, value, text, ids} of options) {
+                const button = option(field, text, key, value, key === 'id' ? dialog.selected === value : filters[key] === value);
+                button.disabled = !ids.some(id => rows[id][0] && !saved.has(id));
             }
-            status.textContent = error || (selected ? badges(selected) : '');
-            const remove = saved.has(selected);
-            save.disabled = !ownerIds || pending || !selected || (!remove && blocked(selected));
-            save.textContent = remove ? labels.remove : labels.add;
-            const title = modal.querySelector('.modal-title');
-            if (title) title.textContent = save.textContent;
-            modal.setAttribute('aria-busy', String(pending));
         }
-        function sync(list) {
-            saved = list || new Set();
-            if (!list) {
-                selected = '';
-                pending = false;
-                if (modal.classList.contains('show')) $(modal).modal('hide');
-            }
-            renderSaved();
-            updateStatus();
-        }
-        function renderSaved() {
-            const marked = ids.some(id => !blocked(id) && saved.has(id));
-            heart.classList.toggle('item-in-wishlist', marked);
-            if (ownerIds) heart.setAttribute('aria-pressed', String(marked));
-            else heart.removeAttribute('aria-pressed');
-        }
-        function readStocks() {
-            stocks = new Map();
-            for (const row of matrix?.querySelectorAll('[data-eg-variation-id]') || []) {
-                const state = row.dataset.egVariationState;
-                stocks.set(row.dataset.egVariationId, state === 'available' && row.dataset.egWishAvailable !== 'true' ? 'unavailable' : state);
-            }
-            if (selected && blocked(selected)) selected = '';
-            renderSaved();
-            if (modal.classList.contains('show')) render();
-            else updateStatus();
-        }
-        const observer = new MutationObserver(readStocks);
-        function group(title) {
-            const field = document.createElement('fieldset');
-            const legend = document.createElement('legend');
-            legend.textContent = title;
-            field.append(legend);
-            fields.append(field);
-            return field;
-        }
-        function option(field, text, key, chosen, id, change) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'eg-wish-option';
-            button.textContent = text;
-            button.dataset.wishKey = key;
-            button.setAttribute('aria-pressed', String(chosen));
-            if (id) {
-                button.dataset.wishId = id;
-                button.append(document.createElement('small'));
-            }
-            button.addEventListener('click', () => {
-                if (pending) return;
-                error = '';
-                change();
-                render();
-                [...fields.querySelectorAll('button')].find(b => b.dataset.wishKey === key)?.focus({preventScroll:true});
+        content.classList.toggle('eg-wish-compact', choices.length <= 6);
+        status.textContent = dialog.error || '';
+        save.textContent = title.textContent = labels.add;
+        save.disabled = !!pending || !dialog.selected;
+    }
+
+    function closeDialog() {
+        if (!dialog?.parent) { $(modal).modal('hide'); return; }
+        const {parent, product} = dialog;
+        modal.querySelector('.modal-dialog').append(content);
+        parent.original.hidden = false;
+        parent.modal.setAttribute('aria-labelledby', parent.label);
+        dialog = null;
+        product.heart.focus({preventScroll:true});
+    }
+
+    function open(product) {
+        product.heart.classList.remove('eg-wish-hover');
+        if (pending || dialog || product.reading) return;
+        notice(product, '');
+        if (!saved) {
+            product.reading = true;
+            O46Core.basketHeader.refresh().then(ok => {
+                product.reading = false;
+                if (!ok) notice(product, labels.error);
+                else if (product.heart.isConnected && !pending && !dialog) open(product);
             });
-            field.append(button);
-            return button;
+            return;
         }
-        function render() {
-            fields.replaceChildren();
-            const groups = choiceGroups(ids, ids, attributes, id => units.get(id) || '', filters, labels);
-            for (const {name, options} of groups) {
-                const field = group(name);
-                for (const {key, value, text, ids:matches} of options) {
-                    const leaf = key === 'id';
-                    const button = option(field, text, key + '-' + value, leaf ? selected === value : filters[key] === value,
-                        leaf ? value : null, () => {
-                            if (leaf) selected = value;
-                            else {
-                                selected = '';
-                                const keys = [...attributes.map(dim => dim.key), 'pack'];
-                                for (const later of keys.slice(keys.indexOf(key) + 1)) delete filters[later];
-                                filters[key] = value;
-                            }
-                        });
-                    button.disabled = matches.every(blocked);
-                }
-            }
-            modal.classList.toggle('eg-wish-compact', ids.length <= 6);
-            updateStatus();
+        const active = selectedId(product);
+        if (isMarked(product, active)) {
+            write(product, active ? [active] : product.ids.filter(id => saved.has(id)), true);
+            return;
         }
-        function write(id, remove) {
-            if (!ownerIds || pending || !variations.has(id) || (!remove && (saved.has(id) || blocked(id)))) return;
-            pending = true;
-            clearTimeout(noticeTimer);
-            error = notice.textContent = '';
-            heart.setAttribute('aria-busy','true');
-            updateStatus();
-            const ticket = owner;
-            const method = remove ? 'remove' : 'add';
-            eGuardians.item.watchList[method](id, (response, code) => {
-                const ok = !response?.error && (remove ? code === 200 && response?.data === true :
-                    code === 201 && String(response?.data?.variationId) === id);
-                if (ticket !== owner) {
-                    // Reconcile only the current owner when this write outlives its original view.
-                    if (ok) O46Core.basketHeader.refreshAfterWrite(true);
-                    return;
-                }
-                pending = false;
-                heart.removeAttribute('aria-busy');
-                if (ok) {
-                    if (remove) saved.delete(id); else saved.add(id);
-                    sync(saved);
-                    notice.textContent = messageServiceTranslations[remove ? 'wishlistminus' : 'wishlistplus'];
-                    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4000);
-                    document.querySelectorAll('.wishlist-link').forEach(el => el.classList.toggle('noWishListItems', !saved.size));
-                    document.querySelectorAll('.wishlist-count').forEach(el => { el.textContent = String(saved.size); });
-                    O46Core.basketHeader.refreshAfterWrite(true);
-                    if (modal.classList.contains('show')) $(modal).modal('hide');
-                } else {
-                    error = labels.error;
-                    if (!modal.classList.contains('show')) notice.textContent = error;
-                }
-                updateStatus();
-            });
+        const id = product.article && product.ids.length > 1 ? '' : active || (product.ids.length === 1 ? product.ids[0] : '');
+        if (id) {
+            if (!product.rows[id][0]) notice(product, labels.unavailable);
+            else write(product, [id], false);
+            return;
         }
-        save.addEventListener('click', () => write(selected, saved.has(selected)));
-        if (matrix) observer.observe(matrix, {subtree:true,childList:true,attributes:true,attributeFilter:['data-eg-variation-state','data-eg-wish-available']});
-        readStocks();
-        if (ids.length > 1) {
-            heart.setAttribute('aria-haspopup','dialog');
-            heart.setAttribute('aria-controls',modal.id);
+        // A merchant can open the matrix while its existing stock request is in flight.
+        // Its choices stay disabled until refreshMatrix confirms availability.
+        if (!product.matrix && !product.ids.some(id => product.rows[id][0])) { notice(product, labels.unavailable); return; }
+        const selection = product.article && product.rows[active]?.[0] ? active : '';
+        const filters = {};
+        if (selection) {
+            for (const key of product.order) filters[key] = product.names[key].values?.[product.rows[selection][1][key]];
+            filters.pack = product.rows[selection][2] || '';
         }
-        sync(ownerIds);
-        return {sync, open() {
-            if (pending || reading) return;
-            if (!ownerIds) {
-                const ticket = owner;
-                reading = true;
-                O46Core.basketHeader.refresh().then(ok => {
-                    reading = false;
-                    if (ticket !== owner) return;
-                    if (ok && ownerIds) picker.open();
-                    else notice.textContent = labels.error;
-                });
-                return;
-            }
-            notice.textContent = error = '';
-            if (!ids.length) { notice.textContent = labels.error; return; }
-            if (ids.length === 1) {
-                if (blocked(ids[0])) notice.textContent = labels.unavailable;
-                else write(ids[0], saved.has(ids[0]));
-                return;
-            }
+        dialog = {product, filters, selected:selection, error:''};
+        renderDialog();
+        const parent = product.heart.closest('.modal.show');
+        if (parent) {
+            const original = parent.querySelector('.modal-content');
+            dialog.parent = {modal:parent, original, label:parent.getAttribute('aria-labelledby')};
+            original.hidden = true;
+            parent.setAttribute('aria-labelledby', title.id);
+            original.after(content);
+            (fields.querySelector('button') || content.querySelector('button')).focus();
+        } else $(modal).modal('show', product.heart);
+    }
+
+    function mount(host) {
+        if (products.has(host)) return;
+        const entry = host.dataset.wishEntry;
+        const original = entry && host.querySelector('[data-testing="remove-wlist-item"]');
+        if (entry && !original) return;
+        const article = host.closest('article.single');
+        const merchant = !entry && !host.hasAttribute('data-wish-product');
+        const choices = merchant ? matrixChoices(article) : entry ? {rows:{[entry]:[true,{}]}, names:{}} : JSON.parse(host.dataset.wishProduct);
+        if (!choices) return;
+        const {rows, names} = choices;
+        const ids = Object.keys(rows);
+        if (!ids.length) return;
+        const gallery = host.querySelector('[data-eg-handler="watchListTrigger"]');
+        const controls = gallery ? host : template.content.cloneNode(true);
+        const heart = gallery || controls.querySelector('button');
+        const liveNotice = controls.querySelector('[data-wish-notice]');
+        if (original) {
+            original.hidden = true;
+            original.after(controls);
+        } else if (!gallery) host.replaceChildren(controls);
+        const card = host.closest('.cat-item');
+        const product = {...choices, ids, entry, gallery, article:merchant ? article : null,
+            title: (card?.querySelector('.cat-item-name') || article?.querySelector('[data-eg-item-title]'))?.textContent.trim(),
+            heart, notice: liveNotice};
+        if (product.article && !host.closest('.modal')) {
             const direct = location.pathname.match(/(?:\/|_)([0-9]+)_([0-9]+)\/?$/);
-            const linked = direct && direct[1] === article.dataset.mainitemid ? direct[2] : '';
-            const active = String(article.dataset.egWishSelection || $(wrap).data('activeVariationId') || linked || '');
-            selected = variations.has(active) && !blocked(active) ? active : '';
-            filters = {};
-            if (selected) {
-                for (const dim of attributes) filters[dim.key] = dim.text(selected);
-                filters.pack = units.get(selected) || '';
+            if (direct && direct[1] === article.dataset.mainitemid && rows[direct[2]]) {
+                product.linked = direct[2];
             }
-            render();
-            readStocks();
-            if (modal.parentElement !== document.body) document.body.append(modal);
-            $(modal).modal('show', heart);
-        }};
-    }
-    // Matrix styling also highlights a default row. Only user interaction should
-    // supersede the variation that IO selected for the PDP URL.
-    function remember(event) {
-        const row = event.target.closest?.('[data-eg-color-preview],[data-eg-qty]')?.closest('[data-eg-variation-id]');
-        const article = row?.closest('article[data-item]');
-        if (article && !article.closest('.modal')) article.dataset.egWishSelection = row.dataset.egVariationId;
-    }
-    document.addEventListener('click', remember, true);
-    document.addEventListener('focusin', remember);
-    return {
-        open(heart) { picker ||= init(heart); picker?.open(); },
-        sync(ids) {
-            if (ids === null) owner++;
-            ownerIds = ids === null ? null : new Set(ids.map(String));
-            const heart = document.querySelector('article.single [data-eg-handler="watchListTrigger"]');
-            if (heart) { picker ||= init(heart); picker?.sync(ownerIds); }
         }
-    };
+        products.set(host, product);
+        if (product.matrix) {
+            product.observer = new MutationObserver(() => refreshMatrix(product));
+            product.observer.observe(product.matrix,{subtree:true,childList:true,attributes:true,
+                attributeFilter:['data-eg-variation-state','data-eg-wish-available']});
+            refreshMatrix(product);
+        } else renderHeart(product);
+    }
+    function visit(node, fn) {
+        if (node.nodeType !== 1) return;
+        if (node.matches(selector)) fn(node);
+        node.querySelectorAll(selector).forEach(fn);
+    }
+    function start() {
+        modal = document.getElementById('eg-wish-picker');
+        template = document.getElementById('eg-wish-control');
+        if (!modal || !template) return;
+        labels = modal.dataset;
+        content = modal.querySelector('.modal-content');
+        title = modal.querySelector('.modal-title');
+        content.addEventListener('click', event => {
+            if (dialog?.parent && event.target.closest('[data-dismiss="modal"]')) {
+                event.stopPropagation();
+                closeDialog();
+            }
+        });
+        content.addEventListener('keydown', event => {
+            if (dialog?.parent && event.key === 'Escape') {
+                event.stopPropagation();
+                closeDialog();
+            }
+        });
+        $('.modal-cross').on('hide.bs.modal', () => { if (dialog?.parent) closeDialog(); });
+        fields = modal.querySelector('[data-wish-choices]');
+        status = modal.querySelector('[data-wish-status]');
+        save = modal.querySelector('[data-wish-save]');
+        fields.addEventListener('click', event => {
+            const button = event.target.closest('[data-wish-key]');
+            if (!dialog || pending || !button) return;
+            const {wishKey, wishValue} = button.dataset;
+            dialog.error = '';
+            if (wishKey === 'id') dialog.selected = wishValue;
+            else {
+                const keys = [...(dialog.product.order || Object.keys(dialog.product.names)), 'pack'];
+                for (const later of keys.slice(keys.indexOf(wishKey) + 1)) delete dialog.filters[later];
+                dialog.filters[wishKey] = wishValue;
+                dialog.selected = '';
+            }
+            renderDialog();
+            [...fields.querySelectorAll('button')].find(el => el.dataset.wishKey === wishKey && el.dataset.wishValue === wishValue)?.focus();
+        });
+        save.addEventListener('click', () => { if (dialog) write(dialog.product, [dialog.selected], false); });
+        $(modal).on('hidden.bs.modal', () => { dialog = null; });
+        document.addEventListener('click', event => {
+            const heart = event.target.closest?.('.eg-wish-heart');
+            if (!heart) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const product = products.get(heart.closest(selector));
+            if (product) open(product);
+        });
+        for (const name of ['pointerover', 'pointerout']) document.addEventListener(name, event => {
+            const heart = event.target.closest?.('.eg-wish-heart');
+            if (heart && !heart.contains(event.relatedTarget)) {
+                heart.classList.toggle('eg-wish-hover', name === 'pointerover' && event.pointerType === 'mouse');
+            }
+        });
+        function rememberRow(event) {
+            const row = event.target.closest?.('[data-eg-color-preview],[data-eg-qty]')?.closest('[data-eg-variation-id]');
+            const article = row?.closest('article.single');
+            if (!article) return;
+            article.dataset.egWishSelection = row.dataset.egVariationId;
+            const product = products.get(article.querySelector('.wishlist-info1,[data-wish-matrix]'));
+            if (product) renderHeart(product);
+        }
+        document.addEventListener('click', rememberRow, true);
+        document.addEventListener('focusin', rememberRow);
+        visit(document.body, mount);
+        const observer = new MutationObserver(changes => {
+            for (const change of changes) {
+                for (const node of change.removedNodes) visit(node, host => {
+                    if (!host.isConnected) {
+                        products.get(host)?.observer?.disconnect();
+                        products.delete(host);
+                    }
+                });
+                for (const node of change.addedNodes) if (node.isConnected) visit(node, mount);
+            }
+        });
+        // Ceres may replace #page-body itself on first mount.
+        observer.observe(document.body, {childList:true, subtree:true, attributes:false});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+    else queueMicrotask(start);
+    return {sync, reconcileList, invalidateDocuments, open(heart) {
+        const product = products.get(heart.closest(selector));
+        if (product) open(product);
+    }};
 })();

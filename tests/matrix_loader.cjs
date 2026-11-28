@@ -61,7 +61,7 @@ function fixture(mode, options = {}) {
     const sandbox = {
         matchMedia() { return {matches: false, addEventListener() {}}; },
         addEventListener() {},
-        document, Promise, URL, console: { warn(...values) { state.warnings.push(values); } },
+        document, Promise, queueMicrotask, URL, console: { warn(...values) { state.warnings.push(values); } },
         setTimeout(callback, delay) { const id = state.nextTimer++; state.timers.set(id, { callback, delay }); return id; },
         clearTimeout(id) { state.timers.delete(id); }, MutationObserver: options.noObserver ? undefined : Observer
     };

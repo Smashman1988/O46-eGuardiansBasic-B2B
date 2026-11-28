@@ -7,6 +7,7 @@ const retail = require('../package.json').name.includes('b2c');
 const theme = retail ? 'b2c' : 'b2b';
 const origin = 'https://wishlist.invalid';
 const api = '/rest/' + (retail ? 'guardiansbasic' : 'guardiansbasicb2b') + '/wishlist';
+const cardShopKey = 'o46-guest-wish-' + theme + '-17-18';
 const backupKey = 'o46-guest-wish-' + theme + '-17-0';
 const out = path.resolve('.cache/wishlist-isolation');
 fs.mkdirSync(out,{recursive:true});
@@ -22,7 +23,7 @@ fs.mkdirSync(out,{recursive:true});
     let context, writeGate, legacyProfile = true;
     let delayAddReply;
     const sequence = [];
-    let documentReads = 0, hiddenDocument = 0, missingReads = 0;
+    let documentReads = 0, hiddenDocument = 0, missingReads = 0, rollbackOnDocuments = 0;
     const sessionReads = new Map();
     async function launch() {
         context = await chromium.launchPersistentContext(profile,{headless:true,serviceWorkers:'block',executablePath:process.env.O46_BROWSER_EXECUTABLE});
@@ -60,6 +61,10 @@ fs.mkdirSync(out,{recursive:true});
             }
             if (url.pathname===api+'/items' && route.request().method()==='GET') {
                 documentReads++;
+                if (rollbackOnDocuments) {
+                    guest.delete(rollbackOnDocuments);
+                    rollbackOnDocuments = 0;
+                }
                 if (hiddenDocument && ++missingReads > 3) return route.fulfill({status:503});
                 const pruned={};
                 if(soldOut && current().delete(soldOut)){
@@ -77,6 +82,10 @@ fs.mkdirSync(out,{recursive:true});
                 sequence.push('write-start');
                 if (writeGate) await writeGate;
                 target.add(id);
+                if (!contact && url.searchParams.get('customerCopy') === '1') {
+                    customerRows.add(id);
+                    imported.add(id);
+                }
                 sequence.push('write-end');
                 if(delayAddReply){const reply=delayAddReply;delayAddReply=null;reply.stored();await reply.wait;}
                 return route.fulfill({status:201,json:{data:{variationId:id}}});
@@ -159,6 +168,53 @@ fs.mkdirSync(out,{recursive:true});
     const login=(p,email)=>p.evaluate(email=>new Promise(resolve=>eGuardians.user.login(email,'fixture',(response,status)=>resolve(status))),email);
     const logout=p=>p.evaluate(()=>new Promise(resolve=>eGuardians.user.logout((response,status)=>resolve(status))));
     try {
+        // Set 428: POST returned 201, the first basket contained both IDs, then a
+        // navigation returned just the old guest row. There was no DELETE or stock pruning.
+        shop=18;
+        guest.add(1454706);
+        const cardTab=await launch();await known(cardTab,[1454706]);
+        await cardTab.evaluate(()=>new Promise(resolve=>eGuardians.apiservice.post('/rest/io/itemWishList/',{variationId:1454702},async (r,status)=>{
+            if(status===201 && r.data.variationId===1454702) await O46Core.basketHeader.refreshAfterWrite(true);
+            resolve();
+        })));
+        await known(cardTab,[1454706,1454702]);
+        guest.delete(1454702);
+        const freshList=await context.newPage();await freshList.goto(origin+'/merkliste/');
+        await expect(freshList.locator('main')).toHaveText('1454706,1454702');
+        assert.deepEqual([...guest],[1454706,1454702]);
+        assert.deepEqual((await backupFor(cardTab,cardShopKey)).ids,[1454706,1454702]);
+        await freshList.reload();await expect(freshList.locator('main')).toHaveText('1454706,1454702');
+        assert.deepEqual(restores,[[1454702]],'Only the missing confirmed guest add is restored, once');
+        // The open list can first read the new ID and then receive an older document response.
+        // Recovery must put its product row back even though its last set of heart IDs is unchanged.
+        rollbackOnDocuments=1454704;
+        await cardTab.evaluate(()=>new Promise(resolve=>eGuardians.apiservice.post('/rest/io/itemWishList/',{variationId:1454704},async (r,status)=>{
+            if(status===201 && r.data.variationId===1454704) await O46Core.basketHeader.refreshAfterWrite(true);
+            resolve();
+        })));
+        await expect(freshList.locator('main')).toHaveText('1454706,1454702,1454704');
+        assert.deepEqual(restores,[[1454702],[1454704]]);
+        // On 428 an overlapping page read also reverted the first successful recovery.
+        guest.delete(1454704);
+        await cardTab.evaluate(()=>O46Core.basketHeader.refresh());
+        assert.ok(guest.has(1454704),'A second confirmed rollback can be repaired');
+        await expect(freshList.locator('main')).toHaveText('1454706,1454702,1454704');
+        guest.delete(1454704);
+        await cardTab.evaluate(()=>O46Core.basketHeader.refresh());
+        assert.deepEqual(restores,[[1454702],[1454704],[1454704]],'Stop after two recoveries for the original add');
+        await freshList.close();
+        await cardTab.evaluate(()=>new Promise(resolve=>eGuardians.apiservice.post('/rest/io/itemWishList/',{variationId:1454701},async (r,status)=>{
+            if(status===201 && r.data.variationId===1454701) await O46Core.basketHeader.refreshAfterWrite(true);
+            resolve();
+        })));
+        const addReceipt=(await backupFor(cardTab,cardShopKey)).recentAdds[1454701];
+        assert.equal(addReceipt.remaining,2);
+        await cardTab.clock.setFixedTime(new Date(addReceipt.time+30001));
+        guest.delete(1454701);
+        await cardTab.evaluate(()=>O46Core.basketHeader.refresh());
+        assert.ok(!guest.has(1454701),'An expired add must not be restored even with two unused attempts');
+        assert.equal(restores.length,3);
+        await context.close();guest.clear();restores.length=0;legacyProfile=true;
         // A guest deletion applies to its original account only after that account signs back in.
         shop=11;
         a.add(80002);a.add(80003);b.add(80002);
@@ -215,11 +271,58 @@ fs.mkdirSync(out,{recursive:true});
         hold={started:markOld,wait:new Promise(resolve=>{releaseOld=resolve;})};
         await staleTab.evaluate(()=>{O46Core.basketHeader.refresh();});await oldSnapshot;
         assert.equal(await remove(probe,41301),200);releaseOld();await known(staleTab,[]);
+        // Deployed v36 on 428: a later guest session read returned the deleted account copy again.
+        const replayBeforeRollback=replays.length;
+        await probe.evaluate(()=>O46Core.basketHeader.refresh());
+        assert.equal(replays.length,replayBeforeRollback,'An already empty guest list requires no repair');
+        guest.add(41301);
+        const rollbackList=await context.newPage();
+        await rollbackList.goto(origin+'/merkliste/');
+        await expect.poll(()=>[...guest],{message:'Reload must remove the resurrected guest copy from IO'}).toEqual([]);
+        await expect(rollbackList.locator('main')).toHaveText('');
+        const rollbackBackup=await backupFor(probe,backupKey.replace('-0','-12'));
+        assert.deepEqual(rollbackBackup.ids,[]);
+        assert.deepEqual(rollbackBackup.customerIds||[],[]);
+        assert.ok(rollbackBackup.pendingRemovals[accountA][41301]);
+        assert.deepEqual(replays.slice(replayBeforeRollback),[[0,[41301]]]);
+        assert.ok(a.has(41301),'Guest reconciliation must leave the account row for its owner');
+        // A guest repair has no new user intent. Broadcasting it would make tabs with sticky IO responses repair each other.
+        guest.add(41301);
+        const signalKey = 'o46-wish-change-'+theme+'-12';
+        const signalBeforeRepair = await probe.evaluate(key=>localStorage.getItem(key),signalKey);
+        await probe.evaluate(()=>O46Core.basketHeader.refresh());
+        assert.ok(!guest.has(41301));
+        assert.equal(await probe.evaluate(key=>localStorage.getItem(key),signalKey),signalBeforeRepair,
+            'An IO deletion repair must not trigger another round of peer repairs');
+        await rollbackList.close();
         // An explicit, successful re-add reverses the earlier guest removal.
         await probe.evaluate(()=>new Promise(resolve=>eGuardians.apiservice.post('/rest/io/itemWishList/',{variationId:41301},async (r,status)=>{
             if(status===201) await O46Core.basketHeader.refreshAfterWrite(true);resolve();
         })));
         await known(probe,[41301]);await known(staleTab,[41301]);
+        // Set 428 v37: deleting an explicit guest re-add must still remove A's original row at A's next login.
+        const readd = () => probe.evaluate(() => new Promise(resolve =>
+            eGuardians.apiservice.post('/rest/io/itemWishList/', {variationId:41301}, async (response,status) => {
+                if (status===201) await O46Core.basketHeader.refreshAfterWrite(true);
+                resolve(status);
+            })
+        ));
+        assert.equal(await remove(probe,41301),200);
+        await known(probe,[]);
+        assert.ok(a.has(41301));
+        assert.equal(await login(probe,'a@shop.invalid'),200);
+        await expect.poll(()=>[...a],{message:'Second guest deletion must reach the original customer account'}).toEqual([]);
+        await known(probe,[]);
+        const shopKey = backupKey.replace('-0','-12');
+        assert.ok(!(await backupFor(probe,shopKey)).pendingRemovals?.[accountA]);
+        assert.equal(await readd(),201);
+        assert.equal(await logout(probe),200);await known(probe,[41301]);
+        assert.equal(await remove(probe,41301),200);assert.equal(await readd(),201);
+        await known(probe,[41301]);
+        assert.ok(!(await backupFor(probe,shopKey)).ids.includes(41301),'The re-add retains its account origin');
+        assert.equal(await login(probe,'b@shop.invalid'),200);await known(probe,b);
+        assert.ok(!b.has(41301),'A protected guest re-add cannot migrate to a different customer');
+        assert.equal(await logout(probe),200);await known(probe,b);
         const callsBeforeLogin=replays.length;
         assert.equal(await login(probe,'a@shop.invalid'),200);await known(probe,[41301]);
         assert.equal(replays.length,callsBeforeLogin);assert.ok(a.has(41301));

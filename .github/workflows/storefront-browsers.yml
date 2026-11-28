@@ -112,6 +112,7 @@ jobs:
       - name: Check public card HTML and private session reads
         if: matrix.project == 'chromium'
         run: |
+          npm run test:wishlist-cards
           node tests/wishlist_cache.cjs
           php tests/wishlist_logout.php .cache/test-io
           node tests/wishlist_isolation.cjs
