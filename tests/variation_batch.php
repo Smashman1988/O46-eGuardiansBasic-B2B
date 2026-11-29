@@ -116,6 +116,10 @@ namespace {
             'images' => $id % 2 === 0 ? ['all' => $images] : ['variation' => $images, 'all' => []]
         ];
     }
+    $docs[1]['prices']['graduatedPrices'] = [
+        ['minimumOrderQuantity'=>3,'unitPrice'=>['value'=>'2.20','formatted'=>'2,20 €']],
+        ['minimumOrderQuantity'=>2,'unitPrice'=>['value'=>2.40]],
+    ];
     $resource = new VariationBatchResource(new \Plenty\Plugin\Http\Request(), new \IO\Api\ApiResponse());
     $result = $resource->index();
     $response = $result->data;
@@ -126,6 +130,12 @@ namespace {
     if ($result->status !== 200 || $service->calls !== 1 || $service->lastFactories !== $expectedFactories ||
         $response['missing'] !== [] || $response['count'] !== 8) {
         throw new \RuntimeException('Expected one multi-search and eight results');
+    }
+    if (($response['items'][1]['graduatedPrices'] ?? []) !== [
+        ['minimumOrderQuantity'=>3,'unitPrice'=>['value'=>'2.20']],
+        ['minimumOrderQuantity'=>2,'unitPrice'=>['value'=>2.40]],
+    ] || isset($response['items'][2]['graduatedPrices'])) {
+        throw new \RuntimeException('Missing or incorrect owner-specific tier prices');
     }
     foreach ($docs as $id => $doc) {
         $row = $response['items'][$id];

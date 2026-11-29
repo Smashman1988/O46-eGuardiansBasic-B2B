@@ -18,6 +18,7 @@ fs.mkdirSync(out,{recursive:true});
     let scope = 'one', contact = 0, reads = 0, hold, loginGate, silentlySkipped, shop = 0, blocked = false, unavailable = false, rejectLogout = false;
     let failDelete=false, failReplay=false, soldOut=0;
     const replays=[];
+    let waitForPeerSnapshot;
     const restores = [], imported = new Set(), customerRows = new Set();
     const current = () => contact === 31 ? a : contact === 42 ? b : guest;
     let context, writeGate, legacyProfile = true;
@@ -116,7 +117,7 @@ fs.mkdirSync(out,{recursive:true});
                 if (unavailable) return route.fulfill({status:503});
                 const snapshot={currency:'EUR',shippingCountryId:1,itemQuantity:0,itemSum:0,sessionId:scope,customerId:contact,
                     itemWishListIds:[...current()],wishListOwner:{guest:contact===0,plenty:17,shop,scope:'token-'+contact,account:contact?String(contact).padStart(64,'0'):undefined,imported:contact===0?[...imported]:undefined,customerIds:contact===0?[...customerRows].filter(id=>guest.has(id)):undefined}};
-                if (hold) {const gate=hold;hold=null;gate.started();await gate.wait;}
+                if (hold && (!hold.page || hold.page === tab)) {const gate=hold;hold=null;gate.started();await gate.wait;}
                 return route.fulfill({json:{data:snapshot}});
             }
             if (url.pathname===api+'/removals') {
@@ -125,6 +126,7 @@ fs.mkdirSync(out,{recursive:true});
                 assert.equal(input.account,contact ? String(contact).padStart(64,'0') : 'guest');
                 replays.push([contact,input.ids]);
                 if(failReplay) return route.fulfill({status:503});
+                if (waitForPeerSnapshot) await waitForPeerSnapshot;
                 for(const id of input.ids) current().delete(id);
                 return route.fulfill({json:{data:{removed:input.ids}}});
             }
@@ -168,6 +170,80 @@ fs.mkdirSync(out,{recursive:true});
     const login=(p,email)=>p.evaluate(email=>new Promise(resolve=>eGuardians.user.login(email,'fixture',(response,status)=>resolve(status))),email);
     const logout=p=>p.evaluate(()=>new Promise(resolve=>eGuardians.user.logout((response,status)=>resolve(status))));
     try {
+        // The locally reproduced retail two-tab scenario also runs against the wholesale bundle.
+        shop=19;
+        const sizes=[1454653,1454659];
+        sizes.forEach(id=>guest.add(id));
+        const writer=await launch();await known(writer,sizes);
+        const listTab=await context.newPage();await listTab.goto(origin+'/merkliste/');
+        await expect(listTab.locator('main')).toHaveText(sizes.join(','));
+        await writer.evaluate(async ids=>{
+            for (const id of ids) await new Promise((resolve,reject)=>{
+                eGuardians.apiservice.delete('/rest/io/itemWishList/'+id,O46Core.basketHeader.wishParams({variationId:id}),
+                    (response,status)=>status===200 && response.data===true ? resolve() : reject(new Error('DELETE failed')));
+            });
+            await O46Core.basketHeader.pendingWishWrite;
+        },sizes);
+        guest.add(sizes[0]);
+        let captured,releasePeer,peerHasRead=false;
+        waitForPeerSnapshot=new Promise(resolve=>{captured=resolve;});
+        hold={page:listTab,started:()=>{peerHasRead=true;captured();},wait:new Promise(resolve=>{releasePeer=resolve;})};
+        const refreshing=writer.evaluate(()=>O46Core.basketHeader.refreshAfterWrite(true));
+        try {
+            await expect.poll(()=>peerHasRead).toBe(true);
+            await refreshing;
+        } finally { captured();releasePeer();waitForPeerSnapshot=null; }
+        await known(writer,[]);await expect(listTab.locator('main')).toHaveText('');
+        assert.deepEqual((await backupFor(listTab,backupKey.replace('-0','-19'))).ids,[]);
+        assert.deepEqual(replays,[[0,[sizes[0]]]]);
+        await listTab.reload();
+        await expect.poll(()=>listTab.evaluate(()=>window.egSessionData?.basket?.itemWishListIds)).toEqual([]);
+        await expect(listTab.locator('main')).toHaveText('');
+        assert.deepEqual([...guest],[]);assert.deepEqual(restores,[]);
+        await context.close();replays.length=0;legacyProfile=true;
+
+        // A new private IO read can return a guest row even after a successful repair.
+        shop=20;
+        const restoredSize=1454653;
+        guest.add(restoredSize);
+        const guestTab=await launch();
+        await known(guestTab,[restoredSize]);
+        const removeGuestSize = () => guestTab.evaluate(id=>new Promise((resolve,reject)=>{
+            eGuardians.apiservice.delete('/rest/io/itemWishList/'+id,O46Core.basketHeader.wishParams({variationId:id}),
+                (response,code)=>code===200 && response.data===true ? resolve() : reject(new Error('DELETE failed')));
+        }),restoredSize);
+        await removeGuestSize();
+        await guestTab.evaluate(()=>O46Core.basketHeader.pendingWishWrite);
+        // The 428 trace still contained the deleted row after 81 seconds.
+        await guestTab.clock.install();
+        for (let rollback=1;rollback<=4;rollback++) {
+            if (rollback>1) await guestTab.clock.setSystemTime(Date.now()+27_000*(rollback-1));
+            guest.add(restoredSize);
+            await guestTab.evaluate(()=>O46Core.basketHeader.refresh());
+            await known(guestTab,[]);
+            assert.deepEqual([...guest],[],'IO must reconcile each independent rollback');
+            assert.equal(replays.length,rollback);
+            await guestTab.evaluate(()=>O46Core.basketHeader.refresh());
+        }
+        // A deliberate successful re-add supersedes this deletion immediately.
+        await guestTab.evaluate(id=>new Promise((resolve,reject)=>{
+            eGuardians.apiservice.post('/rest/io/itemWishList/',{variationId:id},
+                (response,code)=>code===201 ? resolve() : reject(new Error('POST failed')));
+        }),restoredSize);
+        await guestTab.evaluate(()=>O46Core.basketHeader.pendingWishWrite);
+        await guestTab.evaluate(()=>O46Core.basketHeader.refresh());
+        await known(guestTab,[restoredSize]);
+        assert.equal(replays.length,4);
+        await removeGuestSize();
+        await guestTab.evaluate(()=>O46Core.basketHeader.pendingWishWrite);
+        await guestTab.clock.setSystemTime(Date.now()+120_000);
+        await guestTab.evaluate(()=>O46Core.basketHeader.refresh());
+        await known(guestTab,[]);
+        const settled = await backupFor(guestTab,backupKey.replace('-0','-20'));
+        assert.equal(settled.pendingRemovals?.guest,undefined,'A settled guest deletion releases its receipt');
+        assert.equal(replays.length,4,'An absent row triggers no additional write');
+        guest.clear();await context.close();replays.length=0;legacyProfile=true;
+
         // Set 428: POST returned 201, the first basket contained both IDs, then a
         // navigation returned just the old guest row. There was no DELETE or stock pruning.
         shop=18;

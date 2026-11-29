@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The matrix uses the graduated prices returned by IO for each variation. Changing a row quantity updates the displayed unit price, row subtotal and matrix total at the applicable quantity threshold.
+
+- If a regular IO read reports a deleted guest wishlist variation again, the browser reconciles that variation and renews its removal receipt. An absence reported after 30 seconds without another rollback clears the receipt. An explicit successful re-add takes effect immediately.
+
+- The wholesale matrix disables the quantity field when IO explicitly marks a variation as unsaleable. Numeric unit prices supplied as strings contribute to row and order estimates. Product pages with graduated prices retain both CSS classes on the price block.
+
 - Clicking a saved heart removes the selected variation immediately. With no size selected, the heart removes all saved variations of that product. The wish list shows the result confirmed by IO.
 
 - Product cards and Quickview share confirmed wishlist changes with product and wishlist pages. Quickview uses the available sizes and colours from the wholesale matrix. The picker can open while stock loads and enables each confirmed combination. Items saved again and subsequently removed stay removed when the same customer signs back in.

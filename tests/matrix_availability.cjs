@@ -26,7 +26,7 @@ async function main() {
                     '<span data-eg-total-sum></span><button data-eg-matrix-add>Add</button><span data-eg-matrix-status data-partial="partial" data-unavailable="error"></span></div>';
                 document.body.append(panel);
             };
-            mount('pdp',[1,2,3,4,5]); mount('qv',[2,4,6]);
+            mount('pdp',[1,2,3,4,5]); mount('qv',[2,4,6,7]);
         });
         // Let the actual MutationObserver mount both roots before delivering API
         // replies. A scan left pending here could otherwise retry the simulated
@@ -44,7 +44,7 @@ async function main() {
         }
         const batches=()=>page.evaluate(()=>requests.map(r=>r.args.ids || r.url));
         assert.deepEqual(await row(1),['loading',true,0,'0']);
-        assert.deepEqual(await batches(),['1,2,3,4,5','6']);
+        assert.deepEqual(await batches(),['1,2,3,4,5','6,7']);
         await page.evaluate(()=>{
             const host=document.querySelector('#pdp');
             for (const id of [1,5,1]) host.querySelector('[data-eg-variation-id="'+id+'"] [data-eg-color-preview]').click();
@@ -54,7 +54,7 @@ async function main() {
         assert.equal((await batches()).length,2,'Unresolved selection must not read or write basket or start single requests');
         log.push('pending input, attempted write, quick selection, overlapping requests');
         await page.evaluate(()=>{
-            requests[1].reply({data:{items:{6:{stock:3,price:2}}}},200);
+            requests[1].reply({data:{items:{6:{stock:3,price:'2.50',graduatedPrices:[{minimumOrderQuantity:3,unitPrice:{value:'1.90'}},{minimumOrderQuantity:2,unitPrice:{value:2.20}}]},7:{stock:8,price:3,isSalable:false}}}},200);
             requests[0].reply({data:{items:{1:{stock:10,price:0,orderMax:3},3:{stock:'0',price:3},5:{stock:null,price:4}},missing:[2]}},200);
         });
         assert.deepEqual(await row(1),['available',false,3,'0']);
@@ -63,6 +63,25 @@ async function main() {
         assert.deepEqual(await row(5),['available',false,200,'0']);
         assert.deepEqual(await row(2,'qv'),['missing',true,0,'0']);
         assert.deepEqual(await row(6,'qv'),['available',false,3,'0']);
+        const tierRow = page.locator('#qv [data-eg-variation-id="6"]');
+        const quantity = tierRow.locator('[data-eg-qty]');
+        const unit = tierRow.locator('[data-eg-price]');
+        const subtotal = tierRow.locator('[data-eg-subtotal]');
+        const total = page.locator('#qv [data-eg-total-sum]');
+        for (const [count,price,sum] of [[1,'2.5','2,50'],[2,'2.2','4,40'],[3,'1.9','5,70'],[1,'2.5','2,50']]) {
+            await quantity.fill(String(count));
+            await page.waitForFunction(([count,sum])=>{
+                const panel=document.querySelector('#qv');
+                return panel.querySelector('[data-eg-variation-id="6"] [data-eg-qty]').value===String(count)
+                    && panel.querySelector('[data-eg-total-sum]').textContent.startsWith(sum);
+            },[count,sum],{timeout:4000});
+            assert.equal(await unit.getAttribute('data-eg-price-value'),price);
+            assert.equal(await subtotal.textContent(),await total.textContent());
+        }
+        log.push('per-variation price tiers at 1, 2 and 3 units, row and matrix totals, return to base price');
+        const blockedRow = await row(7,'qv');
+        const unitPrice = await page.locator('#qv [data-eg-variation-id="6"] [data-eg-price]').getAttribute('data-eg-price-value');
+        assert.deepEqual({blockedRow,unitPrice},{blockedRow:['unavailable',true,0,'0'],unitPrice:'2.5'});
         assert.deepEqual((await batches()).slice(2),['/rest/io/variations/4']);
         log.push('missing, zero stock, explicit zero price, unknown-stock fallback, order limit');
         await page.evaluate(()=>requests[2].reply({data:{documents:[]}},503));

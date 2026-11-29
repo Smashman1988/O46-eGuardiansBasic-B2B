@@ -681,7 +681,10 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
     function removalStamp() {
         return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
     }
-    const guestAddWindow = 30_000;
+    const guestWriteWindow = 30_000;
+    function originalRemoval(stamp) {
+        return typeof stamp === 'string' ? stamp.split('!')[0] : stamp;
+    }
     function rememberWishResult(owner, ids, removed, prior, currentAdd = false) {
         if (!owner || !ids.length) return;
         const key = wishKey(owner);
@@ -709,7 +712,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                 for (const id of affected) {
                     if (removed) {
                         if (target === 'guest' || !owner.guest || customer.has(id)) queue[id] = stamp;
-                    } else if (queue[id] && queue[id] === prior?.pendingRemovals?.[target]?.[id]) {
+                    } else if (queue[id] && originalRemoval(queue[id]) === originalRemoval(prior?.pendingRemovals?.[target]?.[id])) {
                         // A successful re-add may only cancel a removal that predated its own request.
                         delete queue[id];
                         if (owner.guest && matches && target === account && backup.account === account && currentAdd) {
@@ -757,7 +760,14 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
         // The deletion was already confirmed in the source session. Keep it out of the positive backup.
         for (const id of ids) known.delete(id);
         const missing = [...outstanding];
-        let changed = false;
+        const now = Date.now();
+        const recentGuest = new Set(ids.filter(id => {
+            if (!owner.guest || pending[account]?.[id]) return false;
+            const stamp = queue[id];
+            const age = now - parseInt(stamp.slice(stamp.indexOf('!') + 1), 36);
+            return outstanding.has(id) || (age >= 0 && age <= guestWriteWindow);
+        }));
+        let notifyPeers = false;
         for (let offset = 0; offset < missing.length && generation === ticket; offset += 100) {
             const batch = missing.slice(offset,offset+100);
             try {
@@ -767,13 +777,20 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                 if (!response.ok) break;
                 const result = (await response.json())?.data?.removed;
                 if (!Array.isArray(result) || !result.every(id=>batch.includes(id))) break;
-                for (const id of result) outstanding.delete(id);
-                changed ||= result.length > 0;
+                for (const id of result) {
+                    outstanding.delete(id);
+                    if (recentGuest.has(id)) {
+                        // Invalidate an in-flight peer read once. New IO reads can still roll back this deletion.
+                        if (!queue[id].includes('!')) notifyPeers = true;
+                        queue[id] = originalRemoval(queue[id]) + '!' + now.toString(36);
+                    } else if (!owner.guest || !pending[account]?.[id]) notifyPeers = true;
+                }
             } catch (_) { break; }
         }
+        for (const id of recentGuest) outstanding.add(id);
         if (outstanding.size) pending[target] = Object.fromEntries([...outstanding].map(id => [id,queue[id]]));
         else delete pending[target];
-        return changed;
+        return notifyPeers;
     }
     function markGuestLogin(key, guestScope, pending, succeeded = false) {
         if (!key) return;
@@ -884,7 +901,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
             for (const [key,receipt] of Object.entries(previous.recentAdds || {})) {
                 const id = Number(key);
                 if (!(guestIds.has(id) || customerIds.has(id)) || !Number.isFinite(receipt?.time) ||
-                    receipt.time > now || now - receipt.time > guestAddWindow || ![0,1,2].includes(receipt.remaining)) continue;
+                    receipt.time > now || now - receipt.time > guestWriteWindow || ![0,1,2].includes(receipt.remaining)) continue;
                 if (known.has(id)) recent[key] = receipt;
                 else if (receipt.remaining > 0) {
                     missingAdds.push(id);
@@ -956,8 +973,7 @@ O46Core.basketHeader = O46Core.basketHeader || (function () {
                 ...(customer.length ? {customerIds:customer} : {})});
         }
         if (restored) O46Core.wishPicker?.invalidateDocuments();
-        // The original deletion already notified peers. Signalling its guest repair can bounce stale reads between tabs.
-        if (restored) signal('wish',true);
+        if (restored || reconciled) signal('wish',restored);
         return [...known];
     }
     async function accept(basket, changed = true, authoritative = false, bootstrap = false, revision = storage('localStorage','getItem',signalKey)) {

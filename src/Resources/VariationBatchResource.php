@@ -170,6 +170,16 @@ class VariationBatchResource extends ApiResource
                 'ean'    => $ean,
                 'images' => $images
             ];
+            foreach (($doc['prices']['graduatedPrices'] ?? []) as $tier) {
+                $minimum = $tier['minimumOrderQuantity'] ?? null;
+                $amount = $tier['unitPrice']['value'] ?? null;
+                if (is_numeric($minimum) && $minimum > 0 && is_numeric($amount)) {
+                    $items[(string)$id]['graduatedPrices'][] = [
+                        'minimumOrderQuantity' => $minimum,
+                        'unitPrice' => ['value' => $amount]
+                    ];
+                }
+            }
             $orderMax = $doc['variation']['maximumOrderQuantity'] ?? null;
             if (is_numeric($orderMax) && $orderMax > 0) {
                 $items[(string)$id]['orderMax'] = $orderMax;

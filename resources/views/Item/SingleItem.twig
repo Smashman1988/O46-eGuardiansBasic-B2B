@@ -317,7 +317,7 @@
                             </div>
                         {% endif %}
                     {% endif %}
-                    <div class="col-7 padding-10-0{% if itemData.prices.graduatedPrices|length>1 %}hasGruadetPrices{% endif %}">
+                    <div class="col-7 padding-10-0{% if itemData.prices.graduatedPrices|length>1 %} hasGruadetPrices{% endif %}">
                     <span class="bold single-item-price{% if not hasUnitPrice %} d-none{% endif %}">
                       <span data-eg-item-price class="bold single-item-price">
                         {{ hasUnitPrice ? unitPriceValue|number_format(2, ',', '.') : '' }}

@@ -949,6 +949,7 @@ O46Core.matrix = function () {
           out = {
             id: variationId,
             isSalable: d.filter?.isSalable,
+            graduatedPrices: d.prices?.graduatedPrices,
             stock: (d.stock && typeof d.stock.net !== "undefined") ? d.stock.net : null,
             price: (d.prices && d.prices.default && d.prices.default.unitPrice && typeof d.prices.default.unitPrice.value !== "undefined")
               ? d.prices.default.unitPrice.value
@@ -1231,6 +1232,24 @@ O46Core.matrix = function () {
 
       var priceEl = row._egPriceEl || (row._egPriceEl = row.querySelector("[data-eg-price]"));
       var pv = priceEl ? parseFloat(priceEl.getAttribute("data-eg-price-value") || "0") : 0;
+      if (priceEl && Array.isArray(row._egGraduatedPrices) && row._egGraduatedPrices.length) {
+        var minimum = 0;
+        var activePrice = row._egBasePrice;
+        for (var tier of row._egGraduatedPrices) {
+          var threshold = Number(tier?.minimumOrderQuantity);
+          var value = tier?.unitPrice?.value;
+          if (threshold > minimum && threshold <= q && value != null && value !== "" && Number.isFinite(Number(value))) {
+            minimum = threshold;
+            activePrice = Number(value);
+          }
+        }
+        var amount = Number.isFinite(activePrice) ? String(activePrice) : "0";
+        if (priceEl.getAttribute("data-eg-price-value") !== amount) {
+          priceEl.setAttribute("data-eg-price-value", amount);
+          priceEl.textContent = Number.isFinite(activePrice) ? formatEuro(activePrice) : "–";
+        }
+        pv = activePrice;
+      }
       if (!isFinite(pv)) pv = 0;
 
       var sub = q * pv;
@@ -1874,6 +1893,7 @@ O46Core.matrix = function () {
 
             function apply(v2) {
               if (!v2) {
+                row._egGraduatedPrices = null;
                 row.dataset.egVariationState = v2 === null ? "missing" : "error";
                 if (v2 === null) missingRows++;
                 else retryRows.push(row);
@@ -1900,7 +1920,8 @@ O46Core.matrix = function () {
               row.dataset.egWishAvailable = String((v2.isSalable === true || v2.isSalable === 1) && rawStock2 > 0);
               setRowStock(row, rawStock2, true);
               row._egQtyEl.value = "0";
-              row.dataset.egVariationState = rawStock2 != null && rawStock2 <= 0 ? "unavailable" : "available";
+              var saleBlocked = v2.isSalable === false || v2.isSalable === 0;
+              row.dataset.egVariationState = saleBlocked || (rawStock2 != null && rawStock2 <= 0) ? "unavailable" : "available";
               row._egQtyEl.disabled = row.dataset.egVariationState !== "available";
               if (!row._egQtyEl.disabled && matrix._egWriteInputs) {
                 row._egQtyEl.disabled = true;
@@ -1909,22 +1930,13 @@ O46Core.matrix = function () {
               if (matrix._egPendingPreview === row && matrix.isConnected) previewVariationFromRow(matrix, row, true, false);
 
               if (priceEl2) {
-                if (typeof v2.price === "number" && isFinite(v2.price)) {
-                  priceEl2.textContent = formatEuro(v2.price);
-                  priceEl2.setAttribute("data-eg-price-value", String(v2.price));
-                } else if (v2.prices && v2.prices.default && v2.prices.default.unitPrice && typeof v2.prices.default.unitPrice.value !== "undefined") {
-                  var pv2 = parseFloat(v2.prices.default.unitPrice.value);
-                  if (isFinite(pv2)) {
-                    priceEl2.textContent = formatEuro(pv2);
-                    priceEl2.setAttribute("data-eg-price-value", String(pv2));
-                  } else {
-                    priceEl2.textContent = "–";
-                    priceEl2.setAttribute("data-eg-price-value", "0");
-                  }
-                } else {
-                  priceEl2.textContent = "–";
-                  priceEl2.setAttribute("data-eg-price-value", "0");
-                }
+                var rawPrice = v2.price ?? v2.prices?.default?.unitPrice?.value;
+                var price = typeof rawPrice === "number" || (typeof rawPrice === "string" && rawPrice.trim())
+                  ? Number(rawPrice) : NaN;
+                row._egBasePrice = price;
+                row._egGraduatedPrices = v2.graduatedPrices;
+                priceEl2.textContent = Number.isFinite(price) ? formatEuro(price) : "–";
+                priceEl2.setAttribute("data-eg-price-value", Number.isFinite(price) ? String(price) : "0");
               }
 
               if (eanEl2) {
