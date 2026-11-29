@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Warenkorb und Kasse zeigen den Mindestbestellwert aus der bestätigten Nettosumme und das Gesamtgewicht nur bei vollständigen Variantengewichten. Die UVP je Position und die Gesamtersparnis folgen den bestätigten Variantenpreisen ohne zusätzliche Sitzungsabfrage.
+
 - Die Matrix übernimmt die von IO für die Variante gelieferten Preisstaffeln. Beim Erhöhen und Senken der Zeilenmenge wechseln Stückpreis, Zwischensumme und Matrixtotal mit der erreichten Mengenstufe.
 
 - Meldet IO eine bestätigte Gastlöschung beim nächsten regulären Abruf erneut als vorhanden, gleicht der Browser diese Variante nochmals ab. Jede bestätigte Korrektur erneuert die Vormerkung. Nach 30 Sekunden ohne erneuten Widerspruch gibt eine leere Rückmeldung die Vormerkung frei. Ein bewusstes erneutes Hinzufügen gilt sofort.

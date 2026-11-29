@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Basket and checkout use the confirmed net subtotal for the order minimum and display total weight only for complete variation weights. Row RRPs and total savings follow confirmed variation prices without an additional session request.
+
 - The matrix uses the graduated prices returned by IO for each variation. Changing a row quantity updates the displayed unit price, row subtotal and matrix total at the applicable quantity threshold.
 
 - If a regular IO read reports a deleted guest wishlist variation again, the browser reconciles that variation and renews its removal receipt. An absence reported after 30 seconds without another rollback clears the receipt. An explicit successful re-add takes effect immediately.
