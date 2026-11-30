@@ -7,6 +7,7 @@ $dictionary = isset($argv[3]) ? json_decode(stream_get_contents(STDIN), true, 51
 $views = dirname(__DIR__) . '/resources/views/';
 $page = file_get_contents($views . 'PageDesign/PageDesign.twig');
 $partials = ['layout' => $page, 'empty' => ''];
+$partials['category-content'] = file_get_contents($views . 'Category/Content/CategoryContent.twig');
 preg_match_all('/(?:include|import)\s+"((?:Ceres|GuardiansBasicB2B)::[^"]+)"/', $page, $names);
 foreach ($names[1] as $name) {
     $partials[$name] = str_starts_with($name, 'GuardiansBasicB2B::WishList.')
@@ -30,7 +31,8 @@ $twig->addGlobal('services', ['localization' => $localization]);
 // Named functions also compile on Twig 2 when tests run with PHP 8.4.
 function fixtureEmpty() { return ''; }
 function fixtureArray() { return []; }
-function fixturePartial() { return 'empty'; }
+function fixtureBuilder() { global $builderHtml; return $builderHtml; }
+function fixturePartial($name) { return $name === 'page-design' ? 'layout' : 'empty'; }
 function fixtureConfig($key) { return $key === 'IO.routing.category_wish-list' ? 713 : null; }
 function fixtureTrans($key) {
     global $language;
@@ -44,7 +46,7 @@ function fixtureTrans($key) {
 }
 $twig->addFunction(new Twig\TwigFunction('trans', 'fixtureTrans'));
 foreach (['createSeoPage', 'component', 'get_consent_scripts', 'ssr_entry', 'get_json_data',
-          'get_shop_builder_scripts', 'csrf_token', 'get_filtered_tags', 'plugin_path'] as $name) {
+          'get_shop_builder_scripts', 'csrf_token', 'get_filtered_tags', 'plugin_path', 'prepareSeoContent', 'queryString'] as $name) {
     $twig->addFunction(new Twig\TwigFunction($name, 'fixtureEmpty'));
 }
 foreach (['get_additional_styles', 'get_additional_scripts'] as $name) {
@@ -53,6 +55,7 @@ foreach (['get_additional_styles', 'get_additional_scripts'] as $name) {
 $twig->addFunction(new Twig\TwigFunction('getPartial', 'fixturePartial'));
 $twig->addFunction(new Twig\TwigFunction('config', 'fixtureConfig'));
 $twig->addFilter(new Twig\TwigFilter('filterFields', 'fixtureArray'));
+$twig->addFunction(new Twig\TwigFunction('shop_builder_category_template', 'fixtureBuilder'));
 $cases = [
     'canonical' => ['tpl.wish-list', 0, false, false, true],
     'linked' => ['tpl.category.content', 713, false, false, true],
@@ -84,6 +87,23 @@ foreach ($cases as $name => [$route, $id, $builder, $quick, $expected]) {
     }];
     $html = $twig->render('layout', ['request' => $request, 'services' => $services,
         'category' => ['id' => $id], 'isShopBuilder' => $builder, 'assetName' => 'ceres-base']);
+    if ($name === 'linked' || $name === 'ordinary-content') {
+        $categoryService = new class {
+            public string $description = '';
+            public function get() { return ['details'=>[['name'=>'Category title','description2'=>$this->description]]]; }
+        };
+        foreach (['<H1 class="widget">Builder title</H1>', '<h2>Subtitle</h2>'] as $builderHtml) {
+            foreach (['', '<p>Description</p>'] as $description) {
+                $categoryService->description = $description;
+                $body = $twig->render('category-content', ['request'=>$request,'services'=>$services+['category'=>$categoryService],
+                    'category'=>['id'=>$id], 'assetName'=>'ceres-base']);
+                $builderH1 = str_starts_with($builderHtml, '<H1');
+                $count = preg_match_all('/<h1[\s>]/i', $body);
+                if ($count !== ($name === 'ordinary-content' && $builderH1 ? 2 : 1) ||
+                    !str_contains($body,$builderHtml) || !str_contains($body,$description)) throw new RuntimeException("Wrong category heading on $name");
+            }
+        }
+    }
     $count = substr_count($html, 'data-component="wish-list"');
     if ($count !== (int) $expected) throw new RuntimeException("Wrong override count on $name ($count)");
     if (str_contains($html, '/wish-list/check-stock') || str_contains($html, 'id="csrf-token"') || !$template->shouldBeCached()) {

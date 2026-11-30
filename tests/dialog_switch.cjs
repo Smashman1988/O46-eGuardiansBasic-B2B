@@ -100,6 +100,7 @@ async function fixture(browser,lang,width,{early=false,single=false,height=850,s
         }
         if(req.isNavigationRequest() && p==='/accessoires-guenstig/')
             return route.fulfill({contentType:'text/html',body:'<title>Accessoires</title><h1>Accessoires</h1>'});
+        if(p==='/rest/io/basket/items/' && route.request().method()==='GET') return route.fulfill({json:{data:[]}});
         if(p==='/rest/io/basket/' || p==='/rest/io/session/') {
             const basket={itemQuantity:basketQuantity(),itemSum:0,shippingCountryId:1,itemWishListIds:[...saved],currency:'EUR',sessionId:'dialog-fixture'};
             return route.fulfill({json:{data:p.includes('session')?{basket}:basket}});

@@ -50,6 +50,10 @@ const server = http.createServer((req,res) => {
             if(responseMode==='error') return send(res,JSON.stringify({error:'controlled IO failure'}),'application/json',503);
             const kind=Object.keys(fixtures).find(k=>String(fixtures[k].categoryId)===params.categoryId)||'search';
             const groups=structuredClone(fixtures[kind].groups);
+            if (params.priceMin || params.priceMax) {
+                const price=groups.find(group=>String(group.id)==='8');
+                if (price) Object.assign(price,{type:'price',values:[{id:'price',priceMin:Number(params.priceMin),priceMax:Number(params.priceMax)}]});
+            }
             let total=42;
             if(responseMode==='zero') {groups.length=0;total=0;}
             if(responseMode==='new-value') groups[0].values.push({id:987654,name:'New <value> & "safe"',count:7});
@@ -96,7 +100,7 @@ async function selected(p){return p.locator('[data-eg-remove-facet]').evaluateAl
     try {
         if(process.argv.includes('--history-only')) {
             await test('history/infinite-scroll-page-state-and-filter-popstate',async()=>{
-                await ready(p,route('all','de',{facets:'3118'}));const before=responses.length;
+                await ready(p,route('all','de',{facets:'3118',priceMin:'3',priceMax:'20'}));const before=responses.length;
                 await p.evaluate(()=>{const u=new URL(location.href);u.searchParams.set('page','2');history.pushState({},'',u);u.searchParams.set('page','3');history.pushState({},'',u)});
                 await p.goBack();await p.waitForURL(u=>u.searchParams.get('page')==='2');assert.equal(responses.length,before);
                 await p.goForward();await p.waitForURL(u=>u.searchParams.get('page')==='3');assert.equal(responses.length,before);
@@ -105,6 +109,8 @@ async function selected(p){return p.locator('[data-eg-remove-facet]').evaluateAl
                 await p.goForward();await p.waitForFunction(()=>document.querySelector('[data-eg-remove-facet="659"]'));
                 assert.deepEqual(await selected(p),['659']);assert.ok(responses.length>before);
                 await p.reload();assert.deepEqual(await selected(p),['659']);
+                assert.equal(await p.locator('.facet-input-price-min').inputValue(),'3');
+                assert.equal(await p.locator('.facet-input-price-max').inputValue(),'20');
                 return {pageOnlyDoesNotReload:true,filterPopstateReloads:true,selectionRestored:true};
             });
             assert.deepEqual(errors,[]);assert.deepEqual(hashes(),startHashes);save();console.log('History integration PASS');return;
@@ -187,11 +193,12 @@ async function selected(p){return p.locator('[data-eg-remove-facet]').evaluateAl
             if(i%10===0){await p.reload();assert.equal(await p.locator('input[type=checkbox]').count(),0);}
             return {lang:langs[i%5],params,activeBefore:ids,removal:true,reset:true};
         });
-        for(let i=0;i<(smoke?2:50);i++) await test(`price/${i}`,async()=>{
+        const currencies=['EUR','USD','GBP','DKK','PLN','CHF','JPY','AUD','CAD','SEK','NOK','CNY','AED'];
+        for(let i=0;i<(smoke?currencies.length:50);i++) await test(`price/${i}`,async()=>{
             await p.setViewportSize({width:widths[i%8],height:900});
-            const kind=i%2?'search':'women',lang=langs[i%5],params=i%2?{query:'Nike',facets:'3118,659'}:{};
+            const kind=i%2?'search':'women',lang=langs[i%5],params={currency:currencies[i%currencies.length],sorting:'texts.name1_asc',page:'2',...(i%2?{query:'Nike',facets:'3118,659'}:{})};
             await ready(p,route(kind,lang,params));await open(p,'8');
-            const min=String(2+Math.floor(i/15)),max=String(10+Math.floor(i/15));
+            const min=String(3+Math.floor(i/15)),max=String(20+Math.floor(i/15));
             const price=i%3===0?{priceMin:min}:i%3===1?{priceMax:max}:{priceMin:min,priceMax:max};
             const beforeInput=requests.length;
             if(price.priceMin)await p.locator('.facet-input-price-min').fill(price.priceMin);
@@ -200,6 +207,10 @@ async function selected(p){return p.locator('[data-eg-remove-facet]').evaluateAl
             await Promise.all([p.waitForURL(u=>Object.entries(price).every(([k,v])=>u.searchParams.get(k)===v)),p.locator('.pricefilter').click()]);
             assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'NOINDEX,FOLLOW');
             assert.equal(await p.locator('.facet-remove-price').count(),1);
+            assert.equal(new URL(p.url()).searchParams.get('currency'),params.currency);
+            assert.equal(new URL(p.url()).searchParams.get('sorting'),params.sorting);
+            assert.equal(new URL(p.url()).searchParams.has('page'),false);
+            assert.equal(requests.length,beforeInput+1);
             assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),route(kind,lang));
             return {lang,kind,price,params,width:widths[i%8]};
         });

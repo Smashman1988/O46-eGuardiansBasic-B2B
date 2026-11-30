@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The price filter accepts IO's one-sided and two-sided price ranges. Checkbox counts are still validated and options are created when their group opens.
+- Product pages and Quickview now show how many more units of each variation can be added, taking confirmed basket quantities and order limits into account. For explicit IO net prices, matrix line totals follow the basket's per-unit rounding.
+- The linked wishlist page uses its existing ShopBuilder heading when present and falls back to the category title.
+
 - The minimum order indicator in the basket and checkout once again compares the confirmed net merchandise subtotal with EUR 199.00 net. The widget had displayed the webshop's gross threshold as a net amount. In all five languages, EUR 198.99 leaves EUR 0.01 to go, and the success message appears at EUR 199.00.
 
 - A single LiveShopping widget can show up to four wholesale offers in the basket. Incomplete rows stay centred. The homepage still uses offers 1 through 6.

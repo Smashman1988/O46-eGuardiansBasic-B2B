@@ -1,0 +1,2432 @@
+61b84a2 pluginpath
+M	resources/documents/manifest.json
+M	resources/views/Category/Content/CategoryContent.twig
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Category/Item/Partials/CategoryListItem2.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Footer.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+
+0342310 baseline anpassung name
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	meta/documents/user_guide_de.md
+M	meta/documents/user_guide_en.md
+M	plugin.json
+M	resources/views/Basket/Basket.twig
+M	resources/views/Category/Components/CategoryBreadcrumbs.twig
+M	resources/views/Category/Content/CategoryContent.twig
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryAttributes.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Category/Item/Partials/CategoryListItem2.twig
+M	resources/views/Category/Item/Partials/CrossSellerBasket.twig
+M	resources/views/Category/Item/Partials/FacetFilter2.twig
+M	resources/views/Category/Item/Partials/FacetFilter3.twig
+M	resources/views/Category/Item/Partials/FacetFilter4.twig
+M	resources/views/Category/Item/Partials/LiveShoppingItem.twig
+M	resources/views/Category/Item/Partials/Pagination.twig
+M	resources/views/Category/Macros/CategoryTree.twig
+M	resources/views/Containers/FeedbackContainer-backup.twig
+M	resources/views/Containers/FeedbackContainer.twig
+M	resources/views/Customer/Components/LoginView.twig
+M	resources/views/Customer/Login.twig
+M	resources/views/DynamicContent/DynamicBasketPreview.twig
+M	resources/views/DynamicContent/DynamicBasketPreviewSmall.twig
+M	resources/views/DynamicContent/DynamicFeedbacks.twig
+M	resources/views/DynamicContent/DynamicLogin.twig
+M	resources/views/Homepage/Homepage.twig
+M	resources/views/Item/Partials/CrossSelling.twig
+M	resources/views/Item/Partials/ManufacturerAddress.twig
+M	resources/views/Item/Partials/StructuredData/Product.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/ItemList/ItemListView.twig
+M	resources/views/PageDesign/Components/b2babfrageDE.twig
+M	resources/views/PageDesign/Components/b2babfrageEN.twig
+M	resources/views/PageDesign/Components/b2babfrageES.twig
+M	resources/views/PageDesign/Components/b2babfrageFR.twig
+M	resources/views/PageDesign/Components/b2babfrageIT.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Footer.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Breadcrumb.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	resources/views/StaticPages/Abverkauf.twig
+M	resources/views/StaticPages/Ballberater.twig
+M	resources/views/StaticPages/Neuheiten.twig
+M	resources/views/StaticPages/Topseller.twig
+M	resources/views/Stylesheet.twig
+M	src/Containers/GuardiansBasicContainer.php
+M	src/Containers/GuardiansBasicItemListContainer1.php
+M	src/Controllers/ContentController.php
+M	src/Extensions/Base_Extension.php
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	src/Resources/FacetResource.php
+M	src/Resources/VariationBatchResource.php
+
+0b31a98 7 parsfehler fixes
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Components/CategoryBreadcrumbs.twig
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/Checkout/OrderConfirmation.twig
+M	resources/views/Checkout/OrderDetails.twig
+M	resources/views/Containers/FeedbackContainer-backup.twig
+M	resources/views/Containers/FeedbackForm-backup.twig
+M	resources/views/DynamicContent/DynamicCatPreviewImages.twig
+A	tests/twig_regression.php
+
+8eeb24f tele-box
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+A	resources/css/contact-widget.css
+A	resources/js/contact-widget.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+A	resources/views/PageDesign/Components/ContactWidget.twig
+M	resources/views/PageDesign/PageDesign.twig
+A	tests/contact_widget.cjs
+A	tests/contact_widget.php
+M	tests/twig_regression.php
+
+4b4503f neuer header test
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	plugin.json
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/Category/Macros/CategoryTreeDE.twig
+M	resources/views/Category/Macros/CategoryTreeEN.twig
+M	resources/views/Category/Macros/CategoryTreeES.twig
+M	resources/views/Category/Macros/CategoryTreeFR.twig
+M	resources/views/Category/Macros/CategoryTreeIT.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	scripts/build-header-css.cjs
+A	tests/premium_header.cjs
+A	tests/premium_header.php
+A	tests/premium_header_static.cjs
+
+cfa78ad anpassung
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/premium_header.cjs
+M	tests/premium_header.php
+M	tests/premium_header_static.cjs
+
+b8c97be header 3
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/premium_header.cjs
+M	tests/premium_header_static.cjs
+
+1bc68f1 header4
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/premium_header_static.cjs
+
+3a9b372 Revert "header4"
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/premium_header_static.cjs
+
+e7d601c Revert "header 3"
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/premium_header.cjs
+M	tests/premium_header_static.cjs
+
+dfe67a9 Revert "anpassung"
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/premium_header.cjs
+M	tests/premium_header.php
+M	tests/premium_header_static.cjs
+
+47983b9 Revert "neuer header test"
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	plugin.json
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/Category/Macros/CategoryTreeDE.twig
+M	resources/views/Category/Macros/CategoryTreeEN.twig
+M	resources/views/Category/Macros/CategoryTreeES.twig
+M	resources/views/Category/Macros/CategoryTreeFR.twig
+M	resources/views/Category/Macros/CategoryTreeIT.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+D	scripts/build-header-css.cjs
+D	tests/premium_header.cjs
+D	tests/premium_header.php
+D	tests/premium_header_static.cjs
+
+e0e935d l. size -> home & living
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Macros/CategoryTreeDE.twig
+M	resources/views/Category/Macros/CategoryTreeEN.twig
+M	resources/views/Category/Macros/CategoryTreeES.twig
+M	resources/views/Category/Macros/CategoryTreeFR.twig
+M	resources/views/Category/Macros/CategoryTreeIT.twig
+
+5732e02 alles unter anpassungen
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Macros/CategoryTreeDE.twig
+M	resources/views/Category/Macros/CategoryTreeEN.twig
+M	resources/views/Category/Macros/CategoryTreeES.twig
+M	resources/views/Category/Macros/CategoryTreeFR.twig
+M	resources/views/Category/Macros/CategoryTreeIT.twig
+
+08795d4 contact widget css anpassung
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/contact-widget.css
+
+1b30c58 whatspplink im widget von kanal zu tele nummer
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/PageDesign/Components/ContactWidget.twig
+M	tests/contact_widget.cjs
+M	tests/contact_widget.php
+
+1887c76 widget #2
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/contact-widget.css
+
+456082a nl popup
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+A	resources/views/PageDesign/Components/NewsletterPopup.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/contact_widget.php
+M	tests/twig_regression.php
+
+15d06d2 nl v2
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+
+c5387ab SEO Test 1
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Content/CategoryContent.twig
+A	resources/views/Category/Content/PreparedShopBuilder.twig
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Homepage/Homepage.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+M	src/Extensions/Base_Extension.php
+A	src/Helper/SeoPage.php
+M	tests/contact_widget.php
+A	tests/seo_pagination.php
+M	tests/twig_regression.php
+
+e8a0f20 seo v2
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	src/Extensions/Base_Extension.php
+M	src/Helper/SeoPage.php
+M	tests/seo_pagination.php
+
+bd4c6ac seo v2 fix1
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat.js
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+A	tests/seo_metadata.cjs
+M	tests/seo_pagination.php
+
+2022285 seo v2 fix2
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/contact_widget.php
+M	tests/seo_metadata.cjs
+M	tests/seo_pagination.php
+
+72a0eed seo v2 fix3
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+M	src/Helper/SeoPage.php
+M	tests/seo_pagination.php
+
+ac79e60 seo v2 fix4
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Extensions/Base_Extension.php
+M	src/Helper/SeoPage.php
+M	tests/contact_widget.php
+M	tests/seo_metadata.cjs
+M	tests/seo_pagination.php
+
+dd79fed quickview - markenseite fix
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Helper/SeoPage.php
+M	tests/contact_widget.php
+A	tests/quickview_dropdown.cjs
+M	tests/seo_pagination.php
+
+70f5e43 search fix global
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/StaticPages/PageNotFound.twig
+M	tests/contact_widget.php
+A	tests/search_interactions.cjs
+M	tests/seo_pagination.php
+
+0a02cc2 search fix global 2
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/contact_widget.php
+M	tests/search_interactions.cjs
+M	tests/seo_pagination.php
+
+720b725 fix(b2b): optimize CLS and item loading, add EN search fallback for IT/ES
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryAttributes.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	src/Contexts/EnglishTextSearchContext.php
+M	src/Extensions/Base_Extension.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	src/Resources/FacetResource.php
+A	src/Services/EnglishTextSearch.php
+A	src/Services/SearchAutocompleteService.php
+A	tests/card_attributes.php
+A	tests/search_index.php
+M	tests/search_interactions.cjs
+M	tests/seo_pagination.php
+M	tests/twig_regression.php
+
+c23543f hotfix!!
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+A	src/Resources/SearchAutocompleteResource.php
+M	tests/search_index.php
+A	tests/theme_bootstrap.php
+
+83d84e4 fix(b2b): fix IT/ES autocomplete and gallery navigation
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+M	tests/contact_widget.php
+A	tests/gallery_variants.cjs
+M	tests/search_interactions.cjs
+M	tests/seo_pagination.php
+M	tests/theme_bootstrap.php
+
+2bbd2ec artikelsuche vorschlag bild fix
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	src/Services/EnglishTextSearch.php
+M	tests/search_index.php
+M	tests/search_interactions.cjs
+
+d56b02a Responsive Variantenmatrix 2.0
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	scripts/build-matrix-assets.cjs
+M	tests/seo_pagination.php
+A	tests/variant_matrix.cjs
+A	tests/variant_matrix.php
+
+207a96b variantenmatrix fix 3
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/seo_pagination.php
+M	tests/variant_matrix.cjs
+M	tests/variant_matrix.php
+
+245e2a8 feat(b2b): Improve responsive logo, variant matrix and newsletter popup
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/PageDesign/Components/NewsletterPopup.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	scripts/build-matrix-assets.cjs
+M	tests/contact_widget.php
+M	tests/seo_pagination.php
+M	tests/variant_matrix.cjs
+
+ea8415b feat(b2b): Enable mobile MagicZoomPlus on PDP and Quickview
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/contact_widget.php
+M	tests/gallery_variants.cjs
+M	tests/seo_pagination.php
+M	tests/variant_matrix.cjs
+
+718ad95 fix(b2b): Resolve mobile widget overlap, gallery layout shift and Quickview listeners
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/contact-widget.css
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/contact-widget.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	tests/contact_widget_overlap.cjs
+A	tests/gallery_layout.cjs
+A	tests/item_tracking.cjs
+A	tests/item_tracking.php
+M	tests/seo_pagination.php
+
+731e00a refactor(b2b): Remove EAN copy controls from variant matrix
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/contact_widget.php
+M	tests/seo_pagination.php
+M	tests/variant_matrix.cjs
+
+9b6f233 perf(b2b): Reduce CLS and stabilize layouts across shop pages
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/build-matrix-assets.cjs
+A	tests/pdp_ratings.cjs
+A	tests/performance_layout.cjs
+M	tests/seo_pagination.php
+M	tests/variant_matrix.cjs
+M	tests/variant_matrix.php
+
+8e59531 perf(b2b): remove unused Twig calls and optimize gallery layout and contact widget
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/contact-widget.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/build-matrix-assets.cjs
+M	tests/contact_widget_overlap.cjs
+A	tests/magiczoom_critical.cjs
+A	tests/pdp_data.php
+M	tests/pdp_ratings.cjs
+M	tests/variant_matrix.cjs
+M	tests/variant_matrix.php
+
+543ee87 perf(b2b): remove redundant PHP calls and clean up legacy code
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	src/Controllers/ContentController.php
+M	src/Extensions/Base_Extension.php
+A	tests/theme_cleanup.php
+
+fc5a52a perf(b2b): optimize facet rendering and fix filtering, SEO and language switching
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+A	resources/js/facets.js
+A	resources/js/facets.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Category/Item/Partials/FacetFilter.twig
+M	resources/views/Category/Item/Partials/FacetFilter2.twig
+M	resources/views/Category/Item/Partials/FacetFilter3.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	scripts/build-facet-assets.cjs
+M	src/Extensions/Base_Extension.php
+M	src/Helper/SeoPage.php
+A	tests/facets.php
+A	tests/facets_browser.cjs
+A	tests/facets_performance.cjs
+A	tests/fixtures/facets.json
+M	tests/seo_pagination.php
+M	tests/twig_regression.php
+
+5f83c15 refactor(b2b): unify language routing and remove redundant PDP controller
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/facets.js
+M	resources/js/facets.min.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Category/Item/Partials/FacetFilter2.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	scripts/build-language-assets.cjs
+A	tests/facet_routes.php
+A	tests/facet_routes_browser.cjs
+M	tests/facets.php
+M	tests/facets_browser.cjs
+A	tests/fixtures/item_language_urls.json
+A	tests/language_modal.cjs
+A	tests/language_switch_browser.cjs
+M	tests/seo_pagination.php
+
+1647723 perf(b2b): optimize PDP recommendations, lazy observers and infinite scroll
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+A	scripts/build-lazy-assets.cjs
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	tests/card_attributes.php
+M	tests/contact_widget.php
+A	tests/infinite_scroll_lifecycle.cjs
+A	tests/lazy_images.cjs
+M	tests/quickview_dropdown.cjs
+M	tests/seo_pagination.php
+A	tests/theme_messages.php
+A	tests/theme_performance.php
+
+964b6f5 fix(b2b): resolve CSS, dialog and facet rendering issues
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/checkout-120525.min.css
+M	resources/css/checkout.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Footer.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/build-facet-assets.cjs
+A	scripts/build-shop-mode-assets.cjs
+M	tests/contact_widget.php
+A	tests/facet_asset_build.cjs
+A	tests/footer_contract.php
+M	tests/seo_pagination.php
+A	tests/shop_mode.cjs
+
+25d2ca8 perf(b2b): stabilize desktop cart layout with critical CSS
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/performance_layout.cjs
+
+13af2e8 perf(b2b): optimize homepage live shopping grid and image loading
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+A	resources/views/Category/Item/Partials/LiveShoppingGrid.twig
+A	tests/homepage_category.php
+A	tests/live_shopping_grid.php
+M	tests/twig_regression.php
+
+96e50ee perf(b2b): optimize global rendering, search and layout stability
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	scripts/build-search-assets.cjs
+A	tests/builder_grid_critical.cjs
+M	tests/pdp_data.php
+A	tests/search_response_order.cjs
+
+ac1138b perf(b2b): consolidate JS bundles and optimize global theme rendering
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+A	package-lock.json
+A	package.json
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+A	resources/js/core.js
+A	resources/js/core.min.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+A	resources/js/magiczoom.js
+A	resources/js/magiczoom.min.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+A	resources/js/vendor/jquery-3.7.1.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+A	resources/js/zoom-loader.js
+A	resources/views/Category/Macros/CategoryNavigation.twig
+M	resources/views/Category/Macros/CategoryTreeDE.twig
+M	resources/views/Category/Macros/CategoryTreeEN.twig
+M	resources/views/Category/Macros/CategoryTreeES.twig
+M	resources/views/Category/Macros/CategoryTreeFR.twig
+M	resources/views/Category/Macros/CategoryTreeIT.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	scripts/build-js.cjs
+M	scripts/build-language-assets.cjs
+M	scripts/build-lazy-assets.cjs
+M	scripts/build-matrix-assets.cjs
+M	scripts/build-search-assets.cjs
+M	scripts/build-shop-mode-assets.cjs
+A	scripts/optimize-critical-css.cjs
+M	src/Controllers/ContentController.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	src/Resources/SearchAutocompleteResource.php
+A	tests/content_controller.php
+A	tests/critical_css_deduplication.cjs
+M	tests/gallery_variants.cjs
+M	tests/infinite_scroll_lifecycle.cjs
+M	tests/language_modal.cjs
+M	tests/language_switch_browser.cjs
+M	tests/lazy_images.cjs
+A	tests/navigation_contract.php
+A	tests/navigation_layout.cjs
+A	tests/pdp_render_contract.php
+M	tests/quickview_dropdown.cjs
+M	tests/search_index.php
+M	tests/search_interactions.cjs
+M	tests/search_response_order.cjs
+M	tests/seo_metadata.cjs
+M	tests/seo_pagination.php
+M	tests/shop_mode.cjs
+A	tests/theme_assets.cjs
+M	tests/theme_bootstrap.php
+A	tests/theme_bundle_performance.cjs
+A	tests/theme_bundles.cjs
+M	tests/theme_cleanup.php
+M	tests/twig_regression.php
+M	tests/variant_matrix.cjs
+A	tests/zoom_loader.cjs
+
+6e18519 perf(b2b): optimize PHP, Twig, JS and reduce HTML/DOM size
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/js/cat-020726.min.js
+M	resources/js/cat.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item-020726.min.js
+M	resources/js/item.js
+A	resources/js/listing-item.js
+M	resources/js/main-020726.min.js
+M	resources/js/main.js
+A	resources/js/search.js
+M	resources/js/vue-020726.min.js
+M	resources/js/vue.js
+M	resources/views/Category/Item/Partials/CategoryAttributes.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Category/Item/Partials/CategoryListItem2.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	scripts/build-card-css.cjs
+M	scripts/build-js.cjs
+M	scripts/build-lazy-assets.cjs
+M	src/Extensions/Base_Extension.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+A	tests/card_markup_contract.php
+M	tests/critical_css_deduplication.cjs
+A	tests/header_basket_data.php
+M	tests/homepage_category.php
+M	tests/lazy_images.cjs
+A	tests/pdp_property_preparation.php
+M	tests/pdp_render_contract.php
+A	tests/product_card.php
+A	tests/product_card_layout.cjs
+A	tests/provider_overrides.php
+A	tests/search_lifecycle.cjs
+M	tests/seo_pagination.php
+M	tests/theme_assets.cjs
+M	tests/twig_regression.php
+
+debbeda perf(b2b): deduplicate critical CSS and optimize main/checkout styles
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	package-lock.json
+M	package.json
+M	resources/css/checkout-120525.min.css
+M	resources/css/checkout.css
+M	resources/css/main-211025.min.css
+M	resources/css/main.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/build-card-css.cjs
+A	scripts/build-css.cjs
+M	scripts/build-facet-assets.cjs
+M	scripts/build-matrix-assets.cjs
+M	tests/critical_css_deduplication.cjs
+A	tests/css_build.cjs
+A	tests/css_cross_file_cover.cjs
+M	tests/facet_asset_build.cjs
+M	tests/seo_pagination.php
+
+c112d5c perf(b2b): reduce facet data requests and optimize Twig product lists
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/js/facets.js
+M	resources/js/facets.min.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Resources/FacetResource.php
+M	src/Services/EnglishTextSearch.php
+A	tests/brand_render_preparation.php
+A	tests/facet_counts.php
+M	tests/facets_browser.cjs
+A	tests/list_render_preparation.php
+M	tests/pdp_render_contract.php
+M	tests/seo_pagination.php
+M	tests/twig_regression.php
+
+320a901 perf(b2b): implement content-based asset versioning and clean filenames replace asset hashes with per-file numeric versions
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	package.json
+A	resources/asset-manifest.json
+A	resources/asset-versions.json
+R100	resources/css/checkout-120525.min.css	resources/css/checkout.min.css
+R100	resources/css/main-211025.min.css	resources/css/main.min.css
+R100	resources/js/cat-020726.min.js	resources/js/cat.min.js
+R100	resources/js/item-020726.min.js	resources/js/item.min.js
+R100	resources/js/main-020726.min.js	resources/js/main.min.js
+R100	resources/js/vue-020726.min.js	resources/js/vue.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	scripts/asset-versioning.cjs
+M	scripts/build-css.cjs
+M	scripts/build-facet-assets.cjs
+M	scripts/build-js.cjs
+M	scripts/build-matrix-assets.cjs
+A	tests/asset_manifest.php
+A	tests/asset_versioning.cjs
+M	tests/builder_grid_critical.cjs
+M	tests/contact_widget.php
+M	tests/critical_css_deduplication.cjs
+M	tests/css_build.cjs
+M	tests/css_cross_file_cover.cjs
+M	tests/facet_routes_browser.cjs
+M	tests/facets_browser.cjs
+M	tests/facets_performance.cjs
+M	tests/gallery_layout.cjs
+M	tests/infinite_scroll_lifecycle.cjs
+M	tests/language_switch_browser.cjs
+M	tests/lazy_images.cjs
+M	tests/magiczoom_critical.cjs
+M	tests/navigation_layout.cjs
+M	tests/pdp_ratings.cjs
+M	tests/performance_layout.cjs
+M	tests/quickview_dropdown.cjs
+M	tests/search_interactions.cjs
+M	tests/search_lifecycle.cjs
+M	tests/search_response_order.cjs
+M	tests/seo_pagination.php
+M	tests/shop_mode.cjs
+M	tests/theme_assets.cjs
+M	tests/theme_bundles.cjs
+M	tests/variant_matrix.cjs
+
+ffb0e90 perf(b2b): optimize variant matrix requests and batch product attributes
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/Homepage/Homepage.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/StaticPages/Abverkauf.twig
+M	resources/views/StaticPages/Neuheiten.twig
+M	resources/views/StaticPages/Topseller.twig
+M	src/Extensions/Base_Extension.php
+M	src/Resources/VariationBatchResource.php
+M	tests/card_attributes.php
+A	tests/matrix_requests.cjs
+M	tests/pdp_render_contract.php
+M	tests/seo_pagination.php
+A	tests/variation_batch.php
+
+8ef56a5 fix(b2b): synchronize basket totals and optimize cart caching
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+A	meta/documents/warenkorb-synchronisierung.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/main.js
+M	resources/js/main.min.js
+M	resources/js/vue.js
+M	resources/js/vue.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+A	resources/views/Basket/Partials/QuantitySync.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Components/dusparst.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-de.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-en.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-es.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-fr.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-it.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	tests/basket_header_sync.cjs
+A	tests/basket_quantity_sync.cjs
+M	tests/matrix_requests.cjs
+M	tests/variant_matrix.php
+
+e698d01 fix(b2b): harden basket and variant matrix, optimize theme rendering
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	meta/documents/warenkorb-synchronisierung.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/listing-item.js
+M	resources/js/main.js
+M	resources/js/main.min.js
+M	resources/js/search.js
+M	resources/js/vue.js
+M	resources/js/vue.min.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+A	resources/views/Category/Item/Partials/AllItemsLink.twig
+M	resources/views/Category/Item/Partials/CategoryAttributes.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Checkout/CheckoutView.twig
+M	resources/views/DynamicContent/DynamicFeedbacks.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	resources/views/ResultFields/SingleItem.fields.json
+M	src/Extensions/Base_Extension.php
+M	src/Helper/SeoPage.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	src/Resources/FacetResource.php
+M	src/Resources/VariationBatchResource.php
+M	tests/basket_quantity_sync.cjs
+M	tests/card_attributes.php
+M	tests/card_markup_contract.php
+M	tests/facet_counts.php
+M	tests/homepage_category.php
+M	tests/list_render_preparation.php
+M	tests/live_shopping_grid.php
+A	tests/matrix_basket_writes.cjs
+M	tests/matrix_requests.cjs
+M	tests/pdp_render_contract.php
+M	tests/product_card.php
+M	tests/provider_overrides.php
+M	tests/search_index.php
+M	tests/search_response_order.cjs
+M	tests/seo_pagination.php
+A	tests/template_data_contracts.php
+M	tests/twig_regression.php
+M	tests/variant_matrix.cjs
+M	tests/variation_batch.php
+A	tests/variation_prices.cjs
+
+30180e9 fix
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/matrix_requests.cjs
+M	tests/pdp_render_contract.php
+M	tests/variant_matrix.cjs
+M	tests/variant_matrix.php
+
+13f3d02 fix(b2b): prevent variant matrix layout shifts during loading and errors
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/matrix_basket_writes.cjs
+M	tests/matrix_requests.cjs
+M	tests/pdp_render_contract.php
+M	tests/variant_matrix.php
+
+aaa638f perf(b2b): improve initial product image discovery
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+A	tests/card_image_loading.php
+
+95b1636 fix(b2b): harden authentication, HTML escaping and multilingual validation
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/main.js
+M	resources/js/main.min.js
+M	resources/js/vue.js
+M	resources/js/vue.min.js
+M	resources/views/Customer/Register.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+M	src/Resources/SearchAutocompleteResource.php
+A	tests/auth_responses.cjs
+M	tests/search_index.php
+M	tests/seo_pagination.php
+M	tests/template_data_contracts.php
+
+2606c6a perf(b2b): load variant matrix on demand and optimize page assets
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/main.js
+A	resources/js/matrix.js
+A	resources/js/matrix.min.js
+M	resources/js/vue.js
+M	resources/js/zoom-loader.js
+M	resources/views/PageDesign/PageDesign.twig
+M	scripts/asset-versioning.cjs
+M	scripts/build-language-assets.cjs
+M	scripts/build-lazy-assets.cjs
+M	scripts/build-search-assets.cjs
+M	scripts/build-shop-mode-assets.cjs
+M	src/Extensions/Base_Extension.php
+M	tests/asset_manifest.php
+A	tests/asset_page_scope.php
+M	tests/asset_versioning.cjs
+A	tests/legacy_feedback_contract.php
+M	tests/matrix_basket_writes.cjs
+A	tests/matrix_loader.cjs
+M	tests/theme_assets.cjs
+M	tests/theme_bundles.cjs
+M	tests/variant_matrix.cjs
+M	tests/zoom_loader.cjs
+
+b6ba349 perf(b2b): streamline variant matrix rendering and data processing
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.min.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/listing-item.js
+M	resources/js/main.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/js/vue.min.js
+M	resources/js/zoom-loader.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Components/dusparst.twig
+M	resources/views/PageDesign/PageDesign.twig
+A	tests/api_transport.cjs
+M	tests/asset_versioning.cjs
+M	tests/basket_quantity_sync.cjs
+A	tests/matrix_processing.cjs
+M	tests/quickview_dropdown.cjs
+A	tests/variation_data_payload.php
+A	tests/variation_data_processing.cjs
+M	tests/zoom_loader.cjs
+
+cccb7bf fix(b2b): prevent quickview reopen race condition
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.min.js
+M	resources/js/zoom-loader.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/quickview_dropdown.cjs
+A	tests/quickview_lifecycle.cjs
+M	tests/zoom_loader.cjs
+
+e142914 perf(b2b): reduce redundant processing in shared storefront components
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.min.js
+M	resources/js/search.js
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Category/Item/Partials/Pagination.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Footer.twig
+M	src/Extensions/Base_Extension.php
+A	tests/footer_path_preparation.php
+A	tests/phase11_cards.php
+A	tests/phase11_facets.php
+A	tests/phase11_pagination.php
+A	tests/phase11_search.cjs
+
+bd16861 perf(b2b): optimize search processing and autocomplete
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/search.js
+M	resources/views/Category/Item/Partials/Pagination.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/phase11_pagination.php
+M	tests/phase11_search.cjs
+A	tests/phase12_search.cjs
+M	tests/search_index.php
+
+fa194e9 fix(b2b): close autocomplete on Escape and prevent stale reopening
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.min.js
+M	resources/js/search.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/phase12_search.cjs
+A	tests/search_escape.cjs
+
+720218a perf(b2b): optimize product cards, infinite scroll and asset loading
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/core.min.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryAttributes.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/asset-versioning.cjs
+M	scripts/build-card-css.cjs
+M	scripts/build-js.cjs
+M	tests/asset_manifest.php
+M	tests/asset_page_scope.php
+M	tests/asset_versioning.cjs
+M	tests/contact_widget.cjs
+M	tests/contact_widget.php
+M	tests/phase11_cards.php
+A	tests/phase13_append.cjs
+A	tests/phase13_card_layout.cjs
+A	tests/phase13_cards.php
+A	tests/phase13_resources.cjs
+
+7c2f1e1 feat(b2b): redesign product cards with compact layout and image overlays
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/build-card-css.cjs
+A	tests/phase13_card_flow.cjs
+M	tests/phase13_card_layout.cjs
+M	tests/phase13_cards.php
+
+85a2782 fix(b2b): improve product image sizing and brand logo visibility
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/phase13_card_layout.cjs
+
+11cde3b fix(b2b): optimize product card overlays and centered layout
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/phase13_card_layout.cjs
+
+ae7f354 fix(b2b): align product card content and reduce spacing
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/phase13_card_flow.cjs
+M	tests/phase13_card_layout.cjs
+
+6ce83c7 perf(b2b): optimize listing markup and JavaScript bundles
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/item.min.js
+M	resources/js/main.js
+M	resources/js/main.min.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/asset-versioning.cjs
+M	scripts/build-js.cjs
+M	tests/asset_page_scope.php
+M	tests/asset_versioning.cjs
+A	tests/list_fragment_render.php
+M	tests/phase11_cards.php
+M	tests/phase13_card_flow.cjs
+M	tests/phase13_card_layout.cjs
+M	tests/phase13_cards.php
+M	tests/theme_bundles.cjs
+
+b7bff3f fix(b2b): secure variant matrix and sync infinite scroll SEO metadata
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/views/Category/Content/CategoryContent.twig
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+M	src/Helper/SeoPage.php
+M	src/Resources/VariationBatchResource.php
+A	tests/matrix_availability.cjs
+M	tests/matrix_basket_writes.cjs
+M	tests/matrix_requests.cjs
+M	tests/seo_metadata.cjs
+M	tests/seo_pagination.php
+A	tests/seo_scroll_history.cjs
+M	tests/variation_batch.php
+
+d84b960 style(b2b): optimize mobile product card width and image sizing
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/build-card-css.cjs
+M	tests/phase13_card_flow.cjs
+
+259ad5b fix(b2b): prevent search infinite scroll reload and preserve results
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+M	tests/auth_responses.cjs
+M	tests/basket_quantity_sync.cjs
+M	tests/matrix_loader.cjs
+M	tests/phase13_card_flow.cjs
+M	tests/seo_pagination.php
+M	tests/seo_scroll_history.cjs
+
+ce85a38 feat(b2b): redesign product gallery and resolve audit findings
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.min.js
+M	resources/js/facets.js
+M	resources/js/facets.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/js/search.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Category/Item/Partials/FacetFilter2.twig
+M	resources/views/Containers/FeedbackContainer.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/PageMetadata.twig
+M	tests/asset_page_scope.php
+M	tests/card_attributes.php
+M	tests/card_image_loading.php
+M	tests/card_markup_contract.php
+M	tests/contact_widget.php
+A	tests/facet_response.cjs
+M	tests/facet_routes_browser.cjs
+M	tests/facets_browser.cjs
+M	tests/gallery_variants.cjs
+M	tests/homepage_category.php
+M	tests/language_switch_browser.cjs
+M	tests/list_fragment_render.php
+M	tests/list_render_preparation.php
+M	tests/pdp_data.php
+A	tests/pdp_feedback.php
+A	tests/pdp_gallery_browser.cjs
+M	tests/pdp_property_preparation.php
+M	tests/pdp_render_contract.php
+M	tests/phase11_cards.php
+M	tests/phase11_search.cjs
+M	tests/phase12_search.cjs
+M	tests/phase13_cards.php
+M	tests/product_card.php
+M	tests/search_interactions.cjs
+M	tests/variant_matrix.cjs
+
+343a564 style(b2b): improve gallery navigation and zoom controls
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Partials/Head.twig
+
+85367f0 style(b2b): remove product card outer borders
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+
+9590098 fix(b2b): prevent add-to-cart button hover flicker
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/phase13_card_flow.cjs
+
+df64690 style(b2b): remove product card borders on all homepages
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/asset_page_scope.php
+
+9acb54f style(b2b): align homepage product grids with category layout
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/Homepage/Homepage.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/builder_grid_critical.cjs
+
+f53376e fix(b2b): align homepage cart button spacing with category cards
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/builder_grid_critical.cjs
+
+983f670 fix(b2b): resolve regression audit findings and improve stability
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.min.js
+M	resources/js/zoom-loader.js
+M	resources/lang/de/Config.properties
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/StaticPages/Ballberater.twig
+A	tests/ballberater_config.cjs
+M	tests/quickview_dropdown.cjs
+A	tests/storefront_labels.php
+
+592cccb fix(b2b): stabilize mobile overlays and add cross-browser tests
+A	.github/workflows/storefront-browsers.yml
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	package-lock.json
+M	package.json
+A	playwright.config.cjs
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/main.js
+M	resources/js/main.min.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/FacetFilter2.twig
+M	resources/views/Category/Item/Partials/FacetFilter4.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	tests/cross-browser/overlays.spec.cjs
+A	tests/cross-browser/prepare.cjs
+A	tests/cross-browser/preview-check.cjs
+A	tests/cross-browser/render.php
+A	tests/cross-browser/storefront.cjs
+A	tests/cross-browser/storefront.spec.cjs
+A	tests/cross-browser/touch.spec.cjs
+A	tests/filter_breakpoints.cjs
+M	tests/live_shopping_grid.php
+M	tests/navigation_layout.cjs
+A	tests/quickview_pointer.cjs
+
+359feac fix(b2b): improve mobile panel focus and gallery accessibility
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	tests/cross-browser/overlays.spec.cjs
+M	tests/cross-browser/storefront.spec.cjs
+
+2d7b019 fix(b2b): stabilize mobile panel state and restore keyboard focus
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/cross-browser/overlays.spec.cjs
+M	tests/cross-browser/storefront.spec.cjs
+
+23ba57e test(b2b): enable tag-triggered cross-browser testing   Kopieren
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	playwright.config.cjs
+A	tests/cross-browser/background.spec.cjs
+A	tests/cross-browser/cloud-report.cjs
+M	tests/cross-browser/overlays.spec.cjs
+M	tests/cross-browser/prepare.cjs
+M	tests/cross-browser/preview-check.cjs
+A	tests/cross-browser/profiles.cjs
+M	tests/cross-browser/render.php
+M	tests/cross-browser/storefront.cjs
+M	tests/cross-browser/storefront.spec.cjs
+M	tests/cross-browser/touch.spec.cjs
+M	tests/live_shopping_grid.php
+M	tests/quickview_pointer.cjs
+
+7a75bb6 fix(b2b): resolve cross-browser issues and stabilize test suite
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.min.js
+M	resources/js/search.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/cross-browser/background.spec.cjs
+M	tests/cross-browser/cloud-report.cjs
+M	tests/cross-browser/overlays.spec.cjs
+M	tests/cross-browser/storefront.cjs
+M	tests/cross-browser/storefront.spec.cjs
+M	tests/cross-browser/touch.spec.cjs
+A	tests/cross-browser/viewport.cjs
+M	tests/quickview_pointer.cjs
+M	tests/search_escape.cjs
+M	tests/search_response_order.cjs
+
+12c66ce test(b2b): improve WebKit viewport tests and browser reporting   Kopieren
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+A	tests/cloud_report.cjs
+M	tests/cross-browser/cloud-report.cjs
+M	tests/cross-browser/overlays.spec.cjs
+M	tests/cross-browser/storefront.spec.cjs
+M	tests/cross-browser/touch.spec.cjs
+M	tests/cross-browser/viewport.cjs
+
+abc057f test(b2b): optimize iPhone viewport checks and add focused cloud testing
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	tests/cloud_report.cjs
+M	tests/cross-browser/cloud-report.cjs
+M	tests/cross-browser/overlays.spec.cjs
+A	tests/cross-browser/profile-selection.cjs
+M	tests/cross-browser/profiles.cjs
+M	tests/cross-browser/viewport.cjs
+
+fa449ff fix(b2b): improve mobile menu, search accessibility and filter focus
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	tests/cross-browser/overlays.spec.cjs
+M	tests/cross-browser/storefront.spec.cjs
+
+c353f3c fix(b2b): ensure immediate focus for mobile search
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/cross-browser/storefront.spec.cjs
+M	tests/search_interactions.cjs
+
+6462a35 test(b2b): stabilize viewport checks and diagnose Chromium hover
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	tests/cloud_report.cjs
+M	tests/cross-browser/cloud-report.cjs
+M	tests/cross-browser/profile-selection.cjs
+M	tests/cross-browser/storefront.spec.cjs
+M	tests/cross-browser/viewport.cjs
+
+24dd2ff fix(b2b): correct wishlist empty state for inactive variants
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/PageDesign/PageDesign.twig
+A	resources/views/WishList/Components/WishList.twig
+M	tests/twig_regression.php
+A	tests/wish_list_layout.php
+A	tests/wish_list_template.cjs
+
+1dd9551 fix(b2b): add Italian and Spanish wishlist translations
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/lang/es/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/wish_list_layout.php
+M	tests/wish_list_template.cjs
+
+77138b3 feat(b2b): add wishlist variant picker and modernize shop dialogs
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/contact-widget.css
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+A	resources/js/wishlist-picker.js
+M	resources/js/zoom-loader.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+A	resources/views/Item/Partials/WishListPicker.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Components/b2babfrageDE.twig
+M	resources/views/PageDesign/Components/b2babfrageEN.twig
+M	resources/views/PageDesign/Components/b2babfrageES.twig
+M	resources/views/PageDesign/Components/b2babfrageFR.twig
+M	resources/views/PageDesign/Components/b2babfrageIT.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	scripts/asset-versioning.cjs
+M	scripts/build-js.cjs
+M	tests/cross-browser/render.php
+M	tests/pdp_gallery_browser.cjs
+M	tests/pdp_render_contract.php
+M	tests/shop_mode.cjs
+M	tests/twig_regression.php
+A	tests/wishlist_picker.cjs
+A	tests/wishlist_picker_fixture.php
+
+4c7556c fix(b2b): stabilize modal content switching and wishlist initialization
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+A	tests/dialog_switch.cjs
+M	tests/language_modal.cjs
+
+bcd4e4a fix(b2b): stabilize modal positioning and responsive header layout
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+A	tests/dialog_position.cjs
+M	tests/dialog_switch.cjs
+
+86877fd fix(b2b): preserve storefront URL after logout and protect account history
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/asset_page_scope.php
+M	tests/auth_responses.cjs
+A	tests/logout_navigation.cjs
+
+3021879 fix(b2b): localize currency dialog and decouple matrix currency detection
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	tests/currency_dialog.cjs
+M	tests/dialog_position.cjs
+M	tests/dialog_switch.cjs
+
+80f2b4b fix(b2b): close quickview after confirmed basket addition
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/views/PageDesign/PageDesign.twig
+A	tests/quickview_basket_close.cjs
+M	tests/quickview_lifecycle.cjs
+
+2da7877 feat(b2b): unify language and currency dialog design
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+
+65a4dc1 style(b2b): align currency button with storefront green
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+
+6630566 fix(b2b): preserve currency on language change and initialize language opener early
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+A	tests/language_currency.config.cjs
+A	tests/language_currency.spec.cjs
+
+1a72a21 fix(b2b): prevent automatic iOS zoom on mobile search focus
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/cross-browser/storefront.spec.cjs
+
+7cf1b0a feat(b2b): add compact sticky category pagination
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/Pagination.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+
+c4f8512 fix(b2b): prevent contact widget overlap with sticky pagination
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/contact-widget.css
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+
+d6c53c9 fix(b2b): correct sticky pagination position during iOS viewport changes
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/views/PageDesign/PageDesign.twig
+
+1f154b9 12 artikel pro seite global fix
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	src/Extensions/Base_Extension.php
+M	tests/seo_metadata.cjs
+M	tests/seo_pagination.php
+
+5d8756b perf(b2b): optimize matrix lookups and complete storefront optimization transfer
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/cat.css
+M	resources/css/item.css
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/lang/de/Config.properties
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Config.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Config.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Config.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Config.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Macros/CategoryTree.twig
+M	resources/views/Category/Macros/CategoryTreeDE.twig
+M	resources/views/Category/Macros/CategoryTreeEN.twig
+M	resources/views/Category/Macros/CategoryTreeES.twig
+M	resources/views/Category/Macros/CategoryTreeFR.twig
+M	resources/views/Category/Macros/CategoryTreeIT.twig
+M	resources/views/DynamicContent/DynamicBasketPreview.twig
+M	resources/views/Homepage/Homepage.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Components/googletagpushwkb.twig
+M	resources/views/PageDesign/Components/idealopixel.twig
+M	resources/views/PageDesign/Components/salenti.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	resources/views/StaticPages/Abverkauf.twig
+D	resources/views/StaticPages/Ballberater.twig
+M	resources/views/StaticPages/Neuheiten.twig
+M	resources/views/StaticPages/Topseller.twig
+M	scripts/asset-versioning.cjs
+M	src/Extensions/Base_Extension.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	src/Resources/SearchAutocompleteResource.php
+M	src/Services/SearchAutocompleteService.php
+A	tests/attribute_image_lookups.php
+D	tests/ballberater_config.cjs
+M	tests/card_attributes.php
+M	tests/cross-browser/overlays.spec.cjs
+A	tests/header_basket_context.php
+M	tests/item_tracking.php
+M	tests/list_render_preparation.php
+M	tests/matrix_processing.cjs
+M	tests/pdp_render_contract.php
+M	tests/storefront_labels.php
+M	tests/template_data_contracts.php
+A	tests/tracking_partials.cjs
+A	tests/tracking_partials.php
+M	tests/twig_regression.php
+
+5e3556f fix(b2b): correct basket header alignment and improve browser test coverage
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	tests/cross-browser/background.spec.cjs
+A	tests/cross-browser/basket-alignment.spec.cjs
+A	tests/cross-browser/basket-alignment.spec.cjs-snapshots/warenkorb-desktop-chrome-win32.png
+A	tests/cross-browser/basket-alignment.spec.cjs-snapshots/warenkorb-mobil-aed-chrome-win32.png
+M	tests/cross-browser/render.php
+M	tests/cross-browser/storefront.cjs
+M	tests/matrix_loader.cjs
+M	tests/navigation_layout.cjs
+M	tests/pdp_data.php
+M	tests/pdp_render_contract.php
+M	tests/phase13_card_flow.cjs
+M	tests/phase13_card_layout.cjs
+M	tests/seo_pagination.php
+M	tests/variant_matrix.cjs
+
+fc7a6f0 fix(b2b): restore header layout and resolve regression test failures
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/contact-widget.js
+M	resources/js/core.min.js
+M	resources/views/Category/Item/CategoryItemBrands.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/PageDesign/Partials/Header/Header.twig
+M	tests/brand_render_preparation.php
+M	tests/card_image_loading.php
+M	tests/critical_css_deduplication.cjs
+M	tests/cross-browser/basket-alignment.spec.cjs
+M	tests/cross-browser/basket-alignment.spec.cjs-snapshots/warenkorb-desktop-chrome-win32.png
+M	tests/cross-browser/basket-alignment.spec.cjs-snapshots/warenkorb-mobil-aed-chrome-win32.png
+A	tests/cross-browser/fixtures/ShopBuilder-Sprache.twig
+A	tests/cross-browser/fixtures/ShopBuilder-Waehrung.twig
+A	tests/cross-browser/fixtures/flags/de.png
+A	tests/cross-browser/fixtures/flags/es.png
+A	tests/cross-browser/fixtures/flags/fr.png
+A	tests/cross-browser/fixtures/flags/gb.png
+A	tests/cross-browser/fixtures/flags/it.png
+M	tests/cross-browser/prepare.cjs
+M	tests/cross-browser/render.php
+M	tests/cross-browser/storefront.cjs
+M	tests/cross-browser/storefront.spec.cjs
+A	tests/cross-browser/visual-surfaces.spec.cjs
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/filter-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/galerie-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/navigation-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/newsletter-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/produktkarte-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/quickview-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/sprache-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/variantenmatrix-chrome-win32.png
+A	tests/cross-browser/visual-surfaces.spec.cjs-snapshots/waehrung-chrome-win32.png
+M	tests/css_cross_file_cover.cjs
+M	tests/dialog_position.cjs
+M	tests/dialog_switch.cjs
+M	tests/list_fragment_render.php
+A	tests/listing_frame_reference.php
+M	tests/pdp_render_contract.php
+M	tests/phase13_cards.php
+M	tests/product_card.php
+M	tests/product_card_layout.cjs
+M	tests/provider_overrides.php
+M	tests/seo_pagination.php
+M	tests/theme_performance.php
+
+15a1570 fix(b2b): improve mobile basket alignment and stabilize regression tests
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/views/PageDesign/Partials/Head.twig
+M	tests/cross-browser/basket-alignment.spec.cjs
+M	tests/cross-browser/storefront.cjs
+M	tests/cross-browser/storefront.spec.cjs
+M	tests/matrix_availability.cjs
+
+ad4d408 test(b2b): synchronize gallery regression with MagicZoom lifecycle events
+M	tests/pdp_gallery_browser.cjs
+
+a85f48d test(b2b): add PlentyONE PHP compatibility validation
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	package-lock.json
+M	package.json
+A	tests/fixtures/plentyone-stable7.json
+A	tests/plentyone_php.cjs
+M	tests/seo_pagination.php
+
+4bf14f0 feat(b2b): unify variant availability across product cards, matrix and wishlist
+M	.github/workflows/storefront-browsers.yml
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/js/wishlist-picker.js
+M	resources/views/Category/Item/CategoryItem.twig
+M	resources/views/Category/Item/CategoryItemContent.twig
+M	resources/views/Category/Item/Partials/CategoryAttributes.twig
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Homepage/Homepage.twig
+M	resources/views/Item/Partials/WishListPicker.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/ItemList/ItemListView.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/ResultFields/BasketItem.fields.json
+M	resources/views/ResultFields/ListItem.fields.json
+M	resources/views/StaticPages/Abverkauf.twig
+M	resources/views/StaticPages/Neuheiten.twig
+M	resources/views/StaticPages/Topseller.twig
+M	resources/views/WishList/Components/WishList.twig
+M	src/Extensions/Base_Extension.php
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+M	src/Resources/VariationBatchResource.php
+A	src/Resources/WishListResource.php
+A	src/Services/WishListAvailability.php
+M	tests/card_attributes.php
+M	tests/card_image_loading.php
+A	tests/fixtures/WishStock.php
+M	tests/list_render_preparation.php
+M	tests/live_shopping_grid.php
+M	tests/pdp_gallery_browser.cjs
+M	tests/phase11_cards.php
+M	tests/phase13_cards.php
+M	tests/product_card.php
+M	tests/theme_bootstrap.php
+M	tests/variation_batch.php
+M	tests/wish_list_template.cjs
+A	tests/wishlist_availability.php
+M	tests/wishlist_picker.cjs
+M	tests/wishlist_picker_fixture.php
+
+66aad28 fix(b2b): preserve guest wishlist and prevent cross-account data sharing
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/wishlist-picker.js
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+M	resources/views/Item/Partials/WishListPicker.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+A	src/Resources/WishListLoginResource.php
+M	src/Resources/WishListResource.php
+A	src/Resources/WishListSessionResource.php
+A	src/Services/WishListMigration.php
+M	tests/basket_header_sync.cjs
+M	tests/card_attributes.php
+M	tests/cross-browser/render.php
+M	tests/cross-browser/storefront.cjs
+M	tests/dialog_switch.cjs
+M	tests/pdp_data.php
+M	tests/pdp_gallery_browser.cjs
+M	tests/pdp_render_contract.php
+M	tests/quickview_basket_close.cjs
+M	tests/theme_bootstrap.php
+M	tests/wishlist_availability.php
+A	tests/wishlist_cache.cjs
+A	tests/wishlist_isolation.cjs
+A	tests/wishlist_logout.php
+M	tests/wishlist_picker.cjs
+M	tests/wishlist_picker_fixture.php
+
+7dbfe86 fix(b2b): restore guest wishlist persistence across authentication
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+M	src/Providers/GuardiansBasicServiceProvider.php
+M	src/Resources/WishListResource.php
+M	src/Resources/WishListSessionResource.php
+M	src/Services/WishListMigration.php
+M	tests/provider_overrides.php
+M	tests/theme_bootstrap.php
+M	tests/wishlist_cache.cjs
+M	tests/wishlist_isolation.cjs
+M	tests/wishlist_logout.php
+
+94a4ea3 fix(b2b): stabilize wishlist synchronization and remove legacy toast storage
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	package.json
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/cat.js
+M	resources/js/cat.min.js
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.js
+M	resources/js/item.min.js
+M	resources/js/main.js
+M	resources/js/main.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/js/vue.js
+M	resources/js/vue.min.js
+M	resources/js/wishlist-picker.js
+M	resources/views/PageDesign/PageDesign.twig
+A	tests/basket_toast.cjs
+A	tests/wishlist_ceres.cjs
+M	tests/wishlist_isolation.cjs
+
+c4e7729 fix(b2b): preserve full wishlist across authentication transitions
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Resources/WishListResource.php
+M	src/Resources/WishListSessionResource.php
+M	tests/wishlist_availability.php
+M	tests/wishlist_ceres.cjs
+M	tests/wishlist_isolation.cjs
+M	tests/wishlist_logout.php
+
+cc077d2 fix(b2b): preserve wishlist removals across authentication transitions
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	package.json
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Providers/GuardiansBasicRouteServiceProvider.php
+M	src/Resources/WishListResource.php
+M	src/Resources/WishListSessionResource.php
+M	tests/theme_bootstrap.php
+M	tests/wishlist_availability.php
+M	tests/wishlist_isolation.cjs
+M	tests/wishlist_logout.php
+
+c7f6a13 fix(b2b): restore guest wishlist migration on customer login
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	src/Services/WishListMigration.php
+M	tests/dialog_switch.cjs
+M	tests/quickview_basket_close.cjs
+M	tests/wishlist_isolation.cjs
+M	tests/wishlist_logout.php
+
+8f4b83e test(b2b): strengthen wishlist regression coverage
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	tests/wishlist_ceres.cjs
+
+a26f96e feat(b2b): enable direct wishlist removal without variant dialog
+M	.github/workflows/storefront-browsers.yml
+M	README.md
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	package.json
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/main.css
+M	resources/css/main.min.css
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.min.js
+M	resources/js/wishlist-picker.js
+M	resources/views/Category/Item/Partials/CategoryListItem.twig
+M	resources/views/Item/Partials/WishListPicker.twig
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	resources/views/PageDesign/Partials/Head.twig
+M	resources/views/WishList/Components/WishList.twig
+M	scripts/asset-versioning.cjs
+M	scripts/build-js.cjs
+M	src/Resources/WishListResource.php
+M	tests/asset_versioning.cjs
+M	tests/card_attributes.php
+M	tests/item_tracking.php
+M	tests/logout_navigation.cjs
+M	tests/matrix_loader.cjs
+M	tests/pdp_gallery_browser.cjs
+M	tests/pdp_render_contract.php
+M	tests/phase11_cards.php
+M	tests/phase13_cards.php
+M	tests/wish_list_template.cjs
+M	tests/wishlist_cache.cjs
+M	tests/wishlist_ceres.cjs
+M	tests/wishlist_isolation.cjs
+M	tests/wishlist_logout.php
+M	tests/wishlist_picker.cjs
+M	tests/wishlist_picker_fixture.php
+
+ddc08c2 fix(b2b): correct matrix availability, tier pricing and wishlist synchronization
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/js/core.js
+M	resources/js/core.min.js
+M	resources/js/item.min.js
+M	resources/js/matrix.js
+M	resources/js/matrix.min.js
+M	resources/views/Item/SingleItem.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	src/Resources/VariationBatchResource.php
+M	tests/cross-browser/background.spec.cjs
+M	tests/matrix_availability.cjs
+M	tests/variation_batch.php
+M	tests/wishlist_isolation.cjs
+
+6830ee0 fix(b2b): optimize minimum order, savings and basket weight widgets
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/lang/de/Template.properties
+M	resources/lang/en/Template.properties
+M	resources/lang/es/Template.properties
+M	resources/lang/fr/Template.properties
+M	resources/lang/it/Template.properties
+A	resources/views/Basket/Partials/CheckoutWidgets.twig
+M	resources/views/PageDesign/Components/dusparst.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-de.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-en.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-es.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-fr.twig
+M	resources/views/PageDesign/Components/shipping-free-meter-it.twig
+A	resources/views/PageDesign/Components/shipping-free-meter.twig
+M	resources/views/PageDesign/PageDesign.twig
+M	tests/basket_quantity_sync.cjs
+A	tests/checkout_widget_cases.cjs
+
+2bfceb1 perf(b2b): consolidate basket live shopping widgets
+M	README.md
+A	docs/B2B-OPTIMIZATION-TRANSFER.md
+A	docs/warenkorb-liveshopping/Desktop-eins.png
+A	docs/warenkorb-liveshopping/Desktop-vier.png
+A	docs/warenkorb-liveshopping/Mobil-drei.png
+A	docs/warenkorb-liveshopping/Mobil-zwei.png
+A	docs/warenkorb-liveshopping/Tablet-drei.png
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	resources/asset-manifest.json
+M	resources/asset-versions.json
+M	resources/css/checkout.css
+M	resources/css/checkout.min.css
+M	resources/views/Category/Item/Partials/CategoryGridOnly.twig
+M	resources/views/Category/Item/Partials/LiveShoppingGrid.twig
+M	resources/views/PageDesign/Partials/Head.twig
+A	tests/basket_live_shopping.cjs
+M	tests/basket_quantity_sync.cjs
+M	tests/live_shopping_grid.php
+
+5641815 fix(b2b): restore correct net minimum order value of 199 EUR
+M	meta/documents/changelog_de.md
+M	meta/documents/changelog_en.md
+M	meta/documents/warenkorb-synchronisierung.md
+M	resources/views/Basket/Partials/CheckoutWidgets.twig
+M	tests/basket_quantity_sync.cjs
+M	tests/checkout_widget_cases.cjs

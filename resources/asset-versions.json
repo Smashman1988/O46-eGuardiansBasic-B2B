@@ -4,11 +4,11 @@
   "css/main.min.css": 45,
   "js/cat.min.js": 13,
   "js/core.min.js": 55,
-  "js/facets.min.js": 2,
-  "js/item.min.js": 29,
+  "js/facets.min.js": 3,
+  "js/item.min.js": 30,
   "js/jquery-3.7.1.min.js": 1,
   "js/magiczoom.min.js": 1,
   "js/main.min.js": 8,
-  "js/matrix.min.js": 13,
+  "js/matrix.min.js": 14,
   "js/vue.min.js": 6
 }

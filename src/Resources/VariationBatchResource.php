@@ -167,6 +167,7 @@ class VariationBatchResource extends ApiResource
                 'stock'  => $stock,
                 'isSalable' => $doc['filter']['isSalable'] ?? null,
                 'price'  => $price,
+                'isNet'  => $doc['prices']['default']['isNet'] ?? null,
                 'ean'    => $ean,
                 'images' => $images
             ];

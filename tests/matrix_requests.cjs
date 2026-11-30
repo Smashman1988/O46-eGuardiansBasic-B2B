@@ -33,6 +33,7 @@ async function scenario(browser, entry, mode, count, copies = 1, baseline = fals
                 })).observe(status, { childList: true });
             });
             let openBatches = 0;
+            window.ceresStore = {state:{basket:{isBasketInitiallyLoaded:true,items:[]}}};
             jQuery.ajaxTransport('+json', options => {
                 let timer;
                 const url = new URL(options.url, 'https://fixture.test');

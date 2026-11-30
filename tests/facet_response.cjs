@@ -32,6 +32,14 @@ async function main() {
                 await page.evaluate(({i,result,ok}) => requests[i].resolve({ok, status:ok?200:503, json:async()=>({data:result})}),{i,result,ok});
             }
             const toggle = () => page.locator('input').click();
+            for (const [bounds, valid] of [[{priceMin:3,priceMax:20},true],[{priceMin:3,priceMax:0},true],
+                [{priceMax:'20'},true],[{priceMin:'invalid'},false],[{},false]]) {
+                const i=await start(toggle);
+                await finish(i,{facets:[{id:8,type:'price',name:'Preis',values:[{id:'price',...bounds}]}],itemList:{total:1131}});
+                await page.waitForFunction(()=>document.querySelector('section').getAttribute('aria-busy')==='false');
+                assert.equal(await button.isEnabled(),valid);
+                assert.equal(await retry.isVisible(),!valid);
+            }
             for (const total of [0,12,'12',null,'',false,-2,2.5,{},'NaN',undefined]) {
                 const i=await start(toggle);
                 await finish(i,{facets:[],itemList:{total}});

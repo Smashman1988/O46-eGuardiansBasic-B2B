@@ -54,22 +54,15 @@
     {# Other configured page-design partials may not expose PrepareSeoContent. #}
     {% set shopBuilderTemplate = contentSeoPage.shopBuilderHtml is not null ? contentSeoPage.shopBuilderHtml : shop_builder_category_template(category.id) %}
     {% if shopBuilderTemplate | trim is not empty %}
+                      {% set wishListHeading = isWishListPage|default(false) and shopBuilderTemplate matches '/<h1[[:space:]>]/i' %}
                       {% if categoryByRoute.details[0].description2 is not empty and currentPage < 2 %}
                           <div class="container-max">
-                         <h1 class="category-title center content-title">{{ categoryByRoute.details[0].name }}</h1>
+                         {% if not wishListHeading %}<h1 class="category-title center content-title">{{ categoryByRoute.details[0].name }}</h1>{% endif %}
                          {{ categoryByRoute.details[0].description2 | raw }}
                           </div>
-                      {% elseif category.id == 5041 %}
+                      {% elseif not wishListHeading %}
                          <div class="container-max">
-                         <h1 class="category-title center content-title display-none">{{ categoryByRoute.details[0].name }}</h1>
-                         </div>
-                      {% elseif category.id == 6424 %}
-                         <div class="container-max">
-                         <h1 class="category-title center content-title display-none">{{ categoryByRoute.details[0].name }}</h1>
-                         </div>
-                      {% else %}
-                         <div class="container-max">
-                         <h1 class="category-title center content-title">{{ categoryByRoute.details[0].name }}</h1>
+                         <h1 class="category-title center content-title{% if category.id in [5041, 6424] %} display-none{% endif %}">{{ categoryByRoute.details[0].name }}</h1>
                          </div>
                      {% endif %}
                     {{ shopBuilderTemplate |replace({'script2': 'script'}) | raw }}

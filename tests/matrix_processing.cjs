@@ -34,6 +34,7 @@ async function run(browser, directory, min, baseline) {
         await page.setContent('<main></main>');
         await page.evaluate(() => {
             window.normalizerCalls = 0;
+            window.ceresStore = {state:{basket:{isBasketInitiallyLoaded:true,items:[]}}};
             window.headingQueries = 0;
             window.requests = [];
             const query = Element.prototype.querySelector;

@@ -17,7 +17,11 @@ async function main() {
         }
         await page.evaluate(()=>{
             window.requests = [];
-            window.eGuardians = {apiservice:{get(url, args, reply) { requests.push({url,args,reply}); }}};
+            window.initialBasketReads = [];
+            window.eGuardians = {apiservice:{get(url, args, reply) {
+                if (url === '/rest/io/basket/items/' && !window.initialBasketDone) initialBasketReads.push(reply);
+                else requests.push({url,args,reply});
+            }}};
             O46Core.matrix();
             window.mount = (name, ids) => {
                 const panel = document.createElement('section');
@@ -55,8 +59,20 @@ async function main() {
         log.push('pending input, attempted write, quick selection, overlapping requests');
         await page.evaluate(()=>{
             requests[1].reply({data:{items:{6:{stock:3,price:'2.50',graduatedPrices:[{minimumOrderQuantity:3,unitPrice:{value:'1.90'}},{minimumOrderQuantity:2,unitPrice:{value:2.20}}]},7:{stock:8,price:3,isSalable:false}}}},200);
-            requests[0].reply({data:{items:{1:{stock:10,price:0,orderMax:3},3:{stock:'0',price:3},5:{stock:null,price:4}},missing:[2]}},200);
+            requests[0].reply({data:{items:{1:{stock:10,price:0,orderMax:3},3:{stock:'0',price:3},5:{stock:null,price:117.64705882353,isNet:false}},missing:[2]}},200);
         });
+        assert.deepEqual(await row(1),['available',true,0,'0']);
+        assert.deepEqual(await row(6,'qv'),['available',true,0,'0']);
+        assert.equal(await page.evaluate(()=>initialBasketReads.length),1,'PDP and Quickview share the initial basket read');
+        await page.evaluate(()=>{
+            window.dispatchEvent(new CustomEvent('o46:basket-updated',{detail:{items:[{variationId:1,quantity:3}]}}));
+            window.initialBasketDone = true;
+            initialBasketReads[0]({data:[]},200);
+        });
+        await page.waitForFunction(()=>!document.querySelector('#qv [data-eg-variation-id="6"] input').disabled);
+        assert.deepEqual(await row(1),['available',true,0,'0'],'Late initial read cannot replace confirmed quantities');
+        await page.evaluate(()=>window.dispatchEvent(new CustomEvent('o46:basket-updated',{detail:{items:[]}})));
+        await page.waitForFunction(()=>document.querySelector('#pdp [data-eg-variation-id="1"] input').max==='3');
         assert.deepEqual(await row(1),['available',false,3,'0']);
         assert.deepEqual(await row(2),['missing',true,0,'0']);
         assert.deepEqual(await row(3),['unavailable',true,0,'0']);
@@ -79,6 +95,12 @@ async function main() {
             assert.equal(await subtotal.textContent(),await total.textContent());
         }
         log.push('per-variation price tiers at 1, 2 and 3 units, row and matrix totals, return to base price');
+        await page.evaluate(()=>window.dispatchEvent(new CustomEvent('o46:basket-updated',{detail:{items:[{variationId:6,quantity:2},{variationId:6,quantity:1}]}})));
+        await page.waitForFunction(()=>document.querySelector('#qv [data-eg-variation-id="6"] input').disabled);
+        assert.deepEqual(await row(6,'qv'),['available',true,0,'0']);
+        assert.equal(await tierRow.locator('[data-eg-stock]').textContent(),'0');
+        await page.evaluate(()=>window.dispatchEvent(new CustomEvent('o46:basket-updated',{detail:{items:[]}})));
+        await page.waitForFunction(()=>!document.querySelector('#qv [data-eg-variation-id="6"] input').disabled);
         const blockedRow = await row(7,'qv');
         const unitPrice = await page.locator('#qv [data-eg-variation-id="6"] [data-eg-price]').getAttribute('data-eg-price-value');
         assert.deepEqual({blockedRow,unitPrice},{blockedRow:['unavailable',true,0,'0'],unitPrice:'2.5'});
@@ -91,13 +113,23 @@ async function main() {
         assert.deepEqual(await row(4),['loading',true,0,'0']);
         assert.deepEqual((await batches()).slice(3),['4']);
         await page.evaluate(()=>{
-            requests[3].reply({data:{items:{4:{price:0,stock:5}}}},200);
+            requests[3].reply({data:{items:{4:{price:117.64705882353,isNet:true,stock:5}}}},200);
             requests[2].reply({data:{documents:[]}},200); // stale completion from the failed request
             requests[0].reply({data:{items:{2:{price:12,stock:100}},missing:[4]}},200);
         });
         assert.deepEqual(await row(4),['available',false,5,'0']);
         assert.deepEqual(await row(4,'qv'),['available',false,5,'0']);
         assert.deepEqual(await row(2),['missing',true,0,'0']);
+        const board=page.locator('#pdp [data-eg-variation-id="4"]');
+        await board.locator('[data-eg-qty]').fill('2');
+        await page.waitForFunction(()=>document.querySelector('#pdp [data-eg-variation-id="4"] [data-eg-subtotal]').textContent.startsWith('235,30'));
+        assert.equal(await board.locator('[data-eg-price]').getAttribute('data-eg-price-value'),'117.64705882353');
+        await board.locator('[data-eg-qty]').fill('0');
+        const gross=page.locator('#pdp [data-eg-variation-id="5"] [data-eg-qty]');
+        await gross.fill('2');
+        await page.waitForFunction(()=>document.querySelector('#pdp [data-eg-variation-id="5"] [data-eg-subtotal]').textContent.startsWith('235,29'));
+        await gross.fill('0');
+        log.push('confirmed basket quantities, order limit, exhausted variant, removal and IO net unit rounding');
         log.push('transient error, successful retry on both open matrices, stale single and batch ignored');
         await page.evaluate(()=>{
             const host=document.querySelector('#pdp');

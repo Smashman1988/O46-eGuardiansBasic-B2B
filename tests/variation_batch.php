@@ -120,6 +120,8 @@ namespace {
         ['minimumOrderQuantity'=>3,'unitPrice'=>['value'=>'2.20','formatted'=>'2,20 €']],
         ['minimumOrderQuantity'=>2,'unitPrice'=>['value'=>2.40]],
     ];
+    $docs[1]['prices']['default']['isNet'] = true;
+    $docs[2]['prices']['default']['isNet'] = false;
     $resource = new VariationBatchResource(new \Plenty\Plugin\Http\Request(), new \IO\Api\ApiResponse());
     $result = $resource->index();
     $response = $result->data;
@@ -142,6 +144,7 @@ namespace {
         $expectedMax = [1 => 3, 2 => '4', 8 => 44];
         if (array_key_exists('orderMax', $row) !== array_key_exists($id, $expectedMax) ||
             ($row['orderMax'] ?? null) !== ($expectedMax[$id] ?? null) ||
+            $row['isNet'] !== ($doc['prices']['default']['isNet'] ?? null) ||
             $row['isSalable'] !== $doc['filter']['isSalable'] || $row['stock'] !== $doc['stock']['net'] || $row['price'] !== $doc['prices']['default']['unitPrice']['value'] ||
             $row['ean'] !== '001' . $id || array_column($row['images'], 'url') !== ['#first-' . $id, '#last-' . $id] ||
             array_column($row['images'], 'urlPreview') !== ['#first-preview-' . $id, '#last-preview-' . $id]) {

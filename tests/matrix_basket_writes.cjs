@@ -41,6 +41,7 @@ async function run(browser, mode) {
         await page.addScriptTag({path: path.join(path.dirname(core), core.endsWith('.min.js') ? 'matrix.min.js' : 'matrix.js')});
         await page.evaluate(mode => {
             window.calls = { posts: 0, reads: 0, quantity: 0, componentQuantity: 0, currencyQueries: 0 };
+            window.ceresStore = {state:{basket:{isBasketInitiallyLoaded:true,items:[]}}};
             const original = document.querySelector;
             document.querySelector = function(selector) {
                 if (selector === '[data-eg-title="Currency"]') calls.currencyQueries++;
@@ -90,6 +91,7 @@ async function run(browser, mode) {
                         if (mode === 'invalid-response') return reply(201,{});
                         if (mode === 'unexpected-status') return reply(200,{data:true});
                         calls.quantity++;
+                        if (mode === 'success') return reply(201,{data:true,events:{AfterBasketChanged:{basketItems:[{variationId:1,quantity:calls.quantity}]}}});
                         return reply(201, {data:true});
                     }
                     calls.reads++;
@@ -185,7 +187,8 @@ async function run(browser, mode) {
             console.log(JSON.stringify(result));
             if (mode !== 'currency') {
                 assert.equal(result.posts, 1, 'One POST for one user action');
-                assert.equal(result.reads, 1, 'Only the original pre-clamp read');
+                const hasConfirmedRows = mode === 'success' || mode === 'bundle-partial';
+                assert.equal(result.reads, hasConfirmedRows ? 1 : 2, 'Pre-write check plus one shared reconciliation only if IO omits confirmed rows');
                 assert.equal(result.headerReads, 1, 'Fixture has no authoritative header in the response');
                 const success = confirmed.includes(mode);
                 assert.equal(result.input, success ? '0' : '1');

@@ -1,0 +1,4574 @@
+[
+  {
+    "kind": "DE Warenkorb Beginn",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.74",
+          "text": "199,00 €\n\nNoch 191,55 € bis zum Mindestbestellwert von 199,00 € (netto).",
+          "visible": true,
+          "width": "3.74%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "7,45 €"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "8,87 €"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "15,85 €"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "15,85 €"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "18,86 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "22,50 €",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "Kategorie Facetten",
+    "data": {
+      "before": 7,
+      "after": 205,
+      "reopen": 205,
+      "visible": 198,
+      "filter": "3118",
+      "robots": "NOINDEX,FOLLOW"
+    }
+  },
+  {
+    "kind": "Warenkorb en",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.74",
+          "text": "€199.00\n\n€191.55 to the minimum order value of €199.00 (net).",
+          "visible": true,
+          "width": "3.74%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "€ 7.45"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Weight: 0.10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "€29.95",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0.10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "€22.50",
+          true
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/en/shopping-cart/",
+        "desc": 60,
+        "dom": 2450,
+        "h1": [
+          "SHOPPING CART"
+        ],
+        "lang": "en",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Buy shopping cart in the Outlet46 B2B shop | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Warenkorb fr",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.71",
+          "text": "199,00 €\n\nEncore 191,61 € pour atteindre le minimum de commande de 199,00 € HT.",
+          "visible": true,
+          "width": "3.71%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,40 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Poids : 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,70 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "22,30 €",
+          true
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/fr/Panier/",
+        "desc": 65,
+        "dom": 2451,
+        "h1": [
+          "PANIER"
+        ],
+        "lang": "fr",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Acheter un panier dans la boutique B2B Outlet46 | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Warenkorb it",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.65",
+          "text": "199,00 €\n\nMancano 191,73 € al minimo d’ordine di 199,00 € al netto dell’IVA.",
+          "visible": true,
+          "width": "3.65%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,25 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Peso: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,21 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "21,96 €",
+          true
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/it/carrello/",
+        "desc": 75,
+        "dom": 2451,
+        "h1": [
+          "CARRELLO"
+        ],
+        "lang": "it",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Acquista il carrello della spesa nel negozio B2B Outlet46 | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Warenkorb es",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.68",
+          "text": "199,00 €\n\nFaltan 191,67 € para el pedido mínimo de 199,00 € sin IVA.",
+          "visible": true,
+          "width": "3.68%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,35 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Peso: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,45 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "22,10 €",
+          true
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/es/carrito-de-compras/",
+        "desc": 72,
+        "dom": 2451,
+        "h1": [
+          "CARRITO DE COMPRAS"
+        ],
+        "lang": "es",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Comprar carrito de compra en la tienda B2B de Outlet46 | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "DE nach zwei Quickview-Varianten",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "5.74",
+          "text": "199,00 €\n\nNoch 187,57 € bis zum Mindestbestellwert von 199,00 € (netto).",
+          "visible": true,
+          "width": "5.74%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "1",
+          "1,99 €"
+        ],
+        [
+          "1",
+          "1,99 €"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "11,43 €"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "13,60 €"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "19,83 €"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "19,83 €"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "23,59 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 1,001 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "9,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 1,001 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "9,95 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2,102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "38,42 €",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "DE nach Mengenänderung",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "6.74",
+          "text": "199,00 €\n\nNoch 185,58 € bis zum Mindestbestellwert von 199,00 € (netto).",
+          "visible": true,
+          "width": "6.74%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "1",
+          "1,99 €"
+        ],
+        [
+          "2",
+          "3,98 €"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "13,42 €"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "15,97 €"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "21,82 €"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "21,82 €"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "25,96 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 1,001 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "9,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 2,002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "19,90 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "3,103 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "46,38 €",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "PDP Lakeville",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/lakeville-mountain-unisex-schlauchschal-fuer-damen-herren-multifunktionstuch-in-verschiedenen-designs-loop-schal-halstuch-in-dunkellila/rosa-oder-grau/schwarz/a-2351891/",
+        "desc": 156,
+        "dom": 1486,
+        "h1": [
+          "Lakeville Mountain Unisex Schlauchschal für Damen & Herren Multifunktionstuch in verschiedenen Designs Loop-Schal Halstuch in Dunkellila/Rosa oder Grau/Schwarz"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Lakeville Mountain Unisex Schlauchschal für Damen & Herren Multifunktionstuch in verschiedenen Designs Loop-Schal Halstuch in Dunkellila/Rosa oder Grau/Schwarz"
+      },
+      "ld": [
+        {
+          "dimensions": [],
+          "type": "Product"
+        },
+        {
+          "dimensions": [],
+          "type": "Brand"
+        },
+        {
+          "dimensions": [],
+          "type": "Organization"
+        },
+        {
+          "availability": "https://schema.org/InStock",
+          "currency": "EUR",
+          "dimensions": [],
+          "price": "1.99",
+          "type": "Offer"
+        },
+        {
+          "dimensions": [],
+          "type": "QuantitativeValue"
+        }
+      ],
+      "rows": [
+        {
+          "attrs": [
+            [
+              "type",
+              "text"
+            ],
+            [
+              "pattern",
+              "[0-9]*"
+            ],
+            [
+              "autocomplete",
+              "off"
+            ],
+            [
+              "min",
+              "0"
+            ],
+            [
+              "max",
+              "200"
+            ],
+            [
+              "step",
+              "1"
+            ],
+            [
+              "data-eg-qty",
+              ""
+            ],
+            [
+              "inputmode",
+              "numeric"
+            ],
+            [
+              "aria-label",
+              "Menge Dunkellila/Rosa"
+            ]
+          ],
+          "row": [
+            [
+              "data-eg-variation-state",
+              "available"
+            ],
+            [
+              "data-eg-variation-id",
+              "1454789"
+            ],
+            [
+              "data-eg-wish-available",
+              "true"
+            ],
+            [
+              "data-eg-ordermax-raw",
+              "1000"
+            ]
+          ],
+          "text": "+200\n1,99 €\n4055884089951\n0,00 €"
+        },
+        {
+          "attrs": [
+            [
+              "type",
+              "text"
+            ],
+            [
+              "pattern",
+              "[0-9]*"
+            ],
+            [
+              "autocomplete",
+              "off"
+            ],
+            [
+              "min",
+              "0"
+            ],
+            [
+              "max",
+              "200"
+            ],
+            [
+              "step",
+              "1"
+            ],
+            [
+              "data-eg-qty",
+              ""
+            ],
+            [
+              "inputmode",
+              "numeric"
+            ],
+            [
+              "aria-label",
+              "Menge Grau/Schwarz"
+            ]
+          ],
+          "row": [
+            [
+              "data-eg-variation-state",
+              "available"
+            ],
+            [
+              "data-eg-variation-id",
+              "1454790"
+            ],
+            [
+              "data-eg-wish-available",
+              "true"
+            ],
+            [
+              "data-eg-ordermax-raw",
+              "1000"
+            ]
+          ],
+          "text": "+200\n1,99 €\n548860013436\n0,00 €"
+        },
+        {
+          "attrs": [
+            [
+              "type",
+              "text"
+            ],
+            [
+              "pattern",
+              "[0-9]*"
+            ],
+            [
+              "autocomplete",
+              "off"
+            ],
+            [
+              "min",
+              "0"
+            ],
+            [
+              "max",
+              "0"
+            ],
+            [
+              "disabled",
+              ""
+            ],
+            [
+              "step",
+              "1"
+            ],
+            [
+              "data-eg-qty",
+              ""
+            ],
+            [
+              "inputmode",
+              "numeric"
+            ],
+            [
+              "aria-label",
+              "Menge –"
+            ]
+          ],
+          "row": [
+            [
+              "data-eg-variation-state",
+              "unavailable"
+            ],
+            [
+              "data-eg-variation-id",
+              "1454783"
+            ],
+            [
+              "data-eg-wish-available",
+              "false"
+            ],
+            [
+              "data-eg-ordermax-raw",
+              "1000"
+            ]
+          ],
+          "text": "–\n0\n1,99 €\n–\n0,00 €"
+        }
+      ],
+      "viewports": {
+        "tablet": {
+          "images": 37,
+          "lazy": 2,
+          "nodes": 1486,
+          "scrollWidth": 644,
+          "w": 644
+        },
+        "mobil": {
+          "images": 37,
+          "lazy": 2,
+          "nodes": 1486,
+          "scrollWidth": 300,
+          "w": 300
+        }
+      },
+      "assets": [
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/item.min.js?v=29",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1"
+      ]
+    }
+  },
+  {
+    "kind": "DE nach Bereinigung",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.74",
+          "text": "199,00 €\n\nNoch 191,55 € bis zum Mindestbestellwert von 199,00 € (netto).",
+          "visible": true,
+          "width": "3.74%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "7,45 €"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "8,87 €"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "15,85 €"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "15,85 €"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "18,86 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "22,50 €",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "Native CSS SHA-256",
+    "data": {
+      "contact-widget.css": "89b76b4c91f2127ee9d06a90faaa711ccdba5708ae01b59bd872a994664f34cf",
+      "main.min.css": "76b0a4c3c3509faaacccff7fc7bf816b3ef7efa4641f94d11937943d84794c89",
+      "checkout.min.css": "e68023083abb07e9eecc5791f6991d8d22adc9c66b0cd6a661d40cae92ef1e48"
+    }
+  },
+  {
+    "kind": "Startseite",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/",
+        "desc": 208,
+        "dom": 3338,
+        "h1": [
+          "Outlet46 ist eines der führenden Online Outlets in Deutschland! Wir wollen euch an dem Erfolg teilhaben lassen."
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Mode-Grosshandel & B2B Outlet-Shopping für Fashion, Mode & Schuhe | B2B.Outlet46"
+      },
+      "viewports": {
+        "tablet": {
+          "images": 150,
+          "lazy": 0,
+          "nodes": 3338,
+          "scrollWidth": 644,
+          "w": 644
+        },
+        "mobil": {
+          "images": 150,
+          "lazy": 0,
+          "nodes": 3338,
+          "scrollWidth": 300,
+          "w": 300
+        }
+      },
+      "grids": [
+        {
+          "c": "category-product-list row disp-flexi",
+          "items": [
+            [
+              "2348468",
+              "eager",
+              267
+            ],
+            [
+              "2351693",
+              "auto",
+              300
+            ],
+            [
+              "2330429",
+              "auto",
+              300
+            ],
+            [
+              "2330046",
+              "auto",
+              300
+            ],
+            [
+              "2350360",
+              "auto",
+              300
+            ],
+            [
+              "2351148",
+              "auto",
+              300
+            ]
+          ],
+          "n": 6,
+          "p": "widget-inner bg-appearance"
+        },
+        {
+          "c": "category-product-list row disp-flexi",
+          "items": [
+            [
+              "2351891",
+              "auto",
+              267
+            ],
+            [
+              "2351837",
+              "auto",
+              267
+            ],
+            [
+              "2351835",
+              "auto",
+              300
+            ],
+            [
+              "2351832",
+              "auto",
+              300
+            ],
+            [
+              "26",
+              "auto",
+              267
+            ],
+            [
+              "2351754",
+              "auto",
+              300
+            ]
+          ],
+          "n": 60,
+          "p": "widget-inner bg-appearance"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Merkliste H1",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/merkliste/",
+        "desc": 193,
+        "dom": 1981,
+        "h1": [
+          "MERKLISTE",
+          "Merkliste"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Merkliste im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      },
+      "initialLakeLinks": 0
+    }
+  },
+  {
+    "kind": "Merklisten-Picker und Reload",
+    "data": {
+      "onlyColors": [
+        "Dunkellila/Rosa",
+        "Grau/Schwarz"
+      ],
+      "selected": "Grau/Schwarz",
+      "reload": true,
+      "views": {
+        "tablet": {
+          "images": 19,
+          "lazy": 0,
+          "nodes": 2030,
+          "scrollWidth": 644,
+          "w": 644
+        },
+        "mobil": {
+          "images": 19,
+          "lazy": 0,
+          "nodes": 2030,
+          "scrollWidth": 300,
+          "w": 300
+        }
+      }
+    }
+  },
+  {
+    "kind": "Kauf aus Merkliste und Zweitab",
+    "data": {
+      "color": "Grau/Schwarz",
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "4.74",
+            "text": "199,00 €\n\nNoch 189,56 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "4.74%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "1,99 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "9,44 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "11,23 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "17,84 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "17,84 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "21,22 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 1,001 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "9,95 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "1,101 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "30,46 €",
+            true
+          ]
+        ]
+      },
+      "wishEmpty": true,
+      "secondTabDirectRemoval": true
+    }
+  },
+  {
+    "kind": "Kauf aus Warenkorb ohne Navigation",
+    "data": {
+      "variation": 1450877,
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "4.74",
+            "text": "199,00 €\n\nNoch 189,56 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "4.74%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "1,99 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "9,44 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "11,23 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "17,84 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "17,84 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "21,22 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,575 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "14,99 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "0,675 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "35,50 €",
+            true
+          ]
+        ]
+      },
+      "path": "/warenkorb/"
+    }
+  },
+  {
+    "kind": "DE CHF nach bestätigter Anzeige",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": null,
+          "progress": "0",
+          "text": "  ",
+          "visible": false,
+          "width": ""
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "6,80 CHF"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "6,82 CHF"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "8,12 CHF"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "14,50 CHF"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "14,50 CHF"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "17,26 CHF"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "27,42 CHF",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "20,62 CHF",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "PDP und 199-EUR-Grenzübertritt",
+    "data": {
+      "variant": 1449777,
+      "first": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "62.86",
+            "text": "199,00 €\n\nNoch 73,90 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "62.86%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "117,65 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "125,10 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "148,87 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "133,49 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "133,49 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "158,86 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 1,001 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "629,95 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "1,101 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "534,80 €",
+            true
+          ]
+        ]
+      },
+      "second": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "100.00",
+            "text": "199,00 €\n\nMindestbestellwert erreicht.",
+            "visible": true,
+            "width": "100%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "2",
+            "235,30 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "242,74 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "288,87 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "251,14 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "251,14 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "298,86 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 2,002 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "1.259,90 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "2,102 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "1.047,10 €",
+            true
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "kind": "Kasse de",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "100.00",
+          "text": "199,00 €\n\nMindestbestellwert erreicht.",
+          "visible": true,
+          "width": "100%"
+        }
+      ],
+      "weights": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 2,002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "1.259,90 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2,102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "1.047,10 €",
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "2",
+          "235,30 €"
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/kasse/",
+        "desc": 69,
+        "dom": 3185,
+        "h1": [],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Der Kassenbereich von B2B.Outlet46.de | Hier sind deine Daten sicher!"
+      }
+    }
+  },
+  {
+    "kind": "Kasse en",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "100.00",
+          "text": "€199.00\n\nMinimum order value reached.",
+          "visible": true,
+          "width": "100%"
+        }
+      ],
+      "weights": [
+        [
+          "o46-weight-line small text-muted",
+          "Weight: 0.10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "€29.95",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Weight: 2.002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "€1,259.90",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2.102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "€1,047.10",
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "5",
+          "€ 7.45"
+        ],
+        [
+          "2",
+          "€ 235.30"
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/en/checkout/",
+        "desc": 64,
+        "dom": 3181,
+        "h1": [],
+        "lang": "en",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "The checkout area of ​​B2B.Outlet46.de | Your data is safe here!"
+      }
+    }
+  },
+  {
+    "kind": "Kasse fr",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "100.00",
+          "text": "199,00 €\n\nMinimum de commande atteint.",
+          "visible": true,
+          "width": "100%"
+        }
+      ],
+      "weights": [
+        [
+          "o46-weight-line small text-muted",
+          "Poids : 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Poids : 2,002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "1 259,90 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2,102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "1 047,10 €",
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "2",
+          "235,30 €"
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/fr/caisse-enregistreuse/",
+        "desc": 75,
+        "dom": 3180,
+        "h1": [],
+        "lang": "fr",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "La zone de paiement de B2B.Outlet46.de | Vos données sont en sécurité ici !"
+      }
+    }
+  },
+  {
+    "kind": "Kasse it",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "100.00",
+          "text": "199,00 €\n\nMinimo d’ordine raggiunto.",
+          "visible": true,
+          "width": "100%"
+        }
+      ],
+      "weights": [
+        [
+          "o46-weight-line small text-muted",
+          "Peso: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Peso: 2,002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "1259,90 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2,102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "1047,10 €",
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "2",
+          "235,30 €"
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/it/cassa/",
+        "desc": 72,
+        "dom": 3180,
+        "h1": [],
+        "lang": "it",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "L'area di pagamento di B2B.Outlet46.de | Qui i tuoi dati sono al sicuro!"
+      }
+    }
+  },
+  {
+    "kind": "Kasse es",
+    "data": {
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "100.00",
+          "text": "199,00 €\n\nHas alcanzado el pedido mínimo.",
+          "visible": true,
+          "width": "100%"
+        }
+      ],
+      "weights": [
+        [
+          "o46-weight-line small text-muted",
+          "Peso: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Peso: 2,002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "1259,90 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2,102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "1047,10 €",
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "2",
+          "235,30 €"
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/es/caja-de-efectivo/",
+        "desc": 64,
+        "dom": 3180,
+        "h1": [],
+        "lang": "es",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Área de pago de B2B.Outlet46.de | ¡Aquí tus datos están seguros!"
+      }
+    }
+  },
+  {
+    "kind": "PDP bei 2 im Korb und Lageranzeige 2",
+    "data": {
+      "disabled": false,
+      "max": "2",
+      "notice": [
+        "2",
+        "117,65 €",
+        "7630221840838",
+        "117,65 €",
+        "Gesamt Stückzahl 1",
+        "Summe 117,65 €",
+        "In den Warenkorb"
+      ],
+      "row": "2\n117,65 €\n7630221840838\n117,65 €",
+      "value": "1"
+    }
+  },
+  {
+    "kind": "Snowboards bereinigt",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.74",
+          "text": "199,00 €\n\nNoch 191,55 € bis zum Mindestbestellwert von 199,00 € (netto).",
+          "visible": true,
+          "width": "3.74%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "7,45 €"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "8,87 €"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "15,85 €"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "15,85 €"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "18,86 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "0,10 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "22,50 €",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "Checkout unter Mindestwert",
+    "data": {
+      "path": "/kasse/",
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "3.74",
+          "text": "199,00 €\n\nNoch 191,55 € bis zum Mindestbestellwert von 199,00 € (netto).",
+          "visible": true,
+          "width": "3.74%"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "DE Suchseite",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/search/",
+        "dom": 2139,
+        "h1": [
+          "Suchergebnis für \"Nike\" (31)"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Suchergebnisse für: Nike"
+      },
+      "list": {
+        "ids": [
+          "2350060",
+          "2348955",
+          "2348298",
+          "2330225",
+          "2330217",
+          "2330216",
+          "2330208",
+          "2330204",
+          "2330200",
+          "2330185",
+          "2330183",
+          "2330181",
+          "2330173",
+          "2330166",
+          "2326621",
+          "2326409",
+          "2326405",
+          "2326147",
+          "232323",
+          "232074",
+          "232081",
+          "232067",
+          "227616",
+          "222532"
+        ],
+        "lang": "de",
+        "n": 24,
+        "next": "https://b2b.outlet46.de/search/?query=Nike&page=2"
+      }
+    }
+  },
+  {
+    "kind": "DE direkte Suchseite 2",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/search/",
+        "dom": 1520,
+        "h1": [
+          "Suchergebnis für \"Nike\" (31)"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Suchergebnisse für: Nike"
+      },
+      "list": {
+        "ids": [
+          "218871",
+          "218679",
+          "218676",
+          "218669",
+          "218671",
+          "218663",
+          "218649"
+        ],
+        "lang": "de",
+        "n": 7
+      }
+    }
+  },
+  {
+    "kind": "Suche it",
+    "data": {
+      "hints": 25,
+      "first": {
+        "ids": [
+          "2350060",
+          "2348955",
+          "2348298",
+          "2330225",
+          "2330217",
+          "2330216",
+          "2330208",
+          "2330204",
+          "2330200",
+          "2330185",
+          "2330183",
+          "2330181",
+          "2330173",
+          "2330166",
+          "2326621",
+          "2326409",
+          "2326405",
+          "2326147",
+          "232323",
+          "232074",
+          "232081",
+          "232067",
+          "227616",
+          "222532"
+        ],
+        "lang": "it",
+        "n": 24,
+        "next": "https://b2b.outlet46.de/it/search/?query=Nike&page=2"
+      },
+      "second": {
+        "ids": [
+          "218871",
+          "218679",
+          "218676",
+          "218669",
+          "218671",
+          "218663",
+          "218649"
+        ],
+        "lang": "it",
+        "n": 7
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/it/search/",
+        "dom": 2136,
+        "h1": [
+          "Risultato della ricerca per \"Nike\" (31)"
+        ],
+        "lang": "it",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Cerca risultati per: Nike"
+      }
+    }
+  },
+  {
+    "kind": "Suche es",
+    "data": {
+      "hints": 25,
+      "first": {
+        "ids": [
+          "2350060",
+          "2348955",
+          "2348298",
+          "2330225",
+          "2330217",
+          "2330216",
+          "2330208",
+          "2330204",
+          "2330200",
+          "2330185",
+          "2330183",
+          "2330181",
+          "2330173",
+          "2330166",
+          "2326621",
+          "2326409",
+          "2326405",
+          "2326147",
+          "232323",
+          "232074",
+          "232081",
+          "232067",
+          "227616",
+          "222532"
+        ],
+        "lang": "es",
+        "n": 24,
+        "next": "https://b2b.outlet46.de/es/search/?query=Nike&page=2"
+      },
+      "second": {
+        "ids": [
+          "218871",
+          "218679",
+          "218676",
+          "218669",
+          "218671",
+          "218663",
+          "218649"
+        ],
+        "lang": "es",
+        "n": 7
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/es/search/",
+        "dom": 2136,
+        "h1": [
+          "Resultado de búsqueda para \"Nike\" (31)"
+        ],
+        "lang": "es",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Resultados de búsqueda para: Nike"
+      }
+    }
+  },
+  {
+    "kind": "Suche en",
+    "data": {
+      "hints": 25,
+      "first": {
+        "ids": [
+          "2350060",
+          "2348955",
+          "2348298",
+          "2330225",
+          "2330217",
+          "2330216",
+          "2330208",
+          "2330204",
+          "2330200",
+          "2330185",
+          "2330183",
+          "2330181",
+          "2330173",
+          "2330166",
+          "2326621",
+          "2326409",
+          "2326405",
+          "2326147",
+          "232323",
+          "232074",
+          "232081",
+          "232067",
+          "227616",
+          "222532"
+        ],
+        "lang": "en",
+        "n": 24,
+        "next": "https://b2b.outlet46.de/en/search/?query=Nike&page=2"
+      },
+      "second": {
+        "ids": [
+          "218871",
+          "218679",
+          "218676",
+          "218669",
+          "218671",
+          "218663",
+          "218649"
+        ],
+        "lang": "en",
+        "n": 7
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/en/search/",
+        "dom": 2136,
+        "h1": [
+          "Search result for \"Nike\" (31)"
+        ],
+        "lang": "en",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Search results for: Nike"
+      }
+    }
+  },
+  {
+    "kind": "Suche fr",
+    "data": {
+      "hints": 25,
+      "first": {
+        "ids": [
+          "2350060",
+          "2348955",
+          "2348298",
+          "2330225",
+          "2330217",
+          "2330216",
+          "2330208",
+          "2330204",
+          "2330200",
+          "2330185",
+          "2330183",
+          "2330181",
+          "2330173",
+          "2330166",
+          "2326621",
+          "2326409",
+          "2326405",
+          "2326147",
+          "232323",
+          "232074",
+          "232081",
+          "232067",
+          "227616",
+          "222532"
+        ],
+        "lang": "fr",
+        "n": 24,
+        "next": "https://b2b.outlet46.de/fr/search/?query=Nike&page=2"
+      },
+      "second": {
+        "ids": [
+          "218871",
+          "218679",
+          "218676",
+          "218669",
+          "218671",
+          "218663",
+          "218649"
+        ],
+        "lang": "fr",
+        "n": 7
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/fr/search/",
+        "dom": 2136,
+        "h1": [
+          "Résultat de la recherche pour \"Nike\" (31)"
+        ],
+        "lang": "fr",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Résultats de recherche pour: Nike"
+      }
+    }
+  },
+  {
+    "kind": "Kategorie Inventar",
+    "data": {
+      "fileUrls": [
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+      ],
+      "apiPaths": [
+        "/rest/guardiansbasicb2b/wishlist/basket/"
+      ],
+      "byKind": {
+        "font": 3,
+        "image": 22,
+        "other": 8,
+        "pdf": 0,
+        "script": 12,
+        "stylesheet": 2,
+        "video": 0
+      }
+    }
+  },
+  {
+    "kind": "Kontoübergang",
+    "data": {
+      "testAccountInitialCount": 0,
+      "retainedOwnColorAfterLogout": true,
+      "guestReloadRemovedColorAbsent": true,
+      "guestReloadNewCushionPresent": true,
+      "afterLoginRemovedColorAbsent": true,
+      "afterLoginNewCushionPresent": true,
+      "authenticatedStateVerified": true
+    }
+  },
+  {
+    "kind": "Seitenprofil Warenkorb",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/warenkorb/",
+        "desc": 55,
+        "dom": 2454,
+        "h1": [
+          "WARENKORB"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Warenkorb im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      },
+      "layout": {
+        "images": 27,
+        "lazy": 0,
+        "nodes": 2454,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [
+          "/rest/guardiansbasicb2b/wishlist/session"
+        ],
+        "byKind": {
+          "font": 4,
+          "image": 14,
+          "other": 8,
+          "pdf": 0,
+          "script": 20,
+          "stylesheet": 4,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [
+          {
+            "consent": null,
+            "external": false
+          },
+          {
+            "consent": null,
+            "external": false
+          },
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "dataLayer": [
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Seitenprofil Marken A-Z",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/marken-online-outlet/",
+        "desc": 187,
+        "dom": 3274,
+        "h1": [
+          "Alle Marken bei Outlet46.de - Top reduziert!"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Marken im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      },
+      "layout": {
+        "images": 346,
+        "lazy": 0,
+        "nodes": 3274,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 7,
+          "other": 2,
+          "pdf": 0,
+          "script": 11,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Seitenprofil Marke NIKE",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/marken-online-outlet/nike-im-outlet/",
+        "desc": 183,
+        "dom": 1608,
+        "h1": [
+          "NIKE (8)"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "NIKE im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      },
+      "layout": {
+        "images": 34,
+        "lazy": 4,
+        "nodes": 1608,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 10,
+          "other": 1,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Quickview Suchkarte Nike",
+    "data": {
+      "rows": [
+        {
+          "disabled": false,
+          "id": "1441152",
+          "max": "27",
+          "name": "Menge XS / Blau",
+          "price": "7,50 €"
+        },
+        {
+          "disabled": false,
+          "id": "1441157",
+          "max": "68",
+          "name": "Menge XS / Schwarz",
+          "price": "7,50 €"
+        },
+        {
+          "disabled": false,
+          "id": "1441155",
+          "max": "9",
+          "name": "Menge S / Schwarz",
+          "price": "7,50 €"
+        }
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/search/",
+        "dom": 2511,
+        "h1": [
+          "Suchergebnis für \"Nike\" (31)",
+          "NIKE Jordan Jersey 23 Damen Basketball-Shirt mit Mesh-Gewebe Tank-Top Sport-Shirt FN6687 in Blau oder Schwarz"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Suchergebnisse für: Nike"
+      }
+    }
+  },
+  {
+    "kind": "Seitenprofil Quickview Suche mit Matrix",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/search/",
+        "dom": 2511,
+        "h1": [
+          "Suchergebnis für \"Nike\" (31)",
+          "NIKE Jordan Jersey 23 Damen Basketball-Shirt mit Mesh-Gewebe Tank-Top Sport-Shirt FN6687 in Blau oder Schwarz"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Suchergebnisse für: Nike"
+      },
+      "layout": {
+        "images": 83,
+        "lazy": 11,
+        "nodes": 2511,
+        "scrollWidth": 1382,
+        "w": 1382
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/matrix.min.js?v=13"
+        ],
+        "apiPaths": [
+          "/rest/guardiansbasicb2b/wishlist/basket/",
+          "/rest/io/variations/batch"
+        ],
+        "byKind": {
+          "font": 3,
+          "image": 24,
+          "other": 11,
+          "pdf": 0,
+          "script": 14,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Kaufeinstieg Suche",
+    "data": {
+      "source": "/search/",
+      "variation": {
+        "id": "1441155",
+        "label": "Menge S / Schwarz",
+        "max": "9"
+      },
+      "header": "6\n17,79€",
+      "toast": [],
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "7.51",
+            "text": "199,00 €\n\nNoch 184,05 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "7.51%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "7,50 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "14,95 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "17,79 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "23,35 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "23,35 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "27,78 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,12 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "54,99 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "0,22 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "69,99 €",
+            true
+          ]
+        ]
+      },
+      "resourcePaths": [
+        "/rest/guardiansbasicb2b/wishlist/session"
+      ]
+    }
+  },
+  {
+    "kind": "Seitenprofil Produktdetail mit Matrix",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/nike-jordan-jersey-23-damen-basketball-shirt-mit-mesh-gewebe-tank-top-sport-shirt-fn6687-in-blau-oder-schwarz/a-2348298/",
+        "desc": 138,
+        "dom": 1674,
+        "h1": [
+          "NIKE Jordan Jersey 23 Damen Basketball-Shirt mit Mesh-Gewebe Tank-Top Sport-Shirt FN6687 in Blau oder Schwarz"
+        ],
+        "lang": "de",
+        "ld": 2,
+        "robots": "INDEX,FOLLOW",
+        "title": "NIKE Jordan Jersey 23 Damen Basketball-Shirt mit Mesh-Gewebe Tank-Top Sport-Shirt FN6687 in Blau oder Schwarz"
+      },
+      "layout": {
+        "images": 38,
+        "lazy": 3,
+        "nodes": 1674,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/item.min.js?v=29",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [
+          "/rest/io/variations/batch",
+          "/rest/guardiansbasicb2b/wishlist/basket/"
+        ],
+        "byKind": {
+          "font": 3,
+          "image": 14,
+          "other": 7,
+          "pdf": 0,
+          "script": 12,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": null,
+            "external": false
+          },
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Kaufeinstieg PDP-Empfehlung",
+    "data": {
+      "source": "/nike-jordan-jersey-23-damen-basketball-shirt-mit-mesh-gewebe-tank-top-sport-shirt-fn6687-in-blau-oder-schwarz/a-2348298/",
+      "variation": {
+        "id": "1378097",
+        "label": "Menge XS",
+        "max": "191"
+      },
+      "header": "6\n13,03€",
+      "toast": [],
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "5.50",
+            "text": "199,00 €\n\nNoch 188,05 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "5.5%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "3,50 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "10,95 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "13,03 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "19,35 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "19,35 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "23,02 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,16 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "80,00 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "0,26 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "99,00 €",
+            true
+          ]
+        ]
+      },
+      "resourcePaths": [
+        "/rest/guardiansbasicb2b/wishlist/session"
+      ]
+    }
+  },
+  {
+    "kind": "Seitenprofil Startseite",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/",
+        "desc": 208,
+        "dom": 3337,
+        "h1": [
+          "Outlet46 ist eines der führenden Online Outlets in Deutschland! Wir wollen euch an dem Erfolg teilhaben lassen."
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Mode-Grosshandel & B2B Outlet-Shopping für Fashion, Mode & Schuhe | B2B.Outlet46"
+      },
+      "layout": {
+        "images": 150,
+        "lazy": 0,
+        "nodes": 3337,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 4,
+          "other": 2,
+          "pdf": 0,
+          "script": 12,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": null,
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Startseite vor Kauf",
+    "data": {
+      "profile": [
+        "Startseite",
+        3337,
+        {
+          "font": 3,
+          "image": 4,
+          "other": 2,
+          "pdf": 0,
+          "script": 12,
+          "stylesheet": 2,
+          "video": 0
+        },
+        []
+      ],
+      "selected": [
+        "Wasserdichte LICHTMOMENTE LED-Draht Lichterkette mit Timerfunktion 2,2 Meter 20 LEDs warmweiße Mikro-LED-Lämpchen 9845248 Silber",
+        "12 Stück VARTA Longlife Power AA Batterien Mignon LR6 Alkaline 1,5 V Made in Germany **B-Ware – geprüft** Blau/Gelb"
+      ]
+    }
+  },
+  {
+    "kind": "Kaufeinstieg Startseiten-LiveShopping",
+    "data": {
+      "source": "/",
+      "variation": {
+        "id": "1443440",
+        "label": "Menge ",
+        "max": "200"
+      },
+      "header": "6\n9,37€",
+      "toast": [],
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "3.95",
+            "text": "199,00 €\n\nNoch 191,13 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "3.95%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "0,42 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "7,87 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "9,37 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "16,27 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "16,27 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "19,36 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,09 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "5,98 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "0,19 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "28,06 €",
+            true
+          ]
+        ]
+      },
+      "resourcePaths": [
+        "/rest/guardiansbasicb2b/wishlist/session"
+      ]
+    }
+  },
+  {
+    "kind": "Kaufeinstieg Startseiten-Produktliste",
+    "data": {
+      "source": "/",
+      "variation": {
+        "id": "1454714",
+        "label": "Menge ",
+        "max": "200"
+      },
+      "header": "6\n10,65€",
+      "toast": [],
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "4.50",
+            "text": "199,00 €\n\nNoch 190,05 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "4.5%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "1,50 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "8,95 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "10,65 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "17,35 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "17,35 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "20,64 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,29 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "8,99 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "0,39 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "29,99 €",
+            true
+          ]
+        ]
+      },
+      "resourcePaths": [
+        "/rest/guardiansbasicb2b/wishlist/session"
+      ]
+    }
+  },
+  {
+    "kind": "Facetten beobachtete Ressourcendifferenz",
+    "data": {
+      "first": [
+        "/instantbuy/svg/transparent_square.svg"
+      ],
+      "repeat": [
+        "/rest/guardiansbasicb2b/wishlist/basket/",
+        "/xoplatform/logger/api/logger"
+      ]
+    }
+  },
+  {
+    "kind": "Seitenprofil Kategorie Mehrfachfilter",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/alle-artikel/",
+        "desc": 170,
+        "dom": 1679,
+        "h1": [
+          "ALLE ARTIKEL"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de"
+      },
+      "layout": {
+        "images": 42,
+        "lazy": 4,
+        "nodes": 1679,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 11,
+          "other": 2,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": "tracking.googleAnalytics",
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Infinite Scroll",
+    "data": {
+      "initial": {
+        "ids": [
+          "2351891",
+          "2351893",
+          "2351889",
+          "2351879",
+          "2351878",
+          "2351875",
+          "2351868",
+          "2351867",
+          "2351865",
+          "2351861",
+          "2351858",
+          "2351851"
+        ],
+        "lang": "de",
+        "n": 12,
+        "next": "https://b2b.outlet46.de/alle-artikel/?page=2"
+      },
+      "appended": {
+        "ids": [
+          "2351891",
+          "2351893",
+          "2351889",
+          "2351879",
+          "2351878",
+          "2351875",
+          "2351868",
+          "2351867",
+          "2351865",
+          "2351861",
+          "2351858",
+          "2351851",
+          "2351844",
+          "2351839",
+          "2351842",
+          "2351838",
+          "2351841",
+          "2351840",
+          "2351837",
+          "2351835",
+          "2351833",
+          "2351832",
+          "2351825",
+          "2351823"
+        ],
+        "lang": "de",
+        "n": 24,
+        "next": "https://b2b.outlet46.de/alle-artikel/?page=2"
+      },
+      "unique": 24
+    }
+  },
+  {
+    "kind": "Kaufeinstieg nachgeladene Kategorie",
+    "data": {
+      "source": "/alle-artikel/",
+      "variation": {
+        "id": "1454733",
+        "label": "Menge ",
+        "max": "10"
+      },
+      "header": "6\n17,78€",
+      "toast": [],
+      "cart": {
+        "live": [],
+        "meter": [
+          {
+            "limit": "199",
+            "progress": "7.51",
+            "text": "199,00 €\n\nNoch 184,05 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "visible": true,
+            "width": "7.51%"
+          }
+        ],
+        "rows": [
+          [
+            "5",
+            "7,45 €"
+          ],
+          [
+            "1",
+            "7,50 €"
+          ]
+        ],
+        "totals": [
+          [
+            "Warenwert (Netto)",
+            "14,95 €"
+          ],
+          [
+            "Warenwert (Brutto)",
+            "17,78 €"
+          ],
+          [
+            "Zwischensumme (Netto)",
+            "23,34 €"
+          ],
+          [
+            "Gesamtsumme (Netto)",
+            "23,34 €"
+          ],
+          [
+            "Gesamtsumme (Brutto)",
+            "27,77 €"
+          ]
+        ],
+        "weight": [
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 0,10 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "29,95 €",
+            true
+          ],
+          [
+            "o46-weight-line small text-muted",
+            "Gewicht: 1,00 kg",
+            true
+          ],
+          [
+            "o46-rrp-line",
+            "39,99 €",
+            true
+          ],
+          [
+            "o46-total-weight__amount",
+            "1,10 kg",
+            true
+          ],
+          [
+            "you-save-total",
+            "54,99 €",
+            true
+          ]
+        ]
+      },
+      "resourcePaths": [
+        "/rest/guardiansbasicb2b/wishlist/session"
+      ]
+    }
+  },
+  {
+    "kind": "DE Preisfilter alleine",
+    "data": {
+      "range": [
+        3,
+        20
+      ],
+      "action": "Anwenden",
+      "result": [
+        [
+          true,
+          "btn btn-primary btn-big mt-2 filter-no-desktop btnfilter-mobile-top",
+          "– Produkte anzeigen"
+        ],
+        [
+          true,
+          "btn btn-primary btn-big d-lg-none btnfilter-mobile btnfilter-mobile-bottom",
+          "– Produkte anzeigen"
+        ],
+        [
+          true,
+          "btn btn-primary btn-big mt-2 btnfilter-desktop",
+          "– Produkte anzeigen"
+        ]
+      ],
+      "path": "/alle-artikel/",
+      "resources": [
+        "/rest/guardiansbasicb2b/wishlist/basket/",
+        "/rest/io/facet/"
+      ]
+    }
+  },
+  {
+    "kind": "Seitenprofil Herren",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/herren/",
+        "desc": 187,
+        "dom": 1683,
+        "h1": [
+          "HERREN"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Herren im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      },
+      "layout": {
+        "images": 42,
+        "lazy": 4,
+        "nodes": 1683,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 11,
+          "other": 2,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": "tracking.googleAnalytics",
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Startseite",
+    "data": {
+      "domReadyIncludingExtensionMs": 4761,
+      "body": {
+        "decoded": 4,
+        "dom": 3336,
+        "imgs": 150,
+        "renderedChars": 504659
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 4,
+          "other": 1,
+          "pdf": 0,
+          "script": 11,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/",
+        "desc": 208,
+        "dom": 3336,
+        "h1": [
+          "Outlet46 ist eines der führenden Online Outlets in Deutschland! Wir wollen euch an dem Erfolg teilhaben lassen."
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Mode-Grosshandel & B2B Outlet-Shopping für Fashion, Mode & Schuhe | B2B.Outlet46"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Kategorie",
+    "data": {
+      "domReadyIncludingExtensionMs": 2037,
+      "body": {
+        "decoded": 11,
+        "dom": 1669,
+        "imgs": 42,
+        "renderedChars": 295363
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 11,
+          "other": 1,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/alle-artikel/",
+        "desc": 170,
+        "dom": 1669,
+        "h1": [
+          "ALLE ARTIKEL"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Gefiltert",
+    "data": {
+      "domReadyIncludingExtensionMs": 1883,
+      "body": {
+        "decoded": 11,
+        "dom": 1679,
+        "imgs": 42,
+        "renderedChars": 293227
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 11,
+          "other": 2,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/alle-artikel/",
+        "desc": 170,
+        "dom": 1679,
+        "h1": [
+          "ALLE ARTIKEL"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Suche",
+    "data": {
+      "domReadyIncludingExtensionMs": 2304,
+      "body": {
+        "decoded": 11,
+        "dom": 2139,
+        "imgs": 66,
+        "renderedChars": 335451
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 10,
+          "other": 2,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/search/",
+        "dom": 2139,
+        "h1": [
+          "Suchergebnis für \"Nike\" (31)"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Suchergebnisse für: Nike"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt PDP",
+    "data": {
+      "domReadyIncludingExtensionMs": 3246,
+      "body": {
+        "decoded": 15,
+        "dom": 1674,
+        "imgs": 38,
+        "renderedChars": 306159
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/item.min.js?v=29",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1"
+        ],
+        "apiPaths": [
+          "/rest/io/variations/batch",
+          "/rest/guardiansbasicb2b/wishlist/basket/"
+        ],
+        "byKind": {
+          "font": 3,
+          "image": 14,
+          "other": 6,
+          "pdf": 0,
+          "script": 12,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/nike-jordan-jersey-23-damen-basketball-shirt-mit-mesh-gewebe-tank-top-sport-shirt-fn6687-in-blau-oder-schwarz/a-2348298/",
+        "desc": 138,
+        "dom": 1674,
+        "h1": [
+          "NIKE Jordan Jersey 23 Damen Basketball-Shirt mit Mesh-Gewebe Tank-Top Sport-Shirt FN6687 in Blau oder Schwarz"
+        ],
+        "lang": "de",
+        "ld": 2,
+        "robots": "INDEX,FOLLOW",
+        "title": "NIKE Jordan Jersey 23 Damen Basketball-Shirt mit Mesh-Gewebe Tank-Top Sport-Shirt FN6687 in Blau oder Schwarz"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Marke",
+    "data": {
+      "domReadyIncludingExtensionMs": 1973,
+      "body": {
+        "decoded": 51,
+        "dom": 3274,
+        "imgs": 346,
+        "renderedChars": 546679
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 7,
+          "other": 2,
+          "pdf": 0,
+          "script": 11,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/marken-online-outlet/",
+        "desc": 187,
+        "dom": 3274,
+        "h1": [
+          "Alle Marken bei Outlet46.de - Top reduziert!"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Marken im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Merkliste",
+    "data": {
+      "domReadyIncludingExtensionMs": 1592,
+      "body": {
+        "decoded": 3,
+        "dom": 1956,
+        "imgs": 18,
+        "renderedChars": 419335
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 4,
+          "image": 3,
+          "other": 1,
+          "pdf": 0,
+          "script": 13,
+          "stylesheet": 3,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/merkliste/",
+        "desc": 193,
+        "dom": 1956,
+        "h1": [
+          "MERKLISTE",
+          "Merkliste"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Merkliste im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Warenkorb",
+    "data": {
+      "domReadyIncludingExtensionMs": 3050,
+      "body": {
+        "decoded": 12,
+        "dom": 2454,
+        "imgs": 27,
+        "renderedChars": 506541
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [
+          "/rest/guardiansbasicb2b/wishlist/session"
+        ],
+        "byKind": {
+          "font": 4,
+          "image": 14,
+          "other": 5,
+          "pdf": 0,
+          "script": 20,
+          "stylesheet": 4,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/warenkorb/",
+        "desc": 55,
+        "dom": 2454,
+        "h1": [
+          "WARENKORB"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Warenkorb im Outlet46 B2B Shop kaufen | B2B.Outlet46.de"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Kasse",
+    "data": {
+      "domReadyIncludingExtensionMs": 3271,
+      "body": {
+        "decoded": 12,
+        "dom": 3152,
+        "imgs": 27,
+        "renderedChars": 720595
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8"
+        ],
+        "apiPaths": [
+          "/rest/dhl-shipping/plugin/shipping-profiles-services",
+          "/rest/guardiansbasicb2b/wishlist/session"
+        ],
+        "byKind": {
+          "font": 4,
+          "image": 15,
+          "other": 7,
+          "pdf": 0,
+          "script": 25,
+          "stylesheet": 5,
+          "video": 0
+        }
+      },
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/kasse/",
+        "desc": 69,
+        "dom": 3152,
+        "h1": [],
+        "lang": "de",
+        "ld": 1,
+        "robots": "NOINDEX,FOLLOW",
+        "title": "Der Kassenbereich von B2B.Outlet46.de | Hier sind deine Daten sicher!"
+      }
+    }
+  },
+  {
+    "kind": "Messfahrt Quickview und Matrix",
+    "data": {
+      "dialogMs": 1622,
+      "readyIncludingMatrixMs": 3808,
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/matrix.min.js?v=13"
+        ],
+        "apiPaths": [
+          "/rest/guardiansbasicb2b/wishlist/basket/",
+          "/rest/io/variations/batch"
+        ],
+        "byKind": {
+          "font": 3,
+          "image": 28,
+          "other": 10,
+          "pdf": 0,
+          "script": 14,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "dom": {
+        "images": 68,
+        "lazy": 10,
+        "nodes": 2154,
+        "scrollWidth": 1382,
+        "w": 1382
+      }
+    }
+  },
+  {
+    "kind": "Preisfilter Wiederholung",
+    "data": {
+      "afterRetry": {
+        "apply": [],
+        "retry": [
+          {
+            "hidden": false,
+            "label": "Erneut versuchen"
+          }
+        ],
+        "status": [
+          "Filter konnten nicht aktualisiert werden. Bitte erneut versuchen."
+        ]
+      },
+      "url": ""
+    }
+  },
+  {
+    "kind": "PDP Bestandsabgleich vor Schreiben",
+    "data": {
+      "selected2": {
+        "disabled": false,
+        "max": "2",
+        "notice": [
+          "2",
+          "117,65 €",
+          "7630221840838",
+          "235,29 €",
+          "Gesamt Stückzahl 2",
+          "Summe 235,29 €",
+          "In den Warenkorb"
+        ],
+        "row": "2\n117,65 €\n7630221840838\n235,29 €",
+        "value": "2"
+      },
+      "notice": [
+        "Summe",
+        "Menge",
+        "2",
+        "117,65 €",
+        "7630221840838",
+        "0,00 €",
+        "Gesamt Stückzahl 0",
+        "Summe 0,00 €",
+        "In den Warenkorb"
+      ],
+      "current": {
+        "disabled": false,
+        "max": "2",
+        "notice": [
+          "2",
+          "117,65 €",
+          "7630221840838",
+          "0,00 €",
+          "Gesamt Stückzahl 0",
+          "Summe 0,00 €",
+          "In den Warenkorb"
+        ],
+        "row": "2\n117,65 €\n7630221840838\n0,00 €",
+        "value": "0"
+      }
+    }
+  },
+  {
+    "kind": "Nach Versuch mehr als verfügbar",
+    "data": {
+      "live": [],
+      "meter": [
+        {
+          "limit": "199",
+          "progress": "100.00",
+          "text": "199,00 €\n\nMindestbestellwert erreicht.",
+          "visible": true,
+          "width": "100%"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "7,45 €"
+        ],
+        [
+          "2",
+          "235,30 €"
+        ]
+      ],
+      "totals": [
+        [
+          "Warenwert (Netto)",
+          "242,74 €"
+        ],
+        [
+          "Warenwert (Brutto)",
+          "288,87 €"
+        ],
+        [
+          "Zwischensumme (Netto)",
+          "251,14 €"
+        ],
+        [
+          "Gesamtsumme (Netto)",
+          "251,14 €"
+        ],
+        [
+          "Gesamtsumme (Brutto)",
+          "298,86 €"
+        ]
+      ],
+      "weight": [
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 0,10 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "29,95 €",
+          true
+        ],
+        [
+          "o46-weight-line small text-muted",
+          "Gewicht: 2,002 kg",
+          true
+        ],
+        [
+          "o46-rrp-line",
+          "1.259,90 €",
+          true
+        ],
+        [
+          "o46-total-weight__amount",
+          "2,102 kg",
+          true
+        ],
+        [
+          "you-save-total",
+          "1.047,10 €",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "PDP- und Sammelentfernung",
+    "data": {
+      "bothColorsBefore": 2,
+      "afterPdpColorRemoval": [
+        "Dunkellila/Rosa"
+      ],
+      "beforeAggregate": 2,
+      "afterAggregate": 0,
+      "withoutDialog": true
+    }
+  },
+  {
+    "kind": "PDP Produkt-ID-Push",
+    "data": {
+      "ids": [
+        "2351891"
+      ]
+    }
+  },
+  {
+    "kind": "ShopBuilder Warenkorbkarten konkret",
+    "data": {
+      "cards": [
+        {
+          "code": "widget widget-code widget-none",
+          "col": "col col-6 col-sm-6 col-md-3 col-lg-3 col-xl-3",
+          "grid": false,
+          "id": "2351189",
+          "img": "kein loading-Attribut"
+        },
+        {
+          "code": "widget widget-code widget-none",
+          "col": "col col-6 col-sm-6 col-md-3 col-lg-3 col-xl-3",
+          "grid": false,
+          "id": "2350137",
+          "img": "kein loading-Attribut"
+        },
+        {
+          "code": "widget widget-code widget-none",
+          "col": "col col-6 col-sm-6 col-md-3 col-lg-3 col-xl-3",
+          "grid": false,
+          "id": "2350090",
+          "img": "kein loading-Attribut"
+        },
+        {
+          "code": "widget widget-code widget-none",
+          "col": "col col-6 col-sm-6 col-md-3 col-lg-3 col-xl-3",
+          "grid": false,
+          "id": "2351260",
+          "img": "kein loading-Attribut"
+        }
+      ],
+      "tracking": {
+        "basketPush": 0,
+        "consents": [],
+        "itemPush": 0
+      }
+    }
+  },
+  {
+    "kind": "Stichprobe Preisstaffel",
+    "data": [
+      {
+        "article": "2348468",
+        "block": 0,
+        "visibleTiers": [],
+        "rows": 1
+      },
+      {
+        "article": "2351693",
+        "block": 0,
+        "visibleTiers": [],
+        "rows": 1
+      },
+      {
+        "article": "2330429",
+        "block": 0,
+        "visibleTiers": [],
+        "rows": 1
+      }
+    ]
+  },
+  {
+    "kind": "Kontakt-Bubble Bedienung",
+    "data": {
+      "openExpanded": true,
+      "visiblePanel": "o46-b2b-contact-panel",
+      "closeExpanded": "false"
+    }
+  },
+  {
+    "kind": "Paginierung und Sprache",
+    "data": {
+      "userSelected": "it",
+      "pageTwo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/alle-artikel/?page=2",
+        "desc": 180,
+        "dom": 1677,
+        "h1": [
+          "ALLE ARTIKEL"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de – Seite 2"
+      },
+      "historyBack": {
+        "ids": [
+          "2351891",
+          "2351893",
+          "2351889",
+          "2351879",
+          "2351878",
+          "2351875",
+          "2351868",
+          "2351867",
+          "2351865",
+          "2351861",
+          "2351858",
+          "2351851"
+        ],
+        "lang": "de",
+        "n": 12,
+        "next": "https://b2b.outlet46.de/alle-artikel/?page=2"
+      }
+    }
+  },
+  {
+    "kind": "Newsletter Startseite",
+    "data": {
+      "widgets": [
+        [
+          "o46-b2b-newsletter",
+          "o46-b2b-newsletter",
+          false
+        ],
+        [
+          "o46-b2b-newsletter-title",
+          "",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "Startseite geladene Assetversionen",
+    "data": {
+      "fileUrls": [
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+      ],
+      "apiPaths": [
+        "/rest/guardiansbasicb2b/wishlist/basket/"
+      ],
+      "byKind": {
+        "font": 3,
+        "image": 27,
+        "other": 9,
+        "pdf": 0,
+        "script": 13,
+        "stylesheet": 2,
+        "video": 0
+      }
+    }
+  },
+  {
+    "kind": "Aufgeräumter Kontostand und Gastwarenkorb",
+    "data": {
+      "initialGuestCart": {
+        "item": 2351889,
+        "qty": 5,
+        "net": "7,45 EUR"
+      },
+      "actualGuest": {
+        "empty": false,
+        "lines": [
+          [
+            "2351889",
+            "5",
+            "7,45 €"
+          ]
+        ]
+      },
+      "accountWishAfter": 0,
+      "guestWishAfter": 0,
+      "trackedTestTabs": 0
+    }
+  },
+  {
+    "kind": "Ausgeliefertes Widget Inline-Skript",
+    "data": [
+      {
+        "cacheUse": false,
+        "fetchCall": false,
+        "fixedNetLimit": true,
+        "readsConfirmedNet": true,
+        "timer": false,
+        "xhrCall": false
+      }
+    ]
+  },
+  {
+    "kind": "Seitenprofil Kategorie Abschluss",
+    "data": {
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/alle-artikel/",
+        "desc": 170,
+        "dom": 1669,
+        "h1": [
+          "ALLE ARTIKEL"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de"
+      },
+      "layout": {
+        "images": 42,
+        "lazy": 4,
+        "nodes": 1669,
+        "scrollWidth": 1369,
+        "w": 1369
+      },
+      "inventory": {
+        "fileUrls": [
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45"
+        ],
+        "apiPaths": [],
+        "byKind": {
+          "font": 3,
+          "image": 11,
+          "other": 2,
+          "pdf": 0,
+          "script": 10,
+          "stylesheet": 2,
+          "video": 0
+        }
+      },
+      "markers": {
+        "Adtraction": [],
+        "GoogleAds": [],
+        "Newsletter2Go": [],
+        "Salenti": [],
+        "basketEvent": [],
+        "dataLayer": [
+          {
+            "consent": "tracking.googleAnalytics",
+            "external": false
+          }
+        ],
+        "idealo": [],
+        "productId": []
+      }
+    }
+  },
+  {
+    "kind": "Konsole Abschlussfenster",
+    "data": {
+      "limit": 120,
+      "gruppen": {
+        "warn Sonstige": 27
+      }
+    }
+  },
+  {
+    "kind": "Endzustand Tab",
+    "data": {
+      "path": "/alle-artikel/",
+      "header": "  - link \"5  8,87 €\":",
+      "preview": "  - option \"Outlet46de - B2B_dev\" [selected]"
+    }
+  },
+  {
+    "kind": "PDP Schuhe viele Größen",
+    "data": {
+      "rows": [
+        [
+          "1450795",
+          "Menge 27.5",
+          "47",
+          false
+        ],
+        [
+          "1450794",
+          "Menge 29",
+          "54",
+          false
+        ],
+        [
+          "1450788",
+          "Menge 30",
+          "47",
+          false
+        ],
+        [
+          "1450789",
+          "Menge 31",
+          "53",
+          false
+        ],
+        [
+          "1450792",
+          "Menge 32 1/2",
+          "35",
+          false
+        ],
+        [
+          "1450790",
+          "Menge 34",
+          "41",
+          false
+        ],
+        [
+          "1450791",
+          "Menge 35",
+          "48",
+          false
+        ],
+        [
+          "1449124",
+          "Menge 35 1/2",
+          "58",
+          false
+        ],
+        [
+          "1449108",
+          "Menge 36",
+          "34",
+          false
+        ],
+        [
+          "1450793",
+          "Menge 37 1/2",
+          "20",
+          false
+        ],
+        [
+          "1449110",
+          "Menge 38",
+          "24",
+          false
+        ],
+        [
+          "1449125",
+          "Menge 38 1/2",
+          "16",
+          false
+        ]
+      ],
+      "seo": {
+        "alts": [
+          "de",
+          "en",
+          "fr",
+          "it",
+          "es"
+        ],
+        "canonical": "https://b2b.outlet46.de/etnies-cinch-smu-unisex-sneaker-skater-schuhe-mit-spinnen-print-430700000-4199-weiss/schwarz/a-2350549/",
+        "desc": 141,
+        "dom": 1624,
+        "h1": [
+          "etnies Cinch SMU Kinder & Damen Sneaker Skater-Schuhe mit Spinnen-Print 430700000-4199 Weiß/Schwarz"
+        ],
+        "lang": "de",
+        "ld": 1,
+        "robots": "INDEX,FOLLOW",
+        "title": "etnies Cinch SMU Kinder & Damen Sneaker Skater-Schuhe mit Spinnen-Print 430700000-4199 Weiß/Schwarz"
+      },
+      "tiers": {
+        "block": 0,
+        "visibleTiers": []
+      }
+    }
+  },
+  {
+    "kind": "Angebotsraster Desktop-Mobil",
+    "data": {
+      "desktop": [
+        {
+          "w": 312,
+          "x": 15,
+          "y": -24
+        },
+        {
+          "w": 312,
+          "x": 357,
+          "y": -24
+        },
+        {
+          "w": 312,
+          "x": 700,
+          "y": -24
+        },
+        {
+          "w": 312,
+          "x": 1042,
+          "y": -24
+        }
+      ],
+      "mobile": [
+        {
+          "w": 185,
+          "x": 5,
+          "y": 96
+        },
+        {
+          "w": 185,
+          "x": 200,
+          "y": 96
+        },
+        {
+          "w": 185,
+          "x": 5,
+          "y": 556
+        },
+        {
+          "w": 185,
+          "x": 200,
+          "y": 556
+        }
+      ],
+      "device": {
+        "images": 27,
+        "lazy": 0,
+        "nodes": 2454,
+        "scrollWidth": 391,
+        "w": 391
+      }
+    }
+  },
+  {
+    "kind": "Warenkorb Genaue Tracking-Signatur",
+    "data": {
+      "wkbidlistcomma": []
+    }
+  },
+  {
+    "kind": "Merklistenseite Assetpfade",
+    "data": {
+      "fileUrls": [
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=3",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=45",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=2",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=55",
+        "https://s3-eu-central-1.amazonaws.com/plentymarkets-public-92/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8"
+      ],
+      "apiPaths": [
+        "/rest/guardiansbasicb2b/wishlist/session",
+        "/rest/guardiansbasicb2b/wishlist/items/"
+      ],
+      "byKind": {
+        "font": 4,
+        "image": 9,
+        "other": 5,
+        "pdf": 0,
+        "script": 17,
+        "stylesheet": 3,
+        "video": 0
+      }
+    }
+  }
+]

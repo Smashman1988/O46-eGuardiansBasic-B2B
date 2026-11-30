@@ -1,4 +1,17 @@
-# B2B-Transferliste · Warenkorb-LiveShopping
+# B2B-Transferliste
+
+## Native B2B-Abnahme vom 30. November 2026
+
+Der geöffnete Händler-Shop lieferte **Pluginset 427 „Outlet46de - B2B_dev“ im Vorschaumodus**. Vergleichsstand ist B2B `5641815`. Der Ausgangsimport, der aktuelle Main-Vergleich und die unterschiedlichen Nachweisgrenzen sind im [Prüfbericht](native-abnahme-427/Pruefbericht.md) festgehalten. [Messwerte](native-abnahme-427/Messungen.json) · [Screenshots](native-abnahme-427/Bilduebersicht.jpg)
+
+| Transferbereich | Nachweis in B2B 427 | Offener Punkt |
+|---|---|---|
+| Händler-Matrix, B01–B03 | Variante 1449777 lieferte 117.64705882353 EUR netto, Bestand zwei und genau eine Stufe. Die gespeicherte Zeile mit zwei Stück zeigte 235,30 EUR. | Lokal berücksichtigen PDP und Quickview den bestätigten Korb bereits bei der Auswahl und verwenden bei IO-Nettopreisen dessen Stückrundung. Native Abnahme der Korrektur, echter Staffelwechsel und zweite Händlerpreisgruppe offen. |
+| Kauf, Header und Checkout-Widgets, u. a. T02 und T38 | Kategorie, Startseitenlisten, Suche, PDP, Empfehlung, Merkliste und angehängte Karten führten zu bestätigten Warenkorbpositionen. Die EUR-Anzeige nutzt den festen Nettogrenzwert 199 mit `itemSumNet`. Bei 7,45 EUR fehlen 191,55 EUR. Bei 242,74 EUR zeigt auch die Kasse in allen fünf Sprachen Erfolg. Menge, Gewichte, Ersparnis und Header aktualisierten sich. In CHF blieb der EUR-Meter verborgen. | Exakte Centgrenzen, ungültige Gewichte und Bundle-Sonderfälle lokal. Endgültige Bestellvalidierung ohne Bestellabschluss offen. |
+| Startseiten- und Warenkorb-LiveShopping | Nach der ShopBuilder-Umstellung auf 427 ein gemeinsames Grid für die IDs 7–10. Vier Karten am Desktop, zwei je Mobilreihe. Merken, Entfernen, Quickview, Matrixkauf und alle fünf Warenkorbanzeigen bestätigt. | Alle vier Angebote waren aktiv. Die Zentrierung bei weniger Angeboten ist lokal geprüft. |
+| Gast- und Kontomerkliste | Farbpicker, Kauf, Reload, Zweitab-Abgleich, direktes Entfernen einer Farbe und Sammelentfernung beider Farben bestätigt. Nach Logout und Wiederanmeldung blieben die Gastlöschung und der neue Gastartikel korrekt zugeordnet. | Ein Testkonto. Konto- und Cachetrennung gegenüber einem zweiten Konto offen. Die doppelte H1 aus Kategorie und ShopBuilder ist lokal im Kategorie-Template korrigiert. |
+| Facetten, Suche, Navigation, u. a. T04, T14, T34 und T37 | Erste Größenöffnung erzeugte 198 zusätzliche Checkboxen, Wiederöffnung keine weiteren. Preisbereich 3–20 EUR lieferte 1.131 Treffer. Der Client verwarf die Intervall-ID `price` bei der Checkbox-Prüfung. | Lokaler Fix in Facetten v3, mit einseitigen Grenzen, Bereich, weiteren Facetten, fünf Sprachen und 13 Währungskontexten geprüft. Native Wiederholung nach Auslieferung offen. |
+| SEO, Tracking, Assets und Cache, u. a. T03, T05, T06, T09, T15, T21 und K01 | Metadaten und Product/Offer im Browser-DOM geprüft. Produkt-ID-Push auf der PDP bestätigt. Alle drei Manifest-CSS-Dateien stimmen bytegenau. Acht weitere JS-Pfade hatten die erwartete Version. | JS-Hashes, öffentliche ShopBooster-Antworten, externe Trackingaktivierung und Servermesswerte offen. Die Vorschau liefert dafür keinen öffentlichen Betriebsnachweis. |
 
 ## Entscheidung vom 30. November 2026
 

@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+- Der Preisfilter akzeptiert die von IO gelieferten einseitigen und beidseitigen Preisintervalle. Die Prüfung der Checkbox-Trefferzahlen und das verzögerte Erzeugen der Optionen bleiben erhalten.
+- PDP und Quickview zeigen die zusätzlich bestellbare Menge je Variante unter Berücksichtigung des bestätigten Warenkorbs und des Variantenmaximums. Bei expliziten IO-Nettopreisen verwendet die Matrix für die Positionsanzeige dieselbe Stückrundung wie der Warenkorb.
+- Auf der verknüpften Merklistenseite entfällt die zusätzliche Kategorie-H1, wenn der gespeicherte ShopBuilder-Inhalt bereits eine Hauptüberschrift liefert.
+
 - Die Mindestbestellwertanzeige in Warenkorb und Kasse vergleicht die bestätigte Warenkorb-Nettosumme wieder mit 199,00 EUR netto. Das Widget hatte den Bruttogrenzwert aus der Webshop-Konfiguration als Nettowert angezeigt. In allen fünf Sprachen fehlen bei 198,99 EUR noch 0,01 EUR. Ab 199,00 EUR erscheint die Erfolgsmeldung.
 
 - Ein gemeinsames LiveShopping-Widget zeigt im Warenkorb bis zu vier Händlerangebote. Unvollständige Reihen bleiben zentriert. Die Startseite verwendet weiterhin die Angebote 1 bis 6.

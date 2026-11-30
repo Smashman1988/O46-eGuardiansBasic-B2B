@@ -28,7 +28,7 @@ async function listing(browser,width,mode={}) {
     const page=await context.newPage(), errors=[], traffic=[], posts=[];
     page.on('pageerror', e=>errors.push(e.message));
     page.setDefaultTimeout(5000);
-    let quantity=mode.initial || 0, wrote=false;
+    let quantity=mode.initial || 0, wrote=false, itemReads=0;
     const html=fixture({lang:'de',id:1,bundle:'cat'})
         .replace('<body>','<body><div id="vue-app" class="main" data-eg-handler="initShopData" data-eg-event="load"></div>')
         .replace(/<header>[\s\S]*?<\/header>/,rendered.languages.de.header)
@@ -55,7 +55,11 @@ async function listing(browser,width,mode={}) {
             if(wrote && mode.headerGate) await mode.headerGate.promise;
             return route.fulfill({status:wrote && mode.badHeader ? 503 : 200,json:{data:summary(quantity)}});
         }
-        if(p==='/rest/io/basket/items/' && method==='GET') return route.fulfill({status:mode.badSnapshot?503:200,json:{data:quantity?[{variationId:1001,quantity}]:[]}});
+        if(p==='/rest/io/basket/items/' && method==='GET') {
+            itemReads++;
+            const variationId=mode.changedBeforeSubmit && itemReads===1 ? 9999 : 1001;
+            return route.fulfill({status:mode.badSnapshot?503:200,json:{data:quantity?[{variationId,quantity}]:[]}});
+        }
         if(p==='/rest/io/basket/items/' && method==='POST') {
             const params=new URLSearchParams(req.postData()), batch=[];
             for(let i=0;params.has('basketItems['+i+'][variationId]');i++) batch.push([Number(params.get('basketItems['+i+'][variationId]')),Number(params.get('basketItems['+i+'][quantity]'))]);
@@ -170,7 +174,7 @@ async function run() {
             ['Verbindungsabbruch',{abort:true},[1],1,0],['Bestandsabgleich nicht lesbar',{badSnapshot:true},[1],0,0],
             ['Header nach bestätigtem POST nicht lesbar',{fallback:true,badHeader:true},[1],1,0],
             ['Menge null',{},[0],0,0],['Keine gewählte Variante',{},[],0,0],
-            ['Teilmenge angepasst',{initial:4},[2,1],1,6],['Bestandsgrenze erreicht',{initial:5},[1],0,5]
+            ['Teilmenge angepasst',{initial:4,changedBeforeSubmit:true},[2,1],1,6],['Bestandsgrenze erreicht',{initial:5,changedBeforeSubmit:true},[1],0,5]
         ]) await scenario(name,390,mode,async t=>{
             await t.select(values);await t.add.click();
             await expect(t.page.locator('.alert-danger:visible,.eg-notice:visible').first()).toBeVisible();

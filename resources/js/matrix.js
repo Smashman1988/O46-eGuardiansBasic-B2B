@@ -15,6 +15,11 @@ O46Core.matrix = function () {
 
   // Vorprüfung + Fehlerfall-Absicherung
   var BASKET_GET_TIMEOUT_MS = 12000;
+  var netUnitFormat = new Intl.NumberFormat("en-US", {useGrouping: false, maximumFractionDigits: 2});
+  var confirmedQuantities = null;
+  var subscribedBasketStore;
+  var quantityRead = null;
+  var quantityRevision = 0;
 
   // Notice Box
   var EG_NOTICE_FORCE = true;
@@ -950,6 +955,7 @@ O46Core.matrix = function () {
             id: variationId,
             isSalable: d.filter?.isSalable,
             graduatedPrices: d.prices?.graduatedPrices,
+            isNet: d.prices?.default?.isNet,
             stock: (d.stock && typeof d.stock.net !== "undefined") ? d.stock.net : null,
             price: (d.prices && d.prices.default && d.prices.default.unitPrice && typeof d.prices.default.unitPrice.value !== "undefined")
               ? d.prices.default.unitPrice.value
@@ -1024,32 +1030,6 @@ O46Core.matrix = function () {
     stockEl.textContent = (rawStock > STOCK_CAP) ? ("+" + STOCK_CAP) : String(capped);
   }
 
-  function getRowStockCap(row) {
-    var stockEl = row._egStockEl || (row._egStockEl = row.querySelector("[data-eg-stock]"));
-
-    var stock = STOCK_CAP;
-
-    if (stockEl) {
-      var raw = stockEl.getAttribute("data-eg-stock-raw");
-
-      if (raw != null && raw !== "") {
-        stock = parseInt(raw, 10);
-        if (!isFinite(stock) || stock < 0) stock = 0;
-      } else {
-        var txt = (stockEl.textContent || "").trim();
-
-        if (txt.indexOf("+") === 0) {
-          stock = STOCK_CAP;
-        } else {
-          var parsed = parseInt(txt.replace(/[^\d-]/g, ""), 10);
-          stock = (isFinite(parsed) && parsed >= 0) ? parsed : STOCK_CAP;
-        }
-      }
-    }
-
-    return capStockNumber(stock);
-  }
-
   function getRowStockNet(row) {
     if (!row) return null;
 
@@ -1087,6 +1067,14 @@ O46Core.matrix = function () {
     } catch (e) {}
   }
 
+  function remainingQuantity(row, quantities) {
+    if (!quantities || row.dataset.egVariationState !== "available") return 0;
+    var inBasket = quantities[row.dataset.egVariationId] || 0;
+    var stock = getRowStockNet(row) ?? Infinity;
+    var orderMax = getRowOrderMaxReal(row) ?? Infinity;
+    return Math.max(0, Math.floor(Math.min(stock, orderMax) - inBasket));
+  }
+
   function preClampItemsAgainstBasket(items, basketQtyMap, matrix) {
     basketQtyMap = basketQtyMap || {};
 
@@ -1107,33 +1095,12 @@ O46Core.matrix = function () {
 
       requested++;
 
-      var inBasket = toInt(basketQtyMap[vid] || 0);
-      if (!isFinite(inBasket) || inBasket < 0) inBasket = 0;
-
       var row = matrix.querySelector('.eg-row[data-eg-variation-id="' + vid + '"]');
       if (!row || row.dataset.egVariationState !== "available") {
         blocked++;
         continue;
       }
-      var stockNet = getRowStockNet(row);
-      var orderMaxReal = getRowOrderMaxReal(row);
-
-      var remainingStock = Infinity;
-      if (typeof stockNet === "number" && isFinite(stockNet)) {
-        remainingStock = stockNet - inBasket;
-        if (!isFinite(remainingStock) || remainingStock < 0) remainingStock = 0;
-      }
-
-      var remainingOrder = Infinity;
-      if (typeof orderMaxReal === "number" && isFinite(orderMaxReal)) {
-        remainingOrder = orderMaxReal - inBasket;
-        if (!isFinite(remainingOrder) || remainingOrder < 0) remainingOrder = 0;
-      }
-
-      var allowed = Math.min(STOCK_CAP, remainingStock, remainingOrder);
-
-      if (!isFinite(allowed) || allowed < 0) allowed = 0;
-      allowed = capStockNumber(allowed);
+      var allowed = Math.min(STOCK_CAP, remainingQuantity(row, basketQtyMap));
 
       if (allowed <= 0) {
         blocked++;
@@ -1168,18 +1135,24 @@ O46Core.matrix = function () {
     var qtyEl = row._egQtyEl || (row._egQtyEl = row.querySelector("[data-eg-qty]"));
     if (!qtyEl) return;
 
-    var stock = row.dataset.egVariationState === "available" ? getRowStockCap(row) : 0;
-    var orderMaxReal = getRowOrderMaxReal(row);
-
-    var limit = STOCK_CAP;
-
-    if (isFinite(stock)) limit = Math.min(limit, stock);
-    if (orderMaxReal != null && isFinite(orderMaxReal)) limit = Math.min(limit, orderMaxReal);
-
-    limit = capStockNumber(limit);
+    var remaining = remainingQuantity(row, confirmedQuantities);
+    var limit = Math.min(STOCK_CAP, remaining);
+    if (!limit) {
+      if (!qtyEl.disabled) row._egBasketDisabled = true;
+      qtyEl.disabled = true;
+    } else if (row._egBasketDisabled && !row._egMatrix._egWriteInputs) {
+      qtyEl.disabled = false;
+      row._egBasketDisabled = false;
+    }
+    if (row.dataset.egVariationState === "available") {
+      var label = !confirmedQuantities || !Number.isFinite(remaining) ? "–" :
+        remaining > STOCK_CAP ? "+" + STOCK_CAP : String(limit);
+      if (row._egStockEl.textContent !== label) row._egStockEl.textContent = label;
+    }
 
     var max = String(limit);
     if (qtyEl.max !== max) qtyEl.max = max;
+    if (!confirmedQuantities) return;
 
     var rawVal = (qtyEl.value == null) ? "" : String(qtyEl.value);
     var cleaned = rawVal.replace(/[^\d]/g, "");
@@ -1228,7 +1201,7 @@ O46Core.matrix = function () {
       clampQtyToStock(row);
 
       var qtyEl = row._egQtyEl || (row._egQtyEl = row.querySelector("[data-eg-qty]"));
-      var q = qtyEl ? toInt(qtyEl.value) : 0;
+      var q = qtyEl && confirmedQuantities ? toInt(qtyEl.value) : 0;
 
       var priceEl = row._egPriceEl || (row._egPriceEl = row.querySelector("[data-eg-price]"));
       var pv = priceEl ? parseFloat(priceEl.getAttribute("data-eg-price-value") || "0") : 0;
@@ -1252,7 +1225,9 @@ O46Core.matrix = function () {
       }
       if (!isFinite(pv)) pv = 0;
 
-      var sub = q * pv;
+      // IO BasketService::addVariationData rounds the net unit to two decimals.
+      // Keep IO's original precision for gross or unspecified price contexts.
+      var sub = q && q * (row._egNetPrice ? Number(netUnitFormat.format(pv)) : pv);
 
       var subEl = row._egSubEl || (row._egSubEl = row.querySelector("[data-eg-subtotal]"));
       if (subEl) {
@@ -1306,6 +1281,71 @@ O46Core.matrix = function () {
   }
 
   // === BASKET SNAPSHOT / DELTA CHECK ===
+  function basketQuantities(rows) {
+    if (!Array.isArray(rows)) return null;
+    var quantities = {};
+    for (var row of rows) {
+      var id = row?.variationId ?? row?.variation?.data?.variation?.id;
+      var quantity = row?.quantity;
+      if (id == null || !/^\d+$/.test(String(id)) || !Number.isSafeInteger(Number(id)) ||
+          (typeof quantity !== "number" && typeof quantity !== "string") ||
+          String(quantity).trim() === "" || !Number.isFinite(Number(quantity)) || Number(quantity) < 0) return null;
+      if (Number(id) > 0) quantities[id] = (quantities[id] || 0) + Number(quantity);
+    }
+    return quantities;
+  }
+
+  function applyQuantities(quantities) {
+    quantityRevision++;
+    confirmedQuantities = quantities;
+    document.querySelectorAll("[data-eg-matrix-initialized]").forEach(scheduleRecalc);
+  }
+
+  function loadQuantities() {
+    if (confirmedQuantities || quantityRead) return;
+    var version = quantityRevision;
+    quantityRead = getBasketSnapshot().then(function (snapshot) {
+      if (version === quantityRevision) applyQuantities(snapshot.qtyMap);
+    }).catch(function () {
+      if (version === quantityRevision) showErrorToast(t("stock_check_failed"));
+    }).finally(function () {
+      quantityRead = null;
+      if (version !== quantityRevision && !confirmedQuantities) loadQuantities();
+    });
+  }
+
+  function invalidateQuantities() {
+    applyQuantities(null);
+    if (!document.body.hasAttribute("data-o46-basket-sync") && document.querySelector("[data-eg-matrix-initialized]")) loadQuantities();
+  }
+  window.addEventListener("o46:basket-invalidated", invalidateQuantities);
+  window.addEventListener("pageshow", function (event) { if (event.persisted) invalidateQuantities(); });
+  window.addEventListener("o46:basket-updated", function (event) {
+    var quantities = basketQuantities(event.detail?.items);
+    if (quantities) applyQuantities(quantities);
+  });
+  function useBasketStore(store) {
+    if (store?.subscribe && store !== subscribedBasketStore) {
+      subscribedBasketStore = store;
+      store.subscribe(function (mutation, state) {
+        if (mutation.type === "setBasketItems" && state.basket.isBasketInitiallyLoaded) {
+          var quantities = basketQuantities(mutation.payload);
+          if (quantities) applyQuantities(quantities);
+        }
+      });
+    }
+    return store?.state?.basket;
+  }
+  // IO supplies a full reduced basketItems list on basket writes, including non-Vue pages.
+  window.jQuery?.(document).on("ajaxComplete.egMatrixBasket", function (event, xhr, settings) {
+    if (!/^(POST|PUT|PATCH|DELETE)$/i.test(settings.type) || !settings.url.includes("/rest/io/basket/items")) return;
+    var url = new URL(settings.url, location.href);
+    if (url.origin !== location.origin || !/^\/rest\/io\/basket\/items(?:\/|$)/.test(url.pathname)) return;
+    var quantities = basketQuantities(xhr.responseJSON?.events?.AfterBasketChanged?.basketItems);
+    if (quantities) applyQuantities(quantities);
+    else invalidateQuantities();
+  });
+
   function getBasketSnapshot() {
     return new Promise(function (resolve, reject) {
       function receive(response, status) {
@@ -1314,17 +1354,8 @@ O46Core.matrix = function () {
           return reject(new Error("Invalid basket items response"));
         }
 
-        var qtyMap = {};
-        for (var row of rows) {
-          var id = row?.variationId ?? row?.variation?.data?.variation?.id;
-          var quantity = row?.quantity;
-          if (id == null || !/^\d+$/.test(String(id)) || !Number.isSafeInteger(Number(id)) ||
-              (typeof quantity !== "number" && typeof quantity !== "string") ||
-              String(quantity).trim() === "" || !Number.isFinite(Number(quantity)) || Number(quantity) < 0) {
-            return reject(new Error("Invalid basket item"));
-          }
-          if (Number(id) > 0) qtyMap[id] = (qtyMap[id] || 0) + Number(quantity);
-        }
+        var qtyMap = basketQuantities(rows);
+        if (!qtyMap) return reject(new Error("Invalid basket item"));
         resolve({ qtyMap: qtyMap });
       }
       if (window.eGuardians?.apiservice?.get) {
@@ -1821,6 +1852,7 @@ O46Core.matrix = function () {
       }
 
       r.setAttribute("data-eg-variation-id", it.variationId);
+      r._egMatrix = matrix;
 
       fragment.appendChild(r);
 
@@ -1867,6 +1899,13 @@ O46Core.matrix = function () {
     if (!rows.length) {
       finishLoading(status && status.dataset.unavailable);
       return;
+    }
+    var basket = useBasketStore(window.ceresStore);
+    if (!confirmedQuantities) {
+      if (!quantityRevision && basket?.isBasketInitiallyLoaded && !basket.isBasketLoading) confirmedQuantities = basketQuantities(basket.items);
+      var header = window.egSessionData?.basket;
+      if (!quantityRevision && !confirmedQuantities && header?.itemQuantity === 0 && Array.isArray(header.itemWishListIds)) confirmedQuantities = {};
+      if (!confirmedQuantities && !(basket && !basket.isBasketInitiallyLoaded && window.ceresStore.subscribe)) loadQuantities();
     }
     var missingRows = 0;
     function loadRows(pendingRows) {
@@ -1930,6 +1969,7 @@ O46Core.matrix = function () {
               if (matrix._egPendingPreview === row && matrix.isConnected) previewVariationFromRow(matrix, row, true, false);
 
               if (priceEl2) {
+                row._egNetPrice = v2.isNet === true;
                 var rawPrice = v2.price ?? v2.prices?.default?.unitPrice?.value;
                 var price = typeof rawPrice === "number" || (typeof rawPrice === "string" && rawPrice.trim())
                   ? Number(rawPrice) : NaN;
@@ -2054,6 +2094,7 @@ O46Core.matrix = function () {
     matrix.addEventListener("click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest("[data-eg-matrix-add]") : null;
       if (!btn || btn.disabled) return;
+      if (!confirmedQuantities) { loadQuantities(); return; }
 
       var modal = matrix.closest(".modal-cross");
       var view = modal && O46Core.quickview;
@@ -2130,10 +2171,14 @@ O46Core.matrix = function () {
 
         try {
           try {
+            var beforeRead = quantityRevision;
             snapBefore = await getBasketSnapshot();
+            if (beforeRead === quantityRevision) applyQuantities(snapBefore.qtyMap);
+            else if (confirmedQuantities) snapBefore.qtyMap = confirmedQuantities;
+            else throw new Error("Basket changed during stock check");
           } catch (eBefore) {
-            if (opening) {
-              if (stillOpen()) showErrorToast(t("stock_check_failed"), matrix);
+            if (opening || !confirmedQuantities) {
+              if (!opening || stillOpen()) showErrorToast(t("stock_check_failed"), matrix);
               btn.textContent = baseText;
               return;
             }
@@ -2141,7 +2186,7 @@ O46Core.matrix = function () {
 
           // Vor dem eigentlichen Add prüfen, was schon im Warenkorb liegt.
           // Mengen, die nicht mehr addbar sind, werden vorher auf 0 gesetzt und nicht gepostet.
-          var pre = preClampItemsAgainstBasket(items, snapBefore && snapBefore.qtyMap, matrix);
+          var pre = preClampItemsAgainstBasket(items, snapBefore?.qtyMap || confirmedQuantities, matrix);
           items = pre.items;
           hadAdjustments = pre.adjusted > 0 || pre.blocked > 0;
           recalcMatrixTotals(matrix);
@@ -2212,8 +2257,11 @@ O46Core.matrix = function () {
           }
           matrix._egWriteInputs = null;
           writeInputs.forEach(function (input) {
-            input.disabled = input.closest(".eg-row").dataset.egVariationState !== "available";
+            var row = input.closest(".eg-row");
+            row._egBasketDisabled = !remainingQuantity(row, confirmedQuantities);
+            input.disabled = row._egBasketDisabled;
           });
+          recalcMatrixTotals(matrix);
         }
       })();
     });
