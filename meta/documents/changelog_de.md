@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Ein gemeinsames LiveShopping-Widget zeigt im Warenkorb bis zu vier Händlerangebote. Unvollständige Reihen bleiben zentriert. Die Startseite verwendet weiterhin die Angebote 1 bis 6.
+
 - Warenkorb und Kasse zeigen den Mindestbestellwert aus der bestätigten Nettosumme und das Gesamtgewicht nur bei vollständigen Variantengewichten. Die UVP je Position und die Gesamtersparnis folgen den bestätigten Variantenpreisen ohne zusätzliche Sitzungsabfrage.
 
 - Die Matrix übernimmt die von IO für die Variante gelieferten Preisstaffeln. Beim Erhöhen und Senken der Zeilenmenge wechseln Stückpreis, Zwischensumme und Matrixtotal mit der erreichten Mengenstufe.

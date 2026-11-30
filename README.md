@@ -461,6 +461,8 @@ Ausgangsstand `25d2ca883d552e442f6e29e93a4586faca300929`, Branch `develop`. Der 
 {% include "GuardiansBasicB2B::Category.Item.Partials.LiveShoppingGrid" %}
 ```
 
+Der Warenkorb kann denselben Listenrenderer mit den IDs 7 bis 10 verwenden. [B2B-Transferliste mit beiden ShopBuilder-Codes, Vergleichsmessung und lokalen Screenshots](docs/B2B-OPTIMIZATION-TRANSFER.md)
+
 Den Kategorieaufruf darunter unverändert lassen. Die Reviews-Ersatzvorlage gehört in Kategorie 5153/Beschreibung 2/de; der vorhandene Startseiten-Include bleibt gleich. Diese Plenty-Inhalte wurden nicht geändert. Exakte PHP-/JS-/Twig-2/3-, Build-, Bild-/Grid-/Quickview-Prüfungen und technische Testabbrüche stehen im Bericht. Reale Mobilgeräte, Kundenkonto, Bestellung und native Nachher-Abnahme sind offen. Hohe TTFB und Widget-CLS sind nicht als behoben freigegeben.
 
 Nur lokal; kein Commit, Push, Merge, Deployment, Plugin-Sync oder Cache-Purge. Keine Versionsanhebung. B2C, Variantenmatrix, Preise, Bestände und Bestelllogik unverändert.

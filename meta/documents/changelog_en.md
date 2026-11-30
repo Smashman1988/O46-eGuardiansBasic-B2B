@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A single LiveShopping widget can show up to four wholesale offers in the basket. Incomplete rows stay centred. The homepage still uses offers 1 through 6.
+
 - Basket and checkout use the confirmed net subtotal for the order minimum and display total weight only for complete variation weights. Row RRPs and total savings follow confirmed variation prices without an additional session request.
 
 - The matrix uses the graduated prices returned by IO for each variation. Changing a row quantity updates the displayed unit price, row subtotal and matrix total at the applicable quantity threshold.

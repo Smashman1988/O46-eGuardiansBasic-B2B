@@ -16296,3 +16296,21 @@ span.feedback-item-title {
   .paypalSmartButtons div {
     margin-left: 0px !important;
 }
+
+.category-product-list.o46-live-grid-four {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: 0;
+}
+.o46-live-grid-four .cat-card-price {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+.o46-live-grid-four > div {
+    flex: 0 0 clamp(25%, 170px, 50%);
+    min-width: 0;
+}
+@media (max-width: 767.98px) {
+    .o46-live-grid-four > div { flex-basis: 50%; }
+}

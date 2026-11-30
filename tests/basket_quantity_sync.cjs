@@ -116,12 +116,13 @@ async function fixture(browser, views, lang, initiallyLoaded, data = initial, op
     page.setDefaultTimeout(2500);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.route('**/*', route => { errors.push('Unexpected network ' + route.request().url()); return route.abort(); });
+    await page.route('**/*', options.localRoute || (route => { errors.push('Unexpected network ' + route.request().url()); return route.abort(); }));
+    if (options.localRoute) await page.goto('https://storefront.test/warenkorb/');
     const checkout = options.route === 'checkout';
     await page.setContent('<html lang="' + lang + '"><body '+(checkout ? '' : 'data-o46-basket-sync')+'><main id="page-body"><div id="vue-app"></div></main></body></html>');
     await page.addScriptTag({ content: modules });
     await page.addScriptTag({ content: chunks });
-    await page.evaluate(({data,initiallyLoaded}) => {
+    await page.evaluate(({data,initiallyLoaded,localTransport}) => {
         window.App = { templateType: document.body.hasAttribute('data-o46-basket-sync') ? 'basket' : 'checkout', language: document.documentElement.lang, config: { log: { data: [] } } };
         window.Vue = ceresRequire('./node_modules/vue/dist/vue.js');
         const Vuex = ceresRequire('./node_modules/vuex/dist/vuex.esm.js').default;
@@ -148,7 +149,7 @@ async function fixture(browser, views, lang, initiallyLoaded, data = initial, op
         window.trace = { writes: [], reads: [], mutations: [], published: [], saved: [], open: 0, peak: 0 };
         document.addEventListener('afterBasketItemQuantityUpdated', e => trace.saved.push([e.detail.id, e.detail.quantity]));
         const putReplies = [], getReplies = [];
-        jQuery.ajaxTransport('+json', options => ({
+        if (!localTransport) jQuery.ajaxTransport('+json', options => ({
             send(_headers, complete) {
                 if (options.type !== 'PUT') throw Error('Unexpected Ceres request ' + options.type + ' ' + options.url);
                 const params = new URLSearchParams(options.data);
@@ -166,7 +167,7 @@ async function fixture(browser, views, lang, initiallyLoaded, data = initial, op
                 {data: { exceptionCode: 401, placeholder: {} }, error: {code: 401, message: 'Quantity rejected'}};
             complete(status, String(status), { text: JSON.stringify(json) });
         };
-        window.fetch = (url, options = {}) => {
+        if (!localTransport) window.fetch = (url, options = {}) => {
             trace.reads.push({url: String(url), cache: options.cache});
             return new Promise(resolve => getReplies.push(resolve));
         };
@@ -180,7 +181,7 @@ async function fixture(browser, views, lang, initiallyLoaded, data = initial, op
             if (data?.basket) trace.published.push(data.basket.itemSumNet);
         });
         ceresStore.subscribe((m, s) => trace.mutations.push({ type: m.type, net: s.basket.data.itemSumNet }));
-    }, {data, initiallyLoaded});
+    }, {data, initiallyLoaded, localTransport:Boolean(options.localRoute)});
     const includes = name => !options.widget || options.widget === name;
     const meter = includes('meter') ? views[lang].meter : '';
     const savings = includes('savings') ? '<div class="o46-save" role="status" aria-live="polite"><span class="o46-save__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="2.25"/><circle cx="17" cy="17" r="2.25"/><path d="M7 17L17 7"/></svg></span><span class="o46-save__label">Du sparst bei deinem Einkauf:</span><span class="o46-save__amount">'+views[lang].savings+'</span></div>' : '';
@@ -419,12 +420,16 @@ async function main() {
     const views = renderTemplates();
     const browser = await chromium.launch({ executablePath: process.env.O46_BROWSER_EXECUTABLE });
     try {
-        const cases = [['de','widgets'],['de','extras'],['de','rapid-components'],['de','rapid-inputs'], ...Object.keys(views).map(lang => [lang, 'normal']),
+        const cases = [['de','widgets'],['de','extras'],['de','live-shopping'],['de','rapid-components'],['de','rapid-inputs'], ...Object.keys(views).map(lang => [lang, 'normal']),
             ...['queued','missingEvent','failedWrite','bothFailed','newIntent','newSnapshot','newSnapshotReadError',
                 'tab:beforeInit','tab:coalesced','tab:afterWrite','tab:oldReadError'].map(mode => ['de',mode])];
         const selected = process.env.O46_BASKET_CASE ? cases.filter(([,mode]) => mode === process.env.O46_BASKET_CASE) : cases;
         assert.ok(selected.length, 'Requested basket case exists');
         for (const [lang, mode] of selected) {
+            if (mode === 'live-shopping') {
+                await require('./basket_live_shopping.cjs')({browser,views,fixture,snapshot,php,twig});
+                continue;
+            }
             if (mode === 'widgets') { await require('./checkout_widget_cases.cjs')(browser,views,fixture,snapshot,true); continue; }
             if (mode === 'extras') { await extras(browser, views); console.log('PASS', lang, mode); continue; }
             const {page,errors} = await fixture(browser,views,lang,mode !== 'tab:beforeInit');
