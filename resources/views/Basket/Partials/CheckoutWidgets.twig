@@ -15,9 +15,6 @@
     let revision = 0;
     let basketReceived = false;
     const root = document.documentElement;
-    // Same webshop settings used by IO's minimum-order validation message.
-    const minimum = number({{ webstoreConfig.minimumOrderValue|default(null)|json_encode|raw }});
-    const minimumCurrency = {{ webstoreConfig.defaultCurrency|default(null)|json_encode|raw }};
     const kg = new Intl.NumberFormat(locale, {minimumFractionDigits: 2, maximumFractionDigits: 3});
     const weightLabel = {{ trans('GuardiansBasicB2B::Template.checkoutRowWeight')|json_encode|raw }};
     const kilograms = grams => kg.format(grams / 1000) + ' kg';
@@ -103,10 +100,11 @@
             }
             if (Number.isSafeInteger(item.id) && item.id > 0) lines.set(item.id, entry);
         }
-        const limit = minimum;
+        // Fixed B2B display threshold in EUR net. The webshop setting refers to gross merchandise value.
+        const limit = 199;
         const value = minor(number(basket.itemSumNet));
         const threshold = minor(limit);
-        const available = items.length > 0 && currency === 'EUR' && minimumCurrency === currency && limit > 0 &&
+        const available = items.length > 0 && currency === 'EUR' &&
             Number.isSafeInteger(value) && !(basket.couponCode && basket.couponCampaignType !== 'sales' && Number(basket.couponDiscount) !== 0);
         return {lines, saving: saving > 0 ? format(saving) : '', weight: items.length && Number.isFinite(totalGrams) ? kilograms(totalGrams) : '',
             meter: available ? {limit, percent: Math.min(100, 100 * value / threshold), done: value >= threshold,
@@ -120,8 +118,9 @@
             if (!meter) continue;
             box.dataset.limit = String(meter.limit);
             box.classList.toggle('o46-free-ship--done', meter.done);
-            box.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(Math.round(meter.percent)));
-            box.querySelector('.o46-bar').style.width = meter.percent.toFixed(2) + '%';
+            const percent = meter.percent.toFixed(2);
+            box.querySelector('[role=progressbar]').setAttribute('aria-valuenow', percent);
+            box.querySelector('.o46-bar').style.width = percent + '%';
             text(box.querySelector('.o46-bar-cap'), meter.cap);
             text(box.querySelector('.o46-remaining'), (meter.done ? box.dataset.done : box.dataset.remaining)
                 .replace('{amount}', meter.remaining).replace('{limit}', meter.cap));

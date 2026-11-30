@@ -3,6 +3,9 @@ const path = require('node:path');
 
 module.exports = async function checkoutWidgets(browser, views, fixture, snapshot, dealer) {
     const limit = dealer ? 199 : 54;
+    const meterCases = dealer
+        ? [[7.45, 191.55, 3.74], [100, 99, 50.25], [198.99, 0.01, 99.99], [199, 0, 100], [199.01, 0, 100]]
+        : [[limit - 0.01, 0.01], [limit, 0], [limit + 0.01, 0]];
     const data = snapshot(1, 1, 30, [10, 10]);
     const [a, b] = data.basketItems;
     Object.assign(data.basket, {shippingCountryId:1, shippingProfileId:19, couponDiscount:0,
@@ -21,6 +24,10 @@ module.exports = async function checkoutWidgets(browser, views, fixture, snapsho
         return {saving:visible(box) && box.querySelector('.you-save-total').textContent, label:box?.querySelector('.o46-save__label').textContent,
             weight:visible(weight) && weight.textContent, remaining:visible(meter) && meter.querySelector('.o46-remaining').textContent,
             done:meter?.classList.contains('o46-free-ship--done'),
+            cap:meter?.querySelector('.o46-bar-cap')?.textContent,
+            progress:meter?.querySelector('[role=progressbar]')?.getAttribute('aria-valuenow'),
+            width:meter?.querySelector('.o46-bar')?.style.width,
+            doneText:meter?.dataset.done, remainingText:meter?.dataset.remaining,
             rows:[...document.querySelectorAll('.basket-list-item')].map(row => [row.__vue__.basketItem.id,
                 row.querySelector('.o46-rrp-line')?.textContent ?? null, row.querySelector('.o46-weight-line')?.textContent ?? null]),
             reads:trace.reads.length, writes:trace.writes.length};
@@ -56,13 +63,21 @@ module.exports = async function checkoutWidgets(browser, views, fixture, snapsho
                     assert.ok(v.rows[0][2].endsWith(kg(125)));
                 }
                 const basket = structuredClone(data.basket);
-                for (const amount of [limit-.01,limit,limit+.01]) {
-                    Object.assign(basket,{itemSum:amount,itemSumNet:amount,shippingAmount:amount >= limit ? 0 : 6.99});
+                for (const [amount, remaining, percent] of meterCases) {
+                    const itemSum = dealer ? Number((amount * 1.19).toFixed(2)) : amount;
+                    Object.assign(basket,{itemSum,itemSumNet:amount,shippingAmount:amount >= limit ? 0 : 6.99});
                     await update(page,basket,[one,two]);
                     v = await view(page);
                     assert.ok(v.remaining);
                     assert.equal(v.done,amount >= limit);
-                    if (amount < limit) assert.ok(v.remaining.includes(money(.01,lang)));
+                    if (remaining > 0) assert.ok(v.remaining.includes(money(remaining,lang)), v.remaining);
+                    if (dealer) {
+                        assert.equal(v.cap, money(limit,lang));
+                        assert.equal(v.remaining, remaining === 0 ? v.doneText :
+                            v.remainingText.replace('{amount}', money(remaining,lang)).replace('{limit}', money(limit,lang)));
+                        assert.equal(Number(v.progress), percent);
+                        assert.equal(parseFloat(v.width), percent);
+                    }
                 }
                 if (process.env.O46_WIDGET_IMAGES && (lang === 'de' || lang === 'en')) {
                     await page.addStyleTag({content:'#widget-example {max-width: 440px; font-family: Arial, sans-serif;}'});

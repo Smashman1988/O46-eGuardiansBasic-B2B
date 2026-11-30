@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Die Mindestbestellwertanzeige in Warenkorb und Kasse vergleicht die bestätigte Warenkorb-Nettosumme wieder mit 199,00 EUR netto. Das Widget hatte den Bruttogrenzwert aus der Webshop-Konfiguration als Nettowert angezeigt. In allen fünf Sprachen fehlen bei 198,99 EUR noch 0,01 EUR. Ab 199,00 EUR erscheint die Erfolgsmeldung.
+
 - Ein gemeinsames LiveShopping-Widget zeigt im Warenkorb bis zu vier Händlerangebote. Unvollständige Reihen bleiben zentriert. Die Startseite verwendet weiterhin die Angebote 1 bis 6.
 
 - Warenkorb und Kasse zeigen den Mindestbestellwert aus der bestätigten Nettosumme und das Gesamtgewicht nur bei vollständigen Variantengewichten. Die UVP je Position und die Gesamtersparnis folgen den bestätigten Variantenpreisen ohne zusätzliche Sitzungsabfrage.

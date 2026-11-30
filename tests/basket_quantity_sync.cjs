@@ -80,7 +80,7 @@ function renderTemplates() {
             }
             $localization = new class($lang) { function __construct(public $lang) {} function getLanguage() { return $this->lang; } };
             $basket = new class { function getBasketItemsForTemplate() { return []; } };
-            $context = ['webstoreConfig'=>['minimumOrderValue'=>'199.00','defaultCurrency'=>'EUR'], 'services'=>['checkout'=>['getCurrencyData'=>['name'=>'EUR','symbol'=>'€']],
+            $context = ['webstoreConfig'=>['minimumOrderValue'=>'237.00','defaultCurrency'=>'EUR'], 'services'=>['checkout'=>['getCurrencyData'=>['name'=>'EUR','symbol'=>'€']],
                 'basket'=>$basket, 'localizationRepository'=>$localization],
                 'currentTemplate'=>'tpl.basket'];
             $views[$lang] = [];
@@ -594,7 +594,7 @@ async function checkView(page, data, lang) {
     assert.equal(view.limit, 199);
     assert.equal(view.hidden, false);
     assert.equal(view.done, data.basket.itemSumNet >= 199);
-    assert.equal(view.pct, Math.min(100, Math.round(100 * data.basket.itemSumNet / 199)));
+    assert.equal(view.pct, Number(Math.min(100, 100 * data.basket.itemSumNet / 199).toFixed(2)));
     assert.ok(view.text.trim(), 'Localized 199 EUR message');
     if (!view.done) assert.ok(view.text.includes(new Intl.NumberFormat(lang, {style:'currency',currency:'EUR'}).format(199 - view.net)), view.text);
 }

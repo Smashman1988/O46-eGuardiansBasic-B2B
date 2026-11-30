@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The minimum order indicator in the basket and checkout once again compares the confirmed net merchandise subtotal with EUR 199.00 net. The widget had displayed the webshop's gross threshold as a net amount. In all five languages, EUR 198.99 leaves EUR 0.01 to go, and the success message appears at EUR 199.00.
+
 - A single LiveShopping widget can show up to four wholesale offers in the basket. Incomplete rows stay centred. The homepage still uses offers 1 through 6.
 
 - Basket and checkout use the confirmed net subtotal for the order minimum and display total weight only for complete variation weights. Row RRPs and total savings follow confirmed variation prices without an additional session request.
