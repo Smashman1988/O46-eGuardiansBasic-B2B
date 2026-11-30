@@ -2,24 +2,24 @@
   "schemaVersion": 4,
   "assets": {
     "css/checkout.min.css": {
-      "version": 3,
-      "sha256": "e68023083abb07e9eecc5791f6991d8d22adc9c66b0cd6a661d40cae92ef1e48"
+      "version": 4,
+      "sha256": "bbb3695311ed4ce6185c02b3bd17580e49bc87082983761149262c93bd6b32d4"
     },
     "css/contact-widget.css": {
       "version": 3,
       "sha256": "89b76b4c91f2127ee9d06a90faaa711ccdba5708ae01b59bd872a994664f34cf"
     },
     "css/main.min.css": {
-      "version": 45,
-      "sha256": "76b0a4c3c3509faaacccff7fc7bf816b3ef7efa4641f94d11937943d84794c89"
+      "version": 46,
+      "sha256": "c83e7deb5e208f9f4f0b33234cd16c5b56eb3309adc8448624d03a578f2d80bd"
     },
     "js/cat.min.js": {
       "version": 13,
       "sha256": "7822e220591c59b467bf9fa9394de74f7cce7b63ada1b77503b83b843c6188ae"
     },
     "js/core.min.js": {
-      "version": 55,
-      "sha256": "3b263ed88e56b76cdf13f177fe2eec1d9c1d0a2d1defad8d7bc9c9f99a20431f"
+      "version": 56,
+      "sha256": "725fc7759d5c377df0caef820ad3a7ce7d589e65ce560730e0a42874a63fcaf7"
     },
     "js/facets.min.js": {
       "version": 3,

@@ -1,10 +1,24 @@
 # GuardiansBasic B2B · Native Abnahme am 30. November 2026
 
-**Stand der Nachprüfung vom 30. November 2026.** Die Vorschau von Pluginset 427 „Outlet46de - B2B_dev“ liefert den Mindestbestellwert von **199,00 EUR netto** und nach der ShopBuilder-Umstellung auch das gemeinsame Warenkorb-Grid aus. Die folgenden Korrekturen an Preisfilter, Matrix und Merklistenüberschrift liegen lokal auf B2B `develop`. Die anschließenden Abschnitte zur ersten Abnahme beschreiben den damaligen Stand.
+**Stand der gezielten Nachabnahme vom 30. November 2026.** Die über die Chrome-Erweiterung geprüfte B2B-Vorschau „Outlet46de - B2B_dev“ auf Pluginset 427 liefert die Korrekturen an Preisfilter, Händlermatrix und Merklistenüberschrift aus. Vergleichsstand ist B2B `develop` bei `ce32228`. Die älteren Abschnitte dokumentieren die Erstabnahme und die anschließende lokale Korrektur.
 
 [Bildübersicht](Bilduebersicht.jpg) · [Native Einzelmessungen](Messungen.json) · [Abgeglichener Commit- und Dateiverlauf](Git-Verlauf.txt) · [B2B-Transferliste](../B2B-OPTIMIZATION-TRANSFER.md)
 
-## Nachprüfung auf 427 und lokale Korrekturen
+## Gezielte Nachabnahme nach Bereitstellung auf 427
+
+| Prüfpunkt | Beobachtung im deutschen B2B-Shop |
+|---|---|
+| Auslieferung | Die Chrome-Erweiterung zeigte geladene Ressourcen unter `427/guardiansbasicb2b/js/`. Die Kategorie verwendete `facets.min.js?v=3`, die Nitro-Artikelseite `item.min.js?v=30` und die Quickview `matrix.min.js?v=14`. |
+| Preisfilter | Bei 3–20 EUR zeigte die Liste 1.131 Treffer, bei nur 3 EUR Mindestpreis 1.248, bei nur 20 EUR Höchstpreis 2.456. Die Übernahme führte jeweils zur gefilterten URL. Mit „OneSize“ (`3118`) und 3–20 EUR ergaben der sichtbare Trefferstand und der IO-Abruf jeweils 225. IO lieferte `id: "price"` mit beiden Grenzen. Die Oberfläche übernahm diese Antwort ohne Fehlermeldung. |
+| Zurücksetzen und Navigation | Beide Grenzen ließen sich einzeln über den Filterchip entfernen. Zurücksetzen entfernte Preis und Größe und erhielt die Sortierung. Bei aufsteigendem Preis, OneSize und 3–20 EUR zeigten die ersten beiden Seiten je zwölf eindeutige Artikel, mit den ersten IDs 2349967 und 2349972. Zurück und Vorwärts stellten die jeweilige Liste wieder her. Beim Scrollen wuchs die Liste auf 36 eindeutige Artikel. |
+| Verzögerter Aufbau und Abrufe | Vor dem Öffnen enthielt die Größengruppe null Checkboxen, beim ersten Öffnen 198 und nach erneutem Öffnen weiterhin 198. Beim Tippen und Öffnen erschien keine Zählanfrage. Zur Kombination erschien eine Facetten-URL mit `facets=3118`, beiden Preisgrenzen, `categoryId=60` und `countsOnly=1`. Die Erweiterung fasst identische URLs zusammen. Die exakte Häufigkeit je identischer URL ist deshalb nur im lokalen Browserfixture belegt. |
+| Variante 1449777 | Auf der PDP hatte das Nitro Cannon 203 cm Bestand 2, Variantenmaximum 1.000 und einen Nettorohpreis von 117,64705882353 EUR. Aus 117,65 EUR Stückpreis ergaben sich bei Menge zwei 235,30 EUR in Zeile und Matrixsumme. IO bestätigte Menge 2 und Stückpreis 117,65 EUR. Die Warenkorbposition zeigte 235,30 EUR. |
+| Verfügbare Menge | Mit zwei Stück im Warenkorb waren PDP und Quickview bei Maximum 0 gesperrt. Nach Verringerung auf ein Stück zeigten beide wieder Maximum 1 und eine aktive Auswahl. Bei einem zweiten Artikel mit zwei Matrixzeilen enthielt ein gemeinsamer Batch die Varianten 1454789 und 1454790. Ein eigener Einzelabruf je Zeile erschien nicht. Eine engere Grenze durch das Variantenmaximum wurde zusätzlich im lokalen Matrixfixture geprüft. |
+| Merkliste | Desktop und mobile Chrome-Ansicht zeigten jeweils genau eine H1 im DOM und genau eine sichtbare H1 „Merkliste“. Sie stammte aus dem vorhandenen ShopBuilder-Textwidget. |
+
+Nach Entfernen der Testvariante war ausschließlich die ursprüngliche Position 2351889 mit fünf Stück und insgesamt 7,45 EUR netto im Warenkorb. Eine zusätzliche Wiederholung der mobilen Ansicht brach wegen einer Zeitüberschreitung der Erweiterung ab. Der letzte sichtbare Tabstand war die Merkliste. Die Rückkehr zur Kategorie und der letzte Viewport-Reset ließen sich anschließend nicht bestätigen.
+
+## Frühere Nachprüfung auf 427 und lokale Korrekturen
 
 ### Preisfilter
 

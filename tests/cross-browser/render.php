@@ -119,5 +119,25 @@ foreach (['de','en','fr','it','es'] as $lang) {
         'controls'=>$twig->createTemplate(fragment($category,'<div class="row d-lg-none">','{% include'))->render($context)
     ];
 }
+// Render the production PageBody wrapper, including the native widget's unconfigured case.
+$couponWrapper = fragment($layout, '{% if hasCheckoutWidgets and isVueView %}', '{% endblock %}');
+// The first such condition around PageBody closes immediately after the block.
+$couponWrapper = substr($couponWrapper, strrpos($couponWrapper, '{% if hasCheckoutWidgets and isVueView %}')).'{% endblock %}{% endif %}';
+$twig->getLoader()->setTemplate('fixture-coupon-wrapper', $couponWrapper);
+foreach (['de','en','fr','it','es'] as $language) {
+    $labels = parse_ini_file($root.'/resources/lang/'.$language.'/Template.properties',false,INI_SCANNER_RAW);
+    foreach (['basket'=>[true,true], 'checkout'=>[true,true], 'unconfigured'=>[true,false], 'other'=>[false,true]] as $route=>[$eligible,$widget]) {
+        $child = '{% extends "fixture-coupon-wrapper" %}{% block PageBody %}'.($widget ? '<coupon></coupon>' : '<p>Content</p>').'{% endblock %}';
+        $result['coupons'][$language][$route] = trim($twig->createTemplate($child)->render(['hasCheckoutWidgets'=>$eligible,'isVueView'=>true]));
+    }
+}
+$labels = parse_ini_file($root.'/resources/lang/de/Template.properties',false,INI_SCANNER_RAW);
+foreach (['suche'=>[1,2,3], 'kategorie'=>[205,206,205]] as $kind=>[$page,$before,$after]) {
+    foreach (['vorher'=>$before,'nachher'=>$after] as $version=>$max) {
+        $result['transferPagination'][$kind][$version] = $twig->render('GuardiansBasicB2B::Category.Item.Partials.Pagination', [
+            'currentPage'=>$page,'pageMax'=>$max,'compactPagination'=>true,'services'=>['url'=>$service]
+        ]);
+    }
+}
 echo json_encode($result,JSON_THROW_ON_ERROR);
 

@@ -1,9 +1,9 @@
 {
-  "css/checkout.min.css": 3,
+  "css/checkout.min.css": 4,
   "css/contact-widget.css": 3,
-  "css/main.min.css": 45,
+  "css/main.min.css": 46,
   "js/cat.min.js": 13,
-  "js/core.min.js": 55,
+  "js/core.min.js": 56,
   "js/facets.min.js": 3,
   "js/item.min.js": 30,
   "js/jquery-3.7.1.min.js": 1,

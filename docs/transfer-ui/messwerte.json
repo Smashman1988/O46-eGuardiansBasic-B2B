@@ -1,0 +1,348 @@
+[
+  {
+    "kind": "merkliste",
+    "width": 390,
+    "before": true,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 390,
+      "height": 61
+    },
+    "link": {
+      "x": 254.5,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "heart": {
+      "x": 258.75,
+      "y": 35,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 5,
+      "y": 45.03125,
+      "width": 152.5,
+      "height": 30.9375
+    },
+    "account": {
+      "x": 298,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "overflow": false
+  },
+  {
+    "kind": "warenkorb",
+    "width": 390,
+    "before": true,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 390,
+      "height": 61
+    },
+    "link": {
+      "x": 254.5,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "heart": {
+      "x": 258.75,
+      "y": 35,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 5,
+      "y": 45.03125,
+      "width": 152.5,
+      "height": 30.9375
+    },
+    "account": {
+      "x": 298,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "overflow": false,
+    "left": 5,
+    "right": 5,
+    "colWidths": [
+      380,
+      380
+    ],
+    "gap": -380,
+    "stack": true,
+    "paymentLogo": {
+      "x": 12.5,
+      "y": 628.59375,
+      "width": 121.34375,
+      "height": 60.671875
+    }
+  },
+  {
+    "kind": "merkliste",
+    "width": 1920,
+    "before": true,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 1920,
+      "height": 64
+    },
+    "link": {
+      "x": 1596.765625,
+      "y": 30,
+      "width": 104.296875,
+      "height": 64
+    },
+    "heart": {
+      "x": 1596.765625,
+      "y": 44.5,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 15,
+      "y": 30,
+      "width": 315.46875,
+      "height": 63.984375
+    },
+    "account": {
+      "x": 1726.0625,
+      "y": 30,
+      "width": 96.203125,
+      "height": 64
+    },
+    "overflow": false
+  },
+  {
+    "kind": "warenkorb",
+    "width": 1920,
+    "before": true,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 1920,
+      "height": 64
+    },
+    "link": {
+      "x": 1596.765625,
+      "y": 30,
+      "width": 104.296875,
+      "height": 64
+    },
+    "heart": {
+      "x": 1596.765625,
+      "y": 44.5,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 15,
+      "y": 30,
+      "width": 315.46875,
+      "height": 63.984375
+    },
+    "account": {
+      "x": 1726.0625,
+      "y": 30,
+      "width": 96.203125,
+      "height": 64
+    },
+    "overflow": false,
+    "left": 15,
+    "right": 975,
+    "colWidths": [
+      930,
+      930
+    ],
+    "gap": 30,
+    "stack": false,
+    "paymentLogo": {
+      "x": 985,
+      "y": 483.0625,
+      "width": 131.46875,
+      "height": 65.734375
+    }
+  },
+  {
+    "kind": "merkliste",
+    "width": 390,
+    "before": false,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 390,
+      "height": 61
+    },
+    "link": {
+      "x": 254.5,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "heart": {
+      "x": 258.75,
+      "y": 35,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 5,
+      "y": 45.03125,
+      "width": 152.5,
+      "height": 30.9375
+    },
+    "account": {
+      "x": 298,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "overflow": false
+  },
+  {
+    "kind": "warenkorb",
+    "width": 390,
+    "before": false,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 390,
+      "height": 61
+    },
+    "link": {
+      "x": 254.5,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "heart": {
+      "x": 258.75,
+      "y": 35,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 5,
+      "y": 45.03125,
+      "width": 152.5,
+      "height": 30.9375
+    },
+    "account": {
+      "x": 298,
+      "y": 30,
+      "width": 43.5,
+      "height": 61
+    },
+    "overflow": false,
+    "left": 5,
+    "right": 5,
+    "colWidths": [
+      380,
+      380
+    ],
+    "gap": -380,
+    "stack": true,
+    "paymentLogo": {
+      "x": 12.5,
+      "y": 635.84375,
+      "width": 73.96875,
+      "height": 36.984375
+    },
+    "couponInline": false
+  },
+  {
+    "kind": "merkliste",
+    "width": 1920,
+    "before": false,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 1920,
+      "height": 64
+    },
+    "link": {
+      "x": 1596.765625,
+      "y": 30,
+      "width": 104.296875,
+      "height": 64
+    },
+    "heart": {
+      "x": 1596.765625,
+      "y": 44.5,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 15,
+      "y": 30,
+      "width": 315.46875,
+      "height": 63.984375
+    },
+    "account": {
+      "x": 1726.0625,
+      "y": 30,
+      "width": 96.203125,
+      "height": 64
+    },
+    "overflow": false
+  },
+  {
+    "kind": "warenkorb",
+    "width": 1920,
+    "before": false,
+    "header": {
+      "x": 0,
+      "y": 30,
+      "width": 1920,
+      "height": 64
+    },
+    "link": {
+      "x": 1596.765625,
+      "y": 30,
+      "width": 104.296875,
+      "height": 64
+    },
+    "heart": {
+      "x": 1596.765625,
+      "y": 44.5,
+      "width": 35,
+      "height": 35
+    },
+    "logo": {
+      "x": 15,
+      "y": 30,
+      "width": 315.46875,
+      "height": 63.984375
+    },
+    "account": {
+      "x": 1726.0625,
+      "y": 30,
+      "width": 96.203125,
+      "height": 64
+    },
+    "overflow": false,
+    "left": 202,
+    "right": 968,
+    "colWidths": [
+      750,
+      750
+    ],
+    "gap": 16,
+    "stack": false,
+    "paymentLogo": {
+      "x": 978,
+      "y": 478.0625,
+      "width": 77.59375,
+      "height": 38.796875
+    },
+    "couponInline": true
+  }
+]

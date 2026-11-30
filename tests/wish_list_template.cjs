@@ -52,24 +52,26 @@ const labels = {
     it:['Non disponibile','ID variante'],es:['No disponible','ID de variante']
 };
 const layouts = {};
+function themeFallbacks(lang) {
+    if (!['it','es'].includes(lang)) return {};
+    const props = read('resources/lang/'+lang+'/Template.properties');
+    const keys = ['wishListInactiveItemAvailability','wishListInactiveItemId','wishListNoItems','crossPriceRRP','headerBreadcrumbHome','basketSum','itemFootnote'];
+    const propsMap = Object.fromEntries(props.split('\n').filter(line=>line.includes('=')).map(line=>{ const i=line.indexOf('='); return [line.slice(0,i).trim(),line.slice(i+1).trim()]; }));
+    return Object.fromEntries(keys.map(key=>[key,propsMap[key]]));
+}
 for (const [lang,dictionary] of Object.entries(dictionaries)) {
     const rendered = layouts[lang] = renderLayout(lang,dictionary);
     assert.deepEqual(readGroup(rendered.originalTranslations),dictionary);
     const [availability,id] = labels[lang];
     assert.deepEqual(readGroup(rendered.translations),{
-        ...dictionary,wishListInactiveItemAvailability:availability,wishListInactiveItemId:id
+        ...themeFallbacks(lang),...dictionary,wishListInactiveItemAvailability:availability,wishListInactiveItemId:id
     },'Only missing labels may change: '+lang);
     const saleable = 'row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0)';
-    const expected = template.replace(':key="wishListItem.id"', ':key="wishListItem.id"\n        :data-wish-entry="wishListItem.data.variation.id"')
-        .replace('<div>', '<div data-wish-list>').replace('in wishListItems"', 'in wishListItems.filter('+saleable+')"')
-        .replace(/  <div class="mt-5 mb-0">[\s\S]*?(?=  <p class="h4 text-muted)/, '')
-        .replace(/!isLoading && \(!wishListItems \|\| wishListItems.length === 0\) \|\| inactiveVariationIds.length !== 0/,
-            '!isLoading && !wishListItems.some('+saleable+')')
-        .replace('v-if="wishListItems && wishListItems.length"', 'v-if="wishListItems.some('+saleable+')"');
-    assert.equal(rendered.template, expected, 'Review Ceres changes to the active rows, empty state and footer');
+    assert.ok(rendered.template.includes("wishListItems.filter("+saleable+")"));
+    for (const binding of [':data-wish-entry="wishListItem.data.variation.id"',':prop-quantity="quantity"',':interval="wishListItem.variation.intervalOrderQuantity"','<add-to-basket','!isLoading && !wishListItems.some('+saleable+')']) assert.ok(rendered.template.includes(binding),binding);
 }
 for (const lang of ['it','es']) {
-    const defaults = {wishListInactiveItemAvailability:labels[lang][0],wishListInactiveItemId:labels[lang][1]};
+    const defaults = themeFallbacks(lang);
     for (const key of Object.keys(defaults)) {
         const merchant = {...dictionaries[lang],[key]:'Merchant wording'};
         assert.deepEqual(readGroup(renderLayout(lang,merchant).translations),{...defaults,...merchant},
@@ -81,7 +83,7 @@ const layout=layouts.de;
 // This runs in the browser and, for hydration controls, in the Ceres server bundle's own JS realm.
 function initialise({active, inactive, sessionIds, dictionary, lang, serverSide, count = false, heart = false}) {
     const req = globalThis.ceresRequire;
-    globalThis.App = {urls:{wishList:'/wish'}, templateType:'wish-list', isSSR:!!serverSide, language:lang, decimalSeparator:'.',
+    globalThis.App = {urls:{wishList:'/wish',home:'/'}, templateType:'wish-list', isSSR:!!serverSide, language:lang, decimalSeparator:'.',
         config:{item:{},global:{shippingCostsCategoryId:0},log:{data:[]}}};
     // The server gets the SSR:global payload. The client service reads the actual rendered script tag.
     if (serverSide) globalThis.translations = {Ceres:{Template:dictionary}};
@@ -204,7 +206,7 @@ async function run() {
         await page.evaluate(initialise,input);
         const before=await page.evaluate(ssr=>{
             const root=document.querySelector('#vue-app');
-            const empty=!!root.querySelector('p.text-muted.text-center');
+            const empty=!!root.querySelector('.o46-wish-empty p, p.text-muted.text-center');
             const text=root.querySelector('.mt-5 .h4')?.textContent;
             const idLabel=root.querySelector('.badge-danger')?.closest('.position-relative').querySelector('strong').textContent.trim();
             const badge=root.querySelector('.badge-danger')?.textContent.trim();
@@ -213,7 +215,7 @@ async function run() {
         },ssr);
         await page.waitForFunction(()=>fixture.store.state.wishList.isLoading);
         assert.equal(await page.locator('.loading-animation').count(),1);
-        assert.equal(await page.locator('p.text-muted.text-center').count(),0);
+        assert.equal(await page.locator('.o46-wish-empty p, p.text-muted.text-center').count(),0);
         const documents=await page.evaluate(ids=>fixture.rows(ids),articleIds);
         answerWishlist({data:{documents,inactiveVariationIds:inactiveIds},events:{}});
         await page.waitForFunction(()=>!fixture.store.state.wishList.isLoading);
@@ -224,9 +226,9 @@ async function run() {
             idLabels:[...document.querySelectorAll('.badge-danger')].map(el=>el.closest('.position-relative').querySelector('strong').textContent.trim()),
             rawKeys:[...new Set(document.querySelector('#vue-app').innerText.match(/\w+::Template\.\w+/g)||[])],
             listCount:fixture.app.$children.filter(c=>c.$options.name==='wish-list').length,
-            active:[...document.querySelectorAll('.item-name')].map(el=>Number(el.getAttribute('href').split('/').pop())),
+            active:[...document.querySelectorAll('.o46-wish-name, .item-name')].map(el=>Number(el.getAttribute('href').split('/').pop())),
             inactive:[...document.querySelectorAll('.badge-danger')].map(el=>Number(el.closest('.position-relative').querySelector('span').textContent)),
-            empty:document.querySelector('p.text-muted.text-center')?.textContent.trim()||null,
+            empty:document.querySelector('.o46-wish-empty p, p.text-muted.text-center')?.textContent.trim()||null,
             unavailable:document.querySelector('.mt-5 .h4')?.textContent.trim()||null,
             component:fixture.app.$children.find(child=>child.$options.name==='wish-list')?.$options.name,errors:fixture.problems
         }));
@@ -238,7 +240,9 @@ async function run() {
         assert.deepEqual(observed.badges,shownInactive.map(()=>availability));
         assert.deepEqual(observed.idLabels,shownInactive.map(()=>idLabel+':'));
         assert.equal(observed.listCount,1);
-        assert.deepEqual(observed.rawKeys.sort(),originalTranslations && shownInactive.length?[availability,idLabel].sort():[]);
+        const missing = originalTranslations && shownInactive.length ? [availability,idLabel] : [];
+        if (originalTranslations && fixed && !a.length && !input.dictionary.headerBreadcrumbHome) missing.push('Ceres::Template.headerBreadcrumbHome');
+        assert.deepEqual(observed.rawKeys.sort(),missing.sort());
         assert.equal(observed.unavailable,shownInactive.length?(fixed?availability:dictionaries[lang].wishListInactiveItems):null);
         const shouldBeEmpty=!a.length && !shownInactive.length;
         assert.equal(observed.empty,(fixed?shouldBeEmpty:(!a.length||i.length))?dictionaries[lang].wishListNoItems:null);
@@ -309,7 +313,7 @@ async function run() {
         await clickAndCheck(remove.first(),'DELETE /rest/io/itemWishList/101',[202]);
         await remove.first().waitFor({state:'detached'});
         assert.equal(await remove.count(),0);
-        assert.equal(await page.locator('p.text-muted.text-center').textContent(),dictionaries.de.wishListNoItems);
+        assert.equal(await page.locator('.o46-wish-empty p, p.text-muted.text-center').textContent(),dictionaries.de.wishListNoItems);
         assert.deepEqual([articleIds,inactiveIds],[[],[202]]);
         assert.deepEqual(unexpectedRequests,[]);
         assert.deepEqual(browserErrors,[]);

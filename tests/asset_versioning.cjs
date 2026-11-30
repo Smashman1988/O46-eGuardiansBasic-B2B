@@ -73,7 +73,7 @@ function assertManifestAndUrls(root) {
         assert.equal(entry.sha256, hash(fs.readFileSync(path.join(root, 'resources', asset))), asset + ': final bytes');
         assert.match(entry.sha256, /^[0-9a-f]{64}$/);
         const needle = path.posix.basename(asset) + '?v=' + entry.version;
-        const expected = asset === 'js/vue.min.js' ? 0 : ['css/main.min.css', 'css/checkout.min.css', 'js/magiczoom.min.js', 'js/matrix.min.js'].includes(asset) ? 2 : 1;
+        const expected = asset === 'js/vue.min.js' ? 0 : ['css/main.min.css', 'css/checkout.min.css', 'js/magiczoom.min.js', 'js/matrix.min.js', 'js/facets.min.js'].includes(asset) ? 2 : 1;
         assert.equal(templates.split(needle).length - 1, expected, asset + ': active and fallback URL coverage');
         for (const match of templates.matchAll(new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^"\'\\s<>]*)', 'g'))) {
             assert.equal(match[1], '', asset + ': no timestamp/hash/additional parameter');

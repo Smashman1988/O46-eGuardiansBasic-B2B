@@ -7,6 +7,7 @@ use Plenty\Plugin\ServiceProvider;
 use Plenty\Plugin\Events\Dispatcher;
 use Plenty\Plugin\Templates\Twig;
 use IO\Helper\TemplateContainer;
+use IO\Services\TemplateService;
 use IO\Extensions\Functions\Partial;
 use Plenty\Plugin\ConfigRepository;
 use GuardiansBasicB2B\Extensions\Base_Extension;
@@ -88,6 +89,7 @@ class GuardiansBasicServiceProvider extends ServiceProvider
 
         $dispatcher->listen('IO.ctx.search', function (TemplateContainer $container)
         {
+            TemplateService::$currentTemplateData['itemsPerPage'] = Base_Extension::SHOPBUILDER_ITEMS_PER_PAGE;
             if (EnglishTextSearch::applies()) {
                 $container->setContext(EnglishTextSearchContext::class);
                 return false;

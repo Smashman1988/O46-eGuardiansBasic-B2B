@@ -1,5 +1,5 @@
 {# Ceres 5.0.86, resources/js/src/app/components/wishList/WishList.vue (AGPL-3.0).
-   Only saleable documents have a visible entry. Compare on Ceres updates. #}
+   Keep the native quantity input and dealer purchase routing for the saved variant. #}
 <!-- SSR:template(wish-list) -->
 <script type="x/template" data-component="wish-list">
 {% verbatim %}
@@ -10,10 +10,98 @@
         :key="wishListItem.id"
         :data-wish-entry="wishListItem.data.variation.id"
         :wish-list-item-raw="wishListItem"
-        :item-details-data="itemDetailsData">
+        :item-details-data="itemDetailsData" inline-template>
+      <article class="o46-wish-card">
+        <a class="o46-wish-image" :href="wishListItem | itemURL" :aria-label="wishListItem | itemName">
+          <lazy-img v-if="image" :image-url="image" :alt="imageAlt" picture-class="d-block"></lazy-img>
+        </a>
+        <div class="o46-wish-info">
+          <a class="o46-wish-name" :href="wishListItem | itemURL">{{ wishListItem | itemName }}</a>
+          <div class="o46-wish-attributes" v-if="wishListItem.attributes && wishListItem.attributes.length">
+            <span v-for="(attribute, index) in wishListItem.attributes" :key="index">
+              {{ attribute.attribute.names.name }}: <b>{{ attribute.value.names.name }}</b>
+            </span>
+          </div>
+          <template v-for="group in wishListItem.variationProperties">
+            <div v-for="property in group.properties" :key="property.id" class="o46-wish-detail">
+              <strong v-if="group.name">{{ group.name }}: </strong>{{ property.names.name }}
+              <a v-if="property.cast === 'file'" :href="property.values.value | propertyFileUrl" target="_blank" rel="noopener" v-html="property.values.value"></a>
+              <span v-else v-html="property.values.value"></span>
+            </div>
+          </template>
+          <div v-if="wishListItem.unit && !(wishListItem.unit.unitOfMeasurement === 'C62' && wishListItem.unit.content === 1) && wishListItem.variation.mayShowUnitPrice" class="o46-wish-detail">
+            {{ basePrice }} · {{ $translate("Ceres::Template.wishListContent") }}: {{ wishListItem.unit.content }} {{ wishListItem.unit.names.name }}
+          </div>
+          <div v-if="isDataFieldVisible('wishListItem.variation.availability') && wishListItem.variation.availability && wishListItem.variation.availability.names.name" class="o46-wish-detail">
+            {{ $translate("Ceres::Template.wishListAvailability") }}: {{ wishListItem.variation.availability.names.name }}
+          </div>
+          <div v-if="isDataFieldVisible('wishListItem.texts.shortDescription')" v-html="wishListItem.texts.shortDescription"></div>
+          <div v-if="isDataFieldVisible('wishListItem.texts.description')" v-html="wishListItem.texts.description"></div>
+        </div>
+        <template v-if="wishListItem.prices && wishListItem.prices.default && wishListItem.prices.default.unitPrice">
+          <div class="o46-wish-prices" v-for="offer in [(wishListItem.prices.graduatedPrices || []).reduce((best, tier) =>
+              tier && tier.unitPrice && tier.unitPrice.value != null && tier.unitPrice.value !== '' && Number.isFinite(Number(tier.unitPrice.value)) && Number(tier.unitPrice.value) >= 0
+              && Number(tier.minimumOrderQuantity) > Number(best.minimumOrderQuantity || 0) && tier.minimumOrderQuantity <= quantity
+              && (!wishListItem.prices.specialOffer || tier.minimumOrderQuantity > 1) ? tier : best,
+              wishListItem.prices.specialOffer || wishListItem.prices.default)]">
+            <template v-if="offer.unitPrice && Number.isFinite(Number(offer.unitPrice.value)) && offer.unitPrice.value != null">
+              <strong class="o46-wish-price">{{ offer.unitPrice.formatted || $options.filters.currency(offer.unitPrice.value) }}<sup>*</sup></strong>
+              <template v-if="offer.unitPrice.value > 0 && wishListItem.prices.rrp && wishListItem.prices.rrp.unitPrice
+                  && Number.isFinite(Number(wishListItem.prices.rrp.unitPrice.value)) && Number(wishListItem.prices.rrp.unitPrice.value) > Number(offer.unitPrice.value)
+                  && offer.currency && offer.currency === wishListItem.prices.rrp.currency && typeof offer.isNet === 'boolean' && offer.isNet === wishListItem.prices.rrp.isNet">
+                <del>{{ $translate("Ceres::Template.crossPriceRRP", {price: wishListItem.prices.rrp.unitPrice.formatted || $options.filters.currency(wishListItem.prices.rrp.unitPrice.value)}) }}</del>
+                <span class="o46-wish-discount" v-if="Math.round(100 * (1 - offer.unitPrice.value / wishListItem.prices.rrp.unitPrice.value)) > 0">−{{ Math.round(100 * (1 - offer.unitPrice.value / wishListItem.prices.rrp.unitPrice.value)) }}%</span>
+              </template>
+              <small v-if="quantity > 1">{{ $translate("Ceres::Template.basketSum") }}: {{ quantity * (offer.isNet ? Number(Number(offer.unitPrice.value).toLocaleString('en-US', {useGrouping: false, maximumFractionDigits: 2})) : offer.unitPrice.value) | currency }}</small>
+            </template>
+          </div>
+        </template>
+        <div class="o46-wish-actions">
+          <div class="o46-wish-quantity">
+            <quantity-input
+                @quantity-change="quantity = $event"
+                :value="wishListItem.variation.minimumOrderQuantity || wishListItem.variation.intervalOrderQuantity || 1"
+                :min="wishListItem.variation.minimumOrderQuantity || wishListItem.variation.intervalOrderQuantity || 1"
+                :max="[wishListItem.variation.maximumOrderQuantity, wishListItem.stock && wishListItem.stock.net].filter(value => value > 0).reduce((max, value) => max == null ? Number(value) : Math.min(max, value), null)"
+                :timeout="0"
+                :interval="wishListItem.variation.intervalOrderQuantity"
+                :variation-id="wishListItem.variation.id">
+            </quantity-input>
+          </div>
+          <div class="o46-wish-remove">
+            <button type="button" @click="removeItem()" data-testing="remove-wlist-item" :aria-label="$translate('Ceres::Template.wishListDelete')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#de443a" aria-hidden="true"><path d="M12 21 3.8 13C-2 7.1 5.8-.6 12 6.1 18.2-.6 26 7.1 20.2 13Z"/></svg>
+            </button>
+          </div>
+          <div class="o46-wish-buy">
+            <add-to-basket v-if="quantity > 0"
+                :variation-id="wishListItem.variation.id"
+                :is-salable="!!wishListItem.filter && wishListItem.filter.isSalable"
+                :has-children="!!wishListItem.filter && wishListItem.filter.hasActiveChildren"
+                :interval-quantity="wishListItem.variation.intervalOrderQuantity || 1"
+                :minimum-quantity="wishListItem.variation.minimumOrderQuantity"
+                :maximum-quantity="!!wishListItem.variation.maximumOrderQuantity && wishListItem.variation.maximumOrderQuantity > 0 ? wishListItem.variation.maximumOrderQuantity : null"
+                :order-properties="(wishListItem.properties || []).filter((prop) => prop.property && prop.property.isOderProperty)"
+                :has-order-properties="wishListItem.hasOrderProperties"
+                :has-required-order-property="wishListItem.hasRequiredOrderProperty"
+                :use-large-scale="false"
+                :show-quantity="false"
+                :item-url="wishListItem | itemURL"
+                :has-price="wishListItem | hasItemDefaultPrice"
+                :is-wish-list="true"
+                :prop-quantity="quantity"
+                :item-type="wishListItem.item.itemType">
+            </add-to-basket>
+          </div>
+        </div>
+      </article>
     </wish-list-item>
   </transition-group>
-  <p class="h4 text-muted text-center my-5" v-if="!isLoading && !wishListItems.some(row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0))">{{ $translate("Ceres::Template.wishListNoItems") }}</p>
+  <div class="o46-wish-empty" v-if="!isLoading && !wishListItems.some(row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0))">
+    <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M12 21 3.8 13C-2 7.1 5.8-.6 12 6.1 18.2-.6 26 7.1 20.2 13Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <p>{{ $translate("Ceres::Template.wishListNoItems") }}</p>
+    <a :href="$ceres.urls.home">{{ $translate("Ceres::Template.headerBreadcrumbHome") }}</a>
+  </div>
   <loading-animation v-if="isLoading"></loading-animation>
 
   <div v-if="wishListItems.some(row => row.data.filter && row.data.filter.isSalable && (!row.data.stock || row.data.stock.net == null || row.data.stock.net > 0))" class="vat small text-muted">

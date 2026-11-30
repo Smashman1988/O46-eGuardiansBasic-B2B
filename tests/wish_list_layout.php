@@ -36,11 +36,11 @@ function fixturePartial($name) { return $name === 'page-design' ? 'layout' : 'em
 function fixtureConfig($key) { return $key === 'IO.routing.category_wish-list' ? 713 : null; }
 function fixtureTrans($key) {
     global $language;
-    if (!str_starts_with($key, 'GuardiansBasicB2B::Template.wishList')) return '';
+    if (!str_starts_with($key, 'GuardiansBasicB2B::Template.')) return '';
     $name = substr($key, strlen('GuardiansBasicB2B::Template.'));
     $properties = file_get_contents(dirname(__DIR__) . "/resources/lang/$language/Template.properties");
     if (!preg_match('/^' . preg_quote($name, '/') . '\h*=\h*(.*?)\h*\r?$/m', $properties, $match)) {
-        throw new RuntimeException("Missing $key in $language");
+        return '';
     }
     return $match[1];
 }

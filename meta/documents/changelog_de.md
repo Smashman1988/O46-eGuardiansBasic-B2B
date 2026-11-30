@@ -2,6 +2,11 @@
 
 ## Unveröffentlicht
 
+- Das rote Header-Herz und die zentrierten Merklistenkarten zeigen die gemerkte Variante mit Händlerpreis, passender Preisstaffel und vergleichbarer UVP. Die native Mengenauswahl und der Kaufweg für Varianten mit Bestellregeln bleiben erhalten. Die Warenkorbbestätigung erscheint nach erfolgreicher Übernahme.
+- Die optionale ShopBuilder-Klasse `o46-basket-layout` begrenzt die Warenkorbspalten auf je 750 px mit 16 px Abstand. Vorhandene native Gutscheinfelder lassen sich per Tastatur öffnen und öffnen sich bei einem bestätigten Code automatisch. Zahlungsartenlogos sind auf 40 px Höhe begrenzt.
+- Die Suche liefert zwölf Artikel pro Seite in DE, EN, FR, IT und ES. Die Kategorie prüft eine volle Seite am geschätzten Listenende mit den Varianten-IDs der Folgeseite und korrigiert damit überzählige Seitenlinks.
+- Taglisten verwenden die aktuelle Währung für Artikellinks und die Übersetzung der Kaufaktion. OneSize-Übersetzung und Herstellerpfad werden einmal je Liste bestimmt. Login- und Newsletter-Inhalte laden das Facetten-Skript erst bei vorhandenen Filterdaten.
+
 - Der Preisfilter akzeptiert die von IO gelieferten einseitigen und beidseitigen Preisintervalle. Die Prüfung der Checkbox-Trefferzahlen und das verzögerte Erzeugen der Optionen bleiben erhalten.
 - PDP und Quickview zeigen die zusätzlich bestellbare Menge je Variante unter Berücksichtigung des bestätigten Warenkorbs und des Variantenmaximums. Bei expliziten IO-Nettopreisen verwendet die Matrix für die Positionsanzeige dieselbe Stückrundung wie der Warenkorb.
 - Auf der verknüpften Merklistenseite entfällt die zusätzliche Kategorie-H1, wenn der gespeicherte ShopBuilder-Inhalt bereits eine Hauptüberschrift liefert.

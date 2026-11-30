@@ -6,6 +6,8 @@
     "test:plentyone": "node tests/plentyone_php.cjs",
     "test:wishlist-cards": "node tests/wishlist_picker.cjs --cards",
     "test:wishlist-ceres": "node tests/wishlist_ceres.cjs",
+    "test:transfer-ui": "node tests/transfer_surfaces.cjs",
+    "test:facet-delivery": "node tests/facet_delivery.cjs",
     "test:basket-toast": "node tests/basket_toast.cjs",
     "test:wishlist-persistence": "node tests/wishlist_isolation.cjs",
     "pretest:cross": "npm run test:wishlist-persistence",

@@ -53,6 +53,7 @@
     ? 'category-basket' in bodyClasses
     : (category.id|default(0) > 0 and category.id == config('IO.routing.category_basket'))) %}
 {% set isBasketPage = currentTemplate == 'tpl.basket' or isBasketCategory %}
+{% set hasCheckoutWidgets = isBasketPage or currentTemplate == 'tpl.checkout' or (currentTemplate == 'tpl.category.content' and ('category-checkout' in bodyClasses|default([]) or (category.id|default(0) > 0 and category.id == config('IO.routing.category_checkout')))) %}
 {% set isWishListPage = currentTemplate == 'tpl.wish-list' or (currentTemplate == 'tpl.category.content'
     and category.id|default(0) > 0 and category.id == config('IO.routing.category_wish-list')) %}
 {# Use the template selected by the IO controller, never a return URL or request templateType. #}
@@ -164,6 +165,7 @@
         {{ get_consent_scripts(ceresConfig.global.blockCookies) }}
         {% endif %}
         {% include getPartial('head') %}
+        {% if isWishListPage %}{% include "GuardiansBasicB2B::WishList.Components.Style" %}{% endif %}
         {% block PartialHead %}
             {% embed getPartial('page-metadata') %}{% endembed %}
         {% endblock %}
@@ -212,11 +214,17 @@
                 </div>
             {% endif %}
             {% include getPartial('header') %}
-            <div id="page-body" {% if currentTemplate == "tpl.wish-list" %}class="isWishList"{% elseif urls.templateType == 'home' %}class="isHome"{% endif %}>
+            <div id="page-body" {% if isWishListPage %}data-o46-wishlist{% endif %} {% if currentTemplate == "tpl.wish-list" %}class="isWishList"{% elseif urls.templateType == 'home' %}class="isHome"{% endif %}>
             {% endif %}
-            {% block PageBody %}
-                <!-- inject content of inherited templates here -->
-            {% endblock %}
+            {% if hasCheckoutWidgets and isVueView %}
+                {# Wrap the native tag emitted by Ceres CouponWidget before Vue compiles the page. #}
+                {% set couponPanel %}{% include "GuardiansBasicB2B::Basket.Components.Coupon" %}{% endset %}
+                {{ block('PageBody')|replace({'<coupon></coupon>': couponPanel})|raw }}
+            {% else %}
+                {% block PageBody %}
+                    <!-- inject content of inherited templates here -->
+                {% endblock %}
+            {% endif %}
             </div>
             {% if isQuickView %}
             {% if isVueView %}
@@ -318,7 +326,12 @@
                 {# Use the Ceres translation block for both wishlist components. Store translations take precedence. #}
                 {% set wishListFallbacks = {
                     wishListInactiveItemAvailability: trans('GuardiansBasicB2B::Template.wishListInactiveItemAvailability'),
-                    wishListInactiveItemId: trans('GuardiansBasicB2B::Template.wishListInactiveItemId')
+                    wishListInactiveItemId: trans('GuardiansBasicB2B::Template.wishListInactiveItemId'),
+                    wishListNoItems: trans('GuardiansBasicB2B::Template.wishListNoItems'),
+                    crossPriceRRP: trans('GuardiansBasicB2B::Template.crossPriceRRP'),
+                    headerBreadcrumbHome: trans('GuardiansBasicB2B::Template.headerBreadcrumbHome'),
+                    basketSum: trans('GuardiansBasicB2B::Template.basketSum'),
+                    itemFootnote: trans('GuardiansBasicB2B::Template.itemFootnote')
                 } %}
                 <!-- SSR:global(translations.Ceres.Template) -->
                 <script type="application/json" data-translation="Ceres::Template">
@@ -362,7 +375,13 @@
             {% if assetName is defined and assetName == 'ceres-checkout' %}
                 {{ LayoutContainer.show("Ceres::Checkout.AfterScriptsLoaded") }}
             {% endif %}                    
-            {% if isBasketPage or currentTemplate == 'tpl.checkout' or (currentTemplate == 'tpl.category.content' and ('category-checkout' in bodyClasses|default([]) or (category.id|default(0) > 0 and category.id == config('IO.routing.category_checkout')))) %}
+            {% if hasCheckoutWidgets %}
+                <script>
+                    // The browser owns the disclosure. Only a newly confirmed code opens it automatically.
+                    Vue.directive('o46-active-coupon', function (panel, binding) {
+                        if (binding.value && binding.value !== binding.oldValue) panel.open = true;
+                    });
+                </script>
                 {% include "GuardiansBasicB2B::Basket.Partials.CheckoutWidgets" %}
             {% endif %}
             {% if isBasketPage %}
@@ -500,7 +519,35 @@
 </div>    
             {# The brands directory explicitly renders no product grid or facets. #}
             {% if (category.id or isSearch) and not isItem and not isBasketPage and (rendersItemGrid is not defined or rendersItemGrid) %}
+                {% if currentTemplate == 'tpl.login' or (currentTemplate == 'tpl.category.content' and (currentPath in newsletterPaths|map(path => path|lower)
+                    or (bodyClasses is defined ? 'category-login' in bodyClasses : category.id == config('IO.routing.category_login')))) %}
+                <script data-facets-src="{{ plugin_path('GuardiansBasicB2B') }}/js/facets.min.js?v=3">
+                    (function (src) {
+                        var loading = false;
+                        var marker = '[data-eg-compact-facets] [data-eg-facet-data]';
+                        function init() {
+                            if (window.egFacets) return window.egFacets.init();
+                            if (loading) return;
+                            loading = true;
+                            var script = document.createElement('script');
+                            script.src = src;
+                            script.onerror = function () { loading = false; };
+                            document.head.appendChild(script);
+                        }
+                        new MutationObserver(function (changes) {
+                            for (var change of changes) {
+                                if (change.target.matches && change.target.matches(marker)) return init();
+                                for (var node of change.addedNodes) {
+                                    if (node.nodeType === 1 && (node.matches(marker) || node.querySelector(marker))) return init();
+                                }
+                            }
+                        }).observe(document.body, {childList: true, subtree: true});
+                        if (document.querySelector(marker)) init();
+                    })(document.currentScript.dataset.facetsSrc);
+                </script>
+                {% else %}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/facets.min.js?v=3" defer></script>
+                {% endif %}
             {% endif %}
             {# Keep the existing page selection and Ceres-owned jQuery exception. #}
             {# Asset URLs are generated from asset-versions.json by npm run build. #}
@@ -521,7 +568,7 @@
             {% if themeNeedsJquery %}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/jquery-3.7.1.min.js?v=1"></script>
             {% endif %}
-            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=55" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=14" defer></script>
+            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=56" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=14" defer></script>
             {% if isItem and not matrixInPageScript %}
                 {# A PDP routed to another page bundle still needs the matrix before it. #}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=14" data-eg-matrix defer></script>

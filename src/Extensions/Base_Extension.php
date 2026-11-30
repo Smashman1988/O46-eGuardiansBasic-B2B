@@ -23,7 +23,7 @@ use GuardiansBasicB2B\Helper\SeoPage;
 
 class Base_Extension extends Twig_Extension
 {
-    private const SHOPBUILDER_ITEMS_PER_PAGE = 12;
+    public const SHOPBUILDER_ITEMS_PER_PAGE = 12;
 
     /**
      * @var TwigFactory
@@ -589,6 +589,15 @@ class Base_Extension extends Twig_Extension
     }
 
     /** The second argument is retained for compatibility with saved ShopBuilder widgets. */
+    private function categoryPageCount($page)
+    {
+        if (!is_array($page['documents'] ?? null) || !empty($page['error']) || !empty($page['errors'])
+            || !empty($page['timed_out']) || !empty($page['_shards']['failed']) || ($page['success'] ?? true) === false) {
+            return null;
+        }
+        return count($page['documents']);
+    }
+
     public function getItemsFromCat($categoryId, $maxItemsPerPage, $ownFacets, $priceFilter = [0,0])
     {
         $categoryService = pluginApp(CategoryService::class);
@@ -637,8 +646,29 @@ class Base_Extension extends Twig_Extension
 
         $resultItems = $itemSearchService->getResults($searchParams);
         $total = $resultItems['itemList']['total'];
+        $documentCount = $this->categoryPageCount($resultItems['itemList']);
         $resultItems['itemList'] = $resultItems['itemList']['documents'] ?? null;
-        $documentCount = is_array($resultItems['itemList']) ? count($resultItems['itemList']) : null;
+        // A short, non-empty page proves the end of the filtered dealer list.
+        // At a full page near the estimate, probe only the next page's IDs.
+        $end = $effectivePage * $effectiveSize;
+        if ($documentCount !== null && $documentCount < $effectiveSize && ($documentCount > 0 || $effectivePage === 1)) {
+            $total = $end - $effectiveSize + $documentCount;
+        } elseif ($documentCount === $effectiveSize && $total < $end + $effectiveSize) {
+            $nextOptions = $itemListOptions;
+            $nextOptions['page']++;
+            $factory = CategoryItems::getSearchFactory($nextOptions);
+            $factory->withResultFields(['variation.id']);
+            try {
+                $boundary = $itemSearchService->getResults(['boundary' => $factory])['boundary'] ?? [];
+            } catch (\Exception $exception) {
+                // The optional look-ahead must not discard the current page's successful result.
+                $boundary = [];
+            }
+            $nextCount = $this->categoryPageCount($boundary);
+            if ($nextCount !== null) {
+                $total = $end + $nextCount;
+            }
+        }
         $reportedPages = $total / $effectiveSize;
         $pageMax = ceil($reportedPages);
         if ($documentCount > 0 && $effectivePage > $pageMax) {

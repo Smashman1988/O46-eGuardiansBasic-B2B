@@ -34,6 +34,7 @@ namespace Plenty\Plugin {
     class ConfigRepository { public function get($key) { return 'all'; } }
 }
 namespace Plenty\Plugin\Templates { class Twig { public function addExtension($class) {} } }
+namespace Plenty\Plugin\Templates\Extensions { class Twig_Extension {} }
 namespace Plenty\Plugin\Log { trait Loggable {} }
 namespace Plenty\Plugin\Events { class Dispatcher {
     public $listeners=[];
@@ -54,6 +55,7 @@ namespace IO\Helper {
     class TemplateContainer { public $context=\Ceres\Contexts\ItemSearchContext::class; public function setContext($class){$this->context=$class;} }
 }
 namespace IO\Services {
+    class TemplateService { public static $currentTemplateData = []; }
     class TemplateConfigService { public function getInteger($key){return 0;} }
     class CategoryService {}
 }
@@ -146,6 +148,7 @@ namespace {
     require $argv[2].'/src/Services/ItemSearchAutocompleteService.php';
     require $argv[2].'/src/Api/Resources/ItemSearchAutocompleteResource.php';
     $src=dirname(__DIR__).'/src/';
+    require $src.'Extensions/Base_Extension.php';
     require $src.'Helper/SeoPage.php';
     foreach (['Services/EnglishTextSearch','Services/SearchAutocompleteService','Contexts/EnglishTextSearchContext','Providers/GuardiansBasicServiceProvider','Resources/FacetResource','Resources/SearchAutocompleteResource'] as $name) require $src.$name.'.php';
     $provider=new \GuardiansBasicB2B\Providers\GuardiansBasicServiceProvider();
@@ -163,10 +166,26 @@ namespace {
     foreach ($langs as $lang) {
         $locale->lang=$lang; $english=in_array($lang,['it','es'],true);
         $container=new \IO\Helper\TemplateContainer();
+        \IO\Services\TemplateService::$currentTemplateData = ['itemsPerPage'=>24];
         $events->listeners['IO.ctx.search']($container);
+        $size = \IO\Services\TemplateService::$currentTemplateData['itemsPerPage'];
+        check($size === 12, 'search fixes the native page size for '.$lang);
         check($container->context===($english?EnglishTextSearchContext::class:ItemSearchContext::class),'context selection '.$lang);
+        $seen = [];
+        foreach ([1,2,3] as $page) {
+            $docs = range(($page-1)*12+1, min($page*12,32));
+            $engine->calls = [];
+            $engine->next = [['itemList'=>['documents'=>$docs,'total'=>32],'facets'=>[]]];
+            $class = $container->context;
+            $context = new $class();
+            $context->init(['query'=>'shoes','page'=>$page,'itemsPerPage'=>$english ? 24 : $size]);
+            check(count($engine->calls) === 1 && $engine->calls[0]['itemList']->options['itemsPerPage'] === 12
+                && $context->itemsPerPage === 12 && (int)$context->pageMax === 3 && $context->itemCountPage === count($docs), '12/12/8 '.$lang);
+            $seen = array_merge($seen, $context->itemList);
+        }
+        check($seen === range(1,32), 'no duplicate or skipped search results');
         foreach ($terms as $q) {
-            $opts=['query'=>$q,'facets'=>'376,727','page'=>2,'itemsPerPage'=>24,'sorting'=>'sorting.price.avg_asc','priceMin'=>3.50,'priceMax'=>9];
+            $opts=['query'=>$q,'facets'=>'376,727','page'=>2,'itemsPerPage'=>$size,'sorting'=>'sorting.price.avg_asc','priceMin'=>3.50,'priceMax'=>9];
             $req->data=$opts;
             $none=$q==='zzqnohits426xyz';
             $image=['urlPreview'=>'https://images.example/2351296/preview.jpg','url'=>'https://images.example/2351296/original.jpg','position'=>1,'names'=>['alternate'=>$lang.' preview','name'=>'shirt']];
@@ -178,7 +197,7 @@ namespace {
             $ctx=new $contextClass(); $ctx->init($opts);
             $facet=$facetRoute->index()->body;
             check($ctx->itemList===$docs && $ctx->facets===$facet['facets'] && $ctx->itemCountTotal===$facet['itemList']['total'],'returned documents and facets');
-            check($ctx->itemSorting===$opts['sorting'] && $ctx->currentPage===2 && $ctx->pageMax==($none?0:2),'page and sorting');
+            check($ctx->itemSorting===$opts['sorting'] && $ctx->currentPage===2 && $ctx->pageMax==($none?0:3),'page and sorting');
             check(count($engine->calls)===2,'one batch per HTML or facet request');
             foreach ($engine->calls as $call) {
                 check($call['itemList']->preset===Presets\SearchItems::class && $call['facets']->preset===Presets\Facets::class,'native presets');

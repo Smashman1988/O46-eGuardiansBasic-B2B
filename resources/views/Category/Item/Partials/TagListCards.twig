@@ -1,0 +1,23 @@
+{% set cardCurrency = currencycheck ?? services.checkout.getCurrencyData().name %}
+{% set cardVendorLogoBase = cardVendorLogoBase ?? (plugin_path('GuardiansBasicB2B') ~ '/images/vendors/') %}
+{% set translations = {
+    tSustainability: translations.tSustainability|default('') ?: trans('GuardiansBasicB2B::Template.sustainability'),
+    tAvailSizes: translations.tAvailSizes|default('') ?: trans('GuardiansBasicB2B::Template.availsizes'),
+    tStatt: translations.tStatt ?? trans('GuardiansBasicB2B::Template.statt'),
+    tInBasket: translations.tInBasket|default('') ?: trans('GuardiansBasicB2B::Template.inbasket')
+} %}
+{% set transLabels = {
+    availsizeonesize: transLabels.availsizeonesize|default('') ?: trans('GuardiansBasicB2B::Template.availsizeonesize')
+} %}
+{% set tagListAttributeMaps = (cardAttributeMap ?? null) is null
+    ? getCardAttributeMaps(itemListHomeTopSell|map(item => item.data.variation.itemId), true, itemListHomeTopSell|default([]))
+    : [] %}
+{% for item in itemListHomeTopSell %}
+    <div class="{{ cardColumnClass }}">
+        {% include 'GuardiansBasicB2B::Category.Item.Partials.CategoryListItem' with {
+            'item': item,
+            'currencycheck': cardCurrency ?? 'EUR',
+            'cardAttributeMap': cardAttributeMap ?? tagListAttributeMaps[item.data.variation.itemId] ?? null
+        } %}
+    </div>
+{% endfor %}

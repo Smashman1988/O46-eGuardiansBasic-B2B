@@ -66,7 +66,7 @@ $view = dirname(__DIR__) . '/resources/views/Category/Item/';
 $prefix = 'GuardiansBasicB2B::Category.Item.Partials.';
 $templates = ['layout'=>'{% block PageBody %}{% endblock %}', 'category'=>file_get_contents($view.'CategoryItem.twig'),
     'content'=>file_get_contents($view.'CategoryItemContent.twig'), 'simple'=>file_get_contents($view.'Partials/CategoryGridOnly.twig')];
-foreach (['CategoryListItem','CategoryListItem2','CategoryAttributes','AllItemsLink'] as $name) {
+foreach (['CategoryListItem','CategoryListItem2','CategoryAttributes','AllItemsLink','TagListCards'] as $name) {
     $templates[$prefix.$name] = file_get_contents($view.'Partials/'.$name.'.twig');
 }
 foreach (['Ceres::PageDesign.Macros.LayoutContainer','Ceres::PageDesign.Macros.ItemName',
@@ -74,11 +74,17 @@ foreach (['Ceres::PageDesign.Macros.LayoutContainer','Ceres::PageDesign.Macros.I
     $templates[$name] = '';
 }
 $twig = new \Twig\Environment(new \Twig\Loader\ArrayLoader($templates));
-foreach (['config','plugin_path','queryString','createSeoPage'] as $name) {
+foreach (['config','queryString','createSeoPage'] as $name) {
     $twig->addFunction(new \Twig\TwigFunction($name, callback(function () { return ''; })));
 }
 $twig->addFunction(new \Twig\TwigFunction('getPartial', callback(function () { return 'layout'; })));
-$twig->addFunction(new \Twig\TwigFunction('trans', callback(function ($key) { return $key; })));
+$translationCalls = [];
+$pathCalls = 0;
+$twig->addFunction(new \Twig\TwigFunction('plugin_path', callback(function ($theme) use (&$pathCalls) { $pathCalls++; return ''; })));
+$twig->addFunction(new \Twig\TwigFunction('trans', callback(function ($key) use (&$translationCalls) {
+    $translationCalls[$key] = ($translationCalls[$key] ?? 0) + 1;
+    return $key;
+})));
 $twig->addFunction(new \Twig\TwigFunction('getAttributesWithImages', [$ext,'getAttributesWithImages']));
 $batch = false;
 $twig->addFunction(new \Twig\TwigFunction('getCardAttributeMaps', callback(function ($ids, $firstBoxOnly = false) use ($ext,&$batch) {
@@ -192,7 +198,7 @@ $tagLists = [];
 foreach (['Homepage/Homepage'=>['12',15], 'StaticPages/Topseller'=>['8',50],
           'StaticPages/Neuheiten'=>['7',50], 'StaticPages/Abverkauf'=>['9',50]] as $path => [$tag, $limit]) {
     $source = file_get_contents(dirname(__DIR__).'/resources/views/'.$path.'.twig');
-    $beforeTagSource = isset($argv[3]) ? file_get_contents($argv[3].'/'.basename($path).'.twig') : $source;
+    $beforeTagSource = isset($argv[3]) && $argv[3] !== '-' ? file_get_contents($argv[3].'/'.basename($path).'.twig') : $source;
     $twig->getLoader()->setTemplate($path, $source);
     $twig->getLoader()->setTemplate($path.'.before', $beforeTagSource);
     foreach ([[], range(100, 99+$limit), [100,101,100]] as $ids) {
@@ -233,6 +239,44 @@ foreach (['Homepage/Homepage'=>['12',15], 'StaticPages/Topseller'=>['8',50],
         }
     }
 }
+$tagContext = [];
+if (isset($argv[4])) {
+    foreach (['Homepage/Homepage'=>15,'StaticPages/Abverkauf'=>50,'StaticPages/Neuheiten'=>50,'StaticPages/Topseller'=>50] as $path=>$count) {
+        $twig->getLoader()->setTemplate('prior',file_get_contents($argv[4].'/'.basename($path).'.twig'));
+        $list = new class {
+            public $documents;
+            function getItemList(...$args) {return ['documents'=>$this->documents];}
+        };
+        $checkout = new class {
+            public $reads;
+            function getCurrencyData() {$this->reads++; return ['name'=>'CHF'];}
+        };
+        $list->documents = array_map(function ($id) {
+            return ['data'=>['variation'=>['id'=>$id,'itemId'=>$id],'item'=>['manufacturer'=>['logo'=>'https://cdn02.outlet46.de/frontend/vendor/sample.jpg']],
+                'images'=>['all'=>[['urlPreview'=>'/photo/'.($id % 2)]]],
+                'prices'=>['default'=>['unitPrice'=>['value'=>5,'formatted'=>'5 CHF']]]]];
+        },range(100,99+$count));
+        $ctx = ['services'=>['itemList'=>$list,'checkout'=>$checkout],'cardAttributeMap'=>['attributes'=>[],'availableSizes'=>['any'=>true]]];
+        foreach (['prior',$path] as $version) {
+            $translationCalls=[]; $pathCalls=$checkout->reads=0;
+            $html=$twig->render($version,$ctx);
+            $after=$version !== 'prior';
+            if ($path === 'StaticPages/Topseller' && getenv('O46_TAG_PREVIEW_DIR')) {
+                file_put_contents(getenv('O46_TAG_PREVIEW_DIR').'/tags-'.($after?'after':'before').'.html',$html);
+            }
+            $onesize=$translationCalls['GuardiansBasicB2B::Template.availsizeonesize'] ?? 0;
+            check($onesize===($after?1:$count),'One-size translation count '.$version);
+            check(substr_count($html,'/images/vendors/sample.jpg')===$count,'Vendor logos '.$version);
+            check(substr_count($html,'?currency=CHF')===($after?3*$count:0),'Currency links '.$version);
+            check(substr_count(html_entity_decode($html),'currency=CHF&quickViewItem=true')===($after?$count:0),'Quickview currency '.$version);
+            check(substr_count($html,'>GuardiansBasicB2B::Template.inbasket</button>')===($after?$count:0),'Button labels '.$version);
+            $tagContext[$path][$after?'after':'before']=['oneSize'=>$onesize,'pluginPath'=>$pathCalls,'currency'=>$checkout->reads,'cards'=>$count];
+        }
+        $stats=$tagContext[$path];
+        check($stats['before']['pluginPath']-$stats['after']['pluginPath']===$count-1,'Vendor path saving '.$path);
+        check($stats['after']['currency']-$stats['before']['currency']===1,'One list-wide currency lookup '.$path);
+    }
+}
 $service->omit = true;
 try { $ext->getCardAttributeMaps([100]); throw new \RuntimeException('Missing map silently accepted'); }
 catch (\UnexpectedValueException $expected) { check(strpos($expected->getMessage(),'100') !== false,'Wrong missing key'); }
@@ -269,6 +313,6 @@ foreach ([20,21] as $itemId) {
     check($choice['rows'] === [$itemId*10+1=>[false,[9=>1],'Paar'],$itemId*10+2=>[$itemId===20,[9=>2],'Paar']], 'Incomplete stock flags or variant IDs');
     check($choice['names'][9]['values'] === [1=>'Grün',2=>'Rot'] && !isset($choice['afterKey']), 'Incomplete labels or cursor');
 }
-file_put_contents($argv[2],json_encode(['renders'=>$report,'recommendations'=>$recommendations,'tagLists'=>$tagLists,'contextIsolation'=>true,'missingResult'=>true],JSON_PRETTY_PRINT));
+file_put_contents($argv[2],json_encode(['renders'=>$report,'recommendations'=>$recommendations,'tagLists'=>$tagLists,'tagContext'=>$tagContext,'contextIsolation'=>true,'missingResult'=>true],JSON_PRETTY_PRINT));
 echo count($report)." list, ".count($recommendations)." recommendation and ".count($tagLists)." tag-list matching renders, language isolation and missing-result check passed.\n";
 }

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The red header heart and centred wishlist cards show the saved variation, dealer price, applicable quantity tier and comparable RRP. The native quantity selector and purchase path for variations with order restrictions are retained. The basket confirmation appears after an accepted addition.
+- The optional ShopBuilder class `o46-basket-layout` centres two basket columns of up to 750 px each with a 16 px gap. Existing native coupon inputs support keyboard disclosure and open when a coupon is confirmed. Payment method logos use a maximum height of 40 px.
+- Search returns twelve items per page in DE, EN, FR, IT and ES. At a full category page near the estimated end, a variation-ID lookup on the next page corrects surplus pagination links.
+- Tag-list product links use the current currency and purchase actions use the translated label. The one-size label and vendor path are resolved once per list. Login and newsletter content loads the facets script when filter data is present.
+
 - The price filter accepts IO's one-sided and two-sided price ranges. Checkbox counts are still validated and options are created when their group opens.
 - Product pages and Quickview now show how many more units of each variation can be added, taking confirmed basket quantities and order limits into account. For explicit IO net prices, matrix line totals follow the basket's per-unit rounding.
 - The linked wishlist page uses its existing ShopBuilder heading when present and falls back to the category title.

@@ -4,6 +4,99 @@
 }
 
 
+.o46-coupon {
+    container: o46-coupon / inline-size;
+    font-size: 16px;
+    position: relative;
+    background: #f5f5f5;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    color: #292929;
+}
+.o46-coupon > summary {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: inherit;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
+}
+.o46-coupon > summary::-webkit-details-marker { display: none; }
+.o46-coupon > summary:focus-visible { outline: 2px solid #63794e; outline-offset: -3px; }
+.o46-coupon > summary svg { flex: none; }
+.o46-coupon > summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: -4px 2px 0 auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+.o46-coupon[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.o46-coupon__body { padding: 0 12px 12px; }
+.o46-coupon__body .input-group { display: flex; flex-wrap: nowrap; }
+.o46-coupon__body .input-group .form-control { flex: 1 1 0; min-width: 0; width: auto; }
+.o46-coupon__body .input-group-btn { flex: none; width: auto; }
+.o46-coupon__body .input-group .form-control,
+.o46-coupon__body .input-group-btn .btn { box-sizing: border-box; height: 40px; }
+.o46-coupon__body .input-group-btn .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+/* Keep room for the translated placeholder and action in smaller ShopBuilder columns. */
+@container o46-coupon (max-width: 45em) {
+    .o46-coupon__body { padding-inline: 6px; }
+    .o46-coupon__body .input-group .form-control,
+    .o46-coupon__body .input-group-btn .btn { padding-inline: 6px; }
+    .o46-coupon__body .input-group-btn .fa-gift { display: none; }
+}
+@container o46-coupon (max-width: 24em) {
+    .o46-coupon__body .input-group { flex-wrap: wrap; row-gap: 4px; }
+    .o46-coupon__body .input-group .form-control { flex-basis: 14.75em; }
+    .o46-coupon__body:lang(en) .input-group .form-control { flex-basis: 10.25em; }
+}
+
+/* The native summary keeps both the label and the far-right arrow clickable. */
+@container o46-coupon (min-width: 42.5em) {
+    .o46-coupon[open] > summary {
+        float: inline-start;
+        padding-inline-end: 10px;
+    }
+    .o46-coupon[open] > summary::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 40px;
+    }
+    .o46-coupon[open] > summary::after {
+        position: absolute;
+        inset-inline-end: 16px;
+        top: 50%;
+        margin: 0;
+        transform: translateY(-25%) rotate(225deg);
+    }
+    .o46-coupon[open] > .o46-coupon__body {
+        display: flow-root;
+        margin-inline-end: 40px;
+        padding: 2px 0;
+    }
+}
+
 .input-group .form-control:not(:first-child), .input-group-addon:not(:first-child), .input-group-btn:not(:first-child) > .btn, .input-group-btn:not(:first-child) > .btn-group > .btn, .input-group-btn:not(:first-child) > .dropdown-toggle, .input-group-btn:not(:last-child) > .btn:not(:first-child), .input-group-btn:not(:last-child) > .btn-group:not(:first-child) > .btn {
     border-bottom-left-radius: 0;
     border-top-left-radius: 0;
@@ -12936,8 +13029,13 @@ html.ie .cmp-paginator {
     -webkit-box-align: center;
     align-items: center;
 }
-div.payment-method-select > div > ul > li:nth-child(2) > label > div.icon > img {
-    max-height: 50px;
+.payment-method-select .provider-select-label > .icon > img {
+    display: block;
+    max-width: 100%;
+    max-height: 40px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 .cmp-method-list .method-list-item.has-error label,
 .cmp-method-list .method-list-item.has-error .label {
@@ -16297,6 +16395,34 @@ span.feedback-item-title {
     margin-left: 0px !important;
 }
 
+/* ShopBuilder supplies the 50/50 columns and their mobile stacking. The
+   reservation notice is the code widget immediately before the marked row. */
+.o46-basket-layout.widget-grid,
+.widget-code:has(+ .o46-basket-layout) {
+    --o46-basket-inset: 5px;
+}
+.widget-code:has(+ .o46-basket-layout) > .widget-inner > div:only-child {
+    /* The saved notice has an inline 10px left padding. */
+    padding-inline-start: var(--o46-basket-inset) !important;
+}
+.o46-basket-layout.widget-grid {
+    margin-inline: 0;
+}
+.o46-basket-layout > .widget-inner,
+.o46-basket-layout > .widget-inner > div {
+    min-width: 0;
+}
+@media (min-width: 768px) {
+    .o46-basket-layout.widget-grid,
+    .widget-code:has(+ .o46-basket-layout) {
+        /* Two 750px content columns and the 16px gap. */
+        --o46-basket-inset: max(15px, calc((100% - 1516px) / 2));
+    }
+    .o46-basket-layout.widget-grid { padding-inline: var(--o46-basket-inset); }
+    .o46-basket-layout > .widget-inner { padding-inline: 0; }
+    .o46-basket-layout > .widget-inner:first-child { padding-inline-end: 8px; }
+    .o46-basket-layout > .widget-inner:last-child { padding-inline-start: 8px; }
+}
 .category-product-list.o46-live-grid-four {
     display: flex;
     flex-wrap: wrap;
