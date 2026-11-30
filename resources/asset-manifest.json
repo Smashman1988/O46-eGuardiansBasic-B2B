@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 4,
+  "assets": {
+    "css/checkout.min.css": {
+      "version": 1,
+      "sha256": "41f592064ca08cc70901df6d1eb62a2850d28a7dbe554382504a9a54863a7f8f"
+    },
+    "css/contact-widget.css": {
+      "version": 3,
+      "sha256": "89b76b4c91f2127ee9d06a90faaa711ccdba5708ae01b59bd872a994664f34cf"
+    },
+    "css/main.min.css": {
+      "version": 42,
+      "sha256": "af929037c715628b6412353dabfad915117eb87e9f0e59b0d71b4100b07e6120"
+    },
+    "js/cat.min.js": {
+      "version": 11,
+      "sha256": "77318094d70b254d73686ef0cadc0be68af560d8ac71c6ca67b0cd706474bdc4"
+    },
+    "js/core.min.js": {
+      "version": 31,
+      "sha256": "55df74f5d3c2141c691bb682ed70930bb5e6dcd9989feecdc6c0e43bdb99441c"
+    },
+    "js/facets.min.js": {
+      "version": 2,
+      "sha256": "838495844a40d52b99cc50f1e7ef69be19dcaa27a5d3ec4591c0bc8b462cd2f3"
+    },
+    "js/item.min.js": {
+      "version": 15,
+      "sha256": "a5bd5ac8acb6fc6e9a091900c9e80250fdc3dbf714f9e104d2b2b049fcaadbb3"
+    },
+    "js/jquery-3.7.1.min.js": {
+      "version": 1,
+      "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+    },
+    "js/magiczoom.min.js": {
+      "version": 1,
+      "sha256": "1e23342e39817586c448d281818f8e8e255d4183baa6bbcef3c24c6d52eeb81e"
+    },
+    "js/main.min.js": {
+      "version": 7,
+      "sha256": "0347bd5cdfe58c7317f683082b8c89ec78bbbc44afe3852499462d679fcc25b4"
+    },
+    "js/matrix.min.js": {
+      "version": 6,
+      "sha256": "959a27f952dd5c8db756dae42cede07bda799873d808b117356c4e4f4f050ad6"
+    },
+    "js/vue.min.js": {
+      "version": 5,
+      "sha256": "9fff0a52227f80baf14aaeab9b6875a2470b03f5ac9da7a2c5fc13bfa5185422"
+    }
+  }
+}

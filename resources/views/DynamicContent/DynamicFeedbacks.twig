@@ -1,6 +1,7 @@
-{% import "GuardiansBasic::Category.Macros.render-rating" as Rating %}
+{% import "GuardiansBasicB2B::Category.Macros.render-rating" as Rating %}
 
 {% set itemFeedbacks = feedbackItems %}
+{% set reviewSchemaEmitted = false %}
 
 <div class="row">
     {% for feedbackEntrie in itemFeedbacks.entries %}
@@ -22,13 +23,10 @@
                             <strong>
                                 <span>
                                     {% set customerNameFeedback = feedbackEntrie.sourceRelation[0].sourceRelationLabel | split(' ', 2) %}
-                                    {% if customerNameFeedback[1] %}
-                                        {{ customerNameFeedback[0] ~ ' ' ~ customerNameFeedback[1]|first ~ '.' }}
-                                    {% else %}
-                                        {{ customerNameFeedback[0] }}
-                                    {% endif %}
+                                    {% set publicAuthor = customerNameFeedback[1]|default('') ? customerNameFeedback[0] ~ ' ' ~ customerNameFeedback[1]|first ~ '.' : customerNameFeedback[0] %}
+                                    {{ publicAuthor }}
                                     {% if feedbackEntrie.feedbackComment.comment.message %}
-                                        {{ trans("GuardiansBasic::Template.says") }}:
+                                        {{ trans("GuardiansBasicB2B::Template.says") }}:
                                     {% endif %}
                                 </span>
                             </strong>
@@ -37,7 +35,7 @@
 
                         <div class="col-12 nopadding disp-flexi">
                             <div class="col-8 fontGreen nopadding txt-al-start">
-                                <span><span class="icon-ok mr-1"></span>{{ trans("GuardiansBasic::Template.verifiedbuy") }}</span>
+                                <span><span class="icon-ok mr-1"></span>{{ trans("GuardiansBasicB2B::Template.verifiedbuy") }}</span>
                             </div>
                             <div class="col-4 feedback-rating mb-1 nopadding txt-al-end">
                                 {{ Rating.renderRatingStatic(feedbackEntrie.feedbackRating.rating.ratingValue) }}
@@ -48,14 +46,14 @@
                             <div class="feedback clearfix italic" data-eg-feedbackitem data-eg-feedbackvalue="{{ feedbackEntrie.feedbackRating.rating.ratingValue }}" data-eg-feedbackdate="{{ feedbackEntrie.updatedAt }}">
                                 <div class="feedback-comment">
                                     <p class="feedback-comment-title">
-                                        {{ trans("GuardiansBasic::Template.Outlet46deteamanswer") }}
+                                        {{ trans("GuardiansBasicB2B::Template.Outlet46deteamanswer") }}
                                     </p>
                                     <p class="feedback-comment-text mb-1">
                                         <span class="feedback-info-segment">
                                             <span class="icon-user"></span>
                                             <strong>
                                                 <span>
-                                                    {{ feedbackEntrie.replies[0].sourceRelation[0].sourceRelationLabel }} {{ trans("GuardiansBasic::Template.says") }}:
+                                                    {{ feedbackEntrie.replies[0].sourceRelation[0].sourceRelationLabel }} {{ trans("GuardiansBasicB2B::Template.says") }}:
                                                 </span>
                                             </strong>
                                         </span>
@@ -69,27 +67,28 @@
             </div>
 
             {# ✅ JSON-LD structured data: NUR EINMAL für die erste Bewertung #}
-            {% if loop.first %}
+            {% if not reviewSchemaEmitted %}
+                {% set reviewSchemaEmitted = true %}
                 <script type="application/ld+json">
-                {
+                {{ {
                     "@context": "http://schema.org/",
                     "@type": "Product",
-                    "@id": "{{ itemData.variation.id | default('') }}",
+                    "@id": itemData.variation.id | default('') ~ '',
                     "review": [{
                         "@type": "Review",
                         "author": {
                             "@type": "Person",
-                            "name": "{{ customerNameFeedback[0] }} {{ customerNameFeedback[1]|default('') }}"
+                            "name": publicAuthor
                         },
-                        "datePublished": "{{ feedbackEntrie.createdAt }}",
-                        "reviewBody": "{{ feedbackEntrie.feedbackComment.comment.message }}",
-                        "name": "{{ feedbackEntrie.title }}",
+                        "datePublished": feedbackEntrie.createdAt ~ '',
+                        "reviewBody": feedbackEntrie.feedbackComment.comment.message ~ '',
+                        "name": feedbackEntrie.title ~ '',
                         "reviewRating": {
                             "@type": "Rating",
-                            "ratingValue": "{{ feedbackEntrie.feedbackRating.rating.ratingValue }}"
+                            "ratingValue": feedbackEntrie.feedbackRating.rating.ratingValue ~ ''
                         }
                     }]
-                }
+                }|json_encode(15)|raw }}
                 </script>
             {% endif %}
         {% endif %}

@@ -2,151 +2,167 @@
 {% extends getPartial('page-design') %}
 {% import "Ceres::PageDesign.Macros.LayoutContainer" as LayoutContainer %}
 {# === Basisdaten sammeln === #}
+{% set pdpQuickview = request.get('quickViewItem') is not empty %}
 {% set itemData = item.documents[0].data %}
-          {% set attributeCache = {
-    46: trans("GuardiansBasic::Template.mainmaterial"),
-    115: trans("GuardiansBasic::Template.materialcomposition"),
-    105: trans("GuardiansBasic::Template.materialconstruction"),
-    196: trans("GuardiansBasic::Template.lining"),
-    197: trans("GuardiansBasic::Template.insole"),
-    198: trans("GuardiansBasic::Template.outsole"),
-    7: trans("GuardiansBasic::Template.colour"),
-    107: trans("GuardiansBasic::Template.ablution"),
-    108: trans("GuardiansBasic::Template.style"),
-    122: trans("GuardiansBasic::Template.producttype"),
-    111: trans("GuardiansBasic::Template.cutout"),
-    73: trans("GuardiansBasic::Template.mfit"),
-    127: trans("GuardiansBasic::Template.shoewidth"),
-    110: trans("GuardiansBasic::Template.fitcut"),
-    109: trans("GuardiansBasic::Template.waistband"),
-    123: trans("GuardiansBasic::Template.sleevelength"),
-    124: trans("GuardiansBasic::Template.sleevetype"),
-    106: trans("GuardiansBasic::Template.dimensions"),
-    118: trans("GuardiansBasic::Template.length"),
-    119: trans("GuardiansBasic::Template.stridelength"),
-    125: trans("GuardiansBasic::Template.heelheight"),
-    102: trans("GuardiansBasic::Template.movementtype"),
-    103: trans("GuardiansBasic::Template.display"),
-    101: trans("GuardiansBasic::Template.careinstructions"),
-    104: trans("GuardiansBasic::Template.clasp")
+{% set rawFeedbackCount = itemData.item.feedbackCount ?? null %}
+{% set pdpFeedbackCount = rawFeedbackCount is not iterable and rawFeedbackCount is not same as(true) and rawFeedbackCount matches '/^[0-9]+$/D' ? rawFeedbackCount : null %}
+{% set ratingValue = itemData.item.feedbackDecimal ?? null %}
+{% set validRating = ratingValue is not iterable and ratingValue is not same as(true) and ratingValue matches '/^[1-5](?:[.][0-9]+)?$/D' and ratingValue <= 5 %}
+{# Detail properties and recommendation cards are omitted from Quickview. #}
+{% if request.get('quickViewItem') is empty %}
+{% set attributeCache = {
+    46: trans("GuardiansBasicB2B::Template.mainmaterial"),
+    115: trans("GuardiansBasicB2B::Template.materialcomposition"),
+    105: trans("GuardiansBasicB2B::Template.materialconstruction"),
+    196: trans("GuardiansBasicB2B::Template.lining"),
+    197: trans("GuardiansBasicB2B::Template.insole"),
+    198: trans("GuardiansBasicB2B::Template.outsole"),
+    7: trans("GuardiansBasicB2B::Template.colour"),
+    107: trans("GuardiansBasicB2B::Template.ablution"),
+    108: trans("GuardiansBasicB2B::Template.style"),
+    122: trans("GuardiansBasicB2B::Template.producttype"),
+    111: trans("GuardiansBasicB2B::Template.cutout"),
+    73: trans("GuardiansBasicB2B::Template.mfit"),
+    127: trans("GuardiansBasicB2B::Template.shoewidth"),
+    110: trans("GuardiansBasicB2B::Template.fitcut"),
+    109: trans("GuardiansBasicB2B::Template.waistband"),
+    123: trans("GuardiansBasicB2B::Template.sleevelength"),
+    124: trans("GuardiansBasicB2B::Template.sleevetype"),
+    106: trans("GuardiansBasicB2B::Template.dimensions"),
+    118: trans("GuardiansBasicB2B::Template.length"),
+    119: trans("GuardiansBasicB2B::Template.stridelength"),
+    125: trans("GuardiansBasicB2B::Template.heelheight"),
+    102: trans("GuardiansBasicB2B::Template.movementtype"),
+    103: trans("GuardiansBasicB2B::Template.display"),
+    101: trans("GuardiansBasicB2B::Template.careinstructions"),
+    104: trans("GuardiansBasicB2B::Template.clasp")
 } %}
 {% set translations = {
-    tSustainability: trans("GuardiansBasic::Template.sustainability"),
-    tAvailSizes: trans("GuardiansBasic::Template.availsizes"),
-    tStatt: trans("GuardiansBasic::Template.statt"),
-    tInBasket: trans("GuardiansBasic::Template.inbasket")
+    tSustainability: trans("GuardiansBasicB2B::Template.sustainability"),
+    tAvailSizes: trans("GuardiansBasicB2B::Template.availsizes"),
+    tStatt: trans("GuardiansBasicB2B::Template.statt"),
+    tInBasket: trans("GuardiansBasicB2B::Template.inbasket")
 } %}
 {% set transLabels = {
-    availsizedeal: trans("GuardiansBasic::Template.availsizedeal"),
-    availsizeonesize: trans("GuardiansBasic::Template.availsizeonesize"),
-    morethen18: trans("GuardiansBasic::Template.morethen18")
+    availsizedeal: trans("GuardiansBasicB2B::Template.availsizedeal"),
+    availsizeonesize: trans("GuardiansBasicB2B::Template.availsizeonesize"),
+    morethen18: trans("GuardiansBasicB2B::Template.morethen18")
 } %}
+{% endif %}
 {% set itemId = itemData.item.id %}
 {% set variationId = itemData.variation.id %}
-{% set mainImg = itemData.images.all | orderByKey('position') | first %}
+{% set sortedItemImages = [] %}
+{% set galleryUrls = [] %}
+{% for photo in itemData.images.all|default([])|orderByKey('position') %}
+    {% set full = photo.url|default(photo.urlLarge|default(photo.urlMiddle|default(photo.urlPreview|default('')))) %}
+    {% if full|trim is not empty and full not in galleryUrls %}
+        {% set galleryUrls = galleryUrls|merge([full]) %}
+        {% set sortedItemImages = sortedItemImages|merge([{'url': full, 'urlMiddle': photo.urlMiddle|default(full), 'urlSecondPreview': photo.urlSecondPreview|default(photo.urlPreview|default(photo.urlMiddle|default(full)))}]) %}
+    {% endif %}
+{% endfor %}
+{% set mainImg = sortedItemImages|first %}
+{% set galleryCount = sortedItemImages|length %}
 
 {# === Services & Daten === #}
 {% set detailurl = services.url.getCanonicalURL() %}
 {% set variationsWithAttributes = services.item.getVariationAttributeMap(itemId) %}
-{% set variationList = services.item.getVariationList(itemId, true) %}
 {% set basketItems = services.basket.getBasketForTemplate() %}
-{% set basePriceList = getBasePriceList(variationList) %}
-{% set crossSellingList = services.item.getItemCrossSellingList(itemId) %}
+{% set pdpBasketForHeader = basketItems %}
+{% if request.get('quickViewItem') is empty %}{% set crossSellingList = services.item.getItemCrossSellingList(itemId) %}{% endif %}
 {% set enabledRoutes = config("IO.routing.enabled_routes") | split(', ') %}
 {% set lang = services.localizationRepository.getLanguage() %}
-{% set itemAttributes = services.item.getAttributeNameMap(itemId) %}
-{% set isInWishList = services.wishList.isItemInWishList(variationId) %}
+{% if request.get('quickViewItem') is empty %}{% set itemAttributes = services.item.getAttributeNameMap(itemId) %}{% endif %}
+{# IO includes this customer's variation IDs in the basket prepared above. #}
+{% set isInWishList = variationId matches '/^[1-9][0-9]*$/D' and basketItems.itemWishListIds is defined and basketItems.itemWishListIds is iterable
+    ? variationId in basketItems.itemWishListIds
+    : services.wishList.isItemInWishList(variationId) %}
+{% set savedWishIds = basketItems.itemWishListIds is iterable ? basketItems.itemWishListIds : (isInWishList ? [variationId] : []) %}
+{% if not pdpQuickview and not isInWishList and savedWishIds %}
+    {% set isInWishList = variationsWithAttributes|filter(v => v.variationId in savedWishIds)|length > 0 %}
+{% endif %}
 {% set itemPrices = itemData.prices %}
-{% set hasRRP = itemPrices.rrp is defined and itemPrices.rrp.price.value != 0 and itemPrices.rrp.price.value > itemPrices.default.unitPrice.value %}
+{% set unitPriceValue = itemPrices.default.unitPrice.value ?? '' %}
+{% set rrpUnitValue = itemPrices.rrp.unitPrice.value ?? '' %}
+{% set pricePattern = '/^[0-9]+(?:[.][0-9]+)?(?:e[+-]?[0-9]+)?$/iD' %}
+{% set hasUnitPrice = unitPriceValue matches pricePattern %}
+{% set hasRRP = hasUnitPrice and rrpUnitValue matches pricePattern and rrpUnitValue > unitPriceValue %}
  
 {% import "Ceres::PageDesign.Macros.ItemName" as ItemName %}
 {% block PartialHead %}
 {% if isQuickView %}
-    <link rel="preload" href="{{ itemData.images.all[0].urlMiddle }}" as="image">
-{% set vendorlogo = itemData.item.manufacturer.logo | replace({'https://cdn02.outlet46.de/frontend/vendor/': 'https://cdn02.outlet46.de/plugin/427/guardiansbasic/images/vendors/'}) %}
+{% if mainImg.urlMiddle is not empty %}
+    <link rel="preload" href="{{ mainImg.urlMiddle }}" as="image">
+{% endif %}
+{% set vendorlogo = itemData.item.manufacturer.logo | replace({'https://cdn02.outlet46.de/frontend/vendor/': plugin_path('GuardiansBasicB2B') ~ '/images/vendors/'}) %}
 {% if vendorlogo and itemData.item.manufacturer.url is not empty %}
 <link rel="preload" href="{{ vendorlogo }}" as="image">    
 {% elseif itemData.item.manufacturer.logo and itemData.item.manufacturer.url is not empty %}
 <link rel="preload" href="{{ itemData.item.manufacturer.logo }}" as="image">{% endif %}
-{% endif %}
     {% embed getPartial('page-metadata') %}
         {% block title          ItemName.get(itemData | itemName, itemData.variation.bundleType) %}
         {% block description    itemData.texts.metaDescription %}
         {% block keywords       itemData.texts.keywords %}
         {% block image          itemData.images.all[0].url %}
         {% block schemaOrg %}
-            {
-                "@context"      : "http://schema.org/",
-                "@type"         : "Product",
-                "@id"           : "{{ itemData.variation.id }}",
-                "name"          : "{{ ItemName.get(itemData | itemName, itemData.variation.bundleType) | trim }}",
-                "category"      : "{{ defaultCategory.details[0].name | raw  }}",
-                "releaseDate"   : "{{ itemData.variation.releasedAt }}",
-                "image"         : "{{ itemData.images.all[0].urlMiddle }}",
-                "identifier"    : "{{ itemData.variation.id }}",
-                "description"   : "{{ itemData.texts.description | striptags | filterTabs }}",
-                "disambiguatingDescription" : "{{ itemData.texts.shortDescription }}",
-                "brand"         : {
-                    "@type"         : "Brand",
-                    "name"          : "{{ itemData.item.manufacturer.externalName }}"
-                },
-                "manufacturer"  : {
-                    "@type"         : "Organization",
-                    "name"          : "{{ itemData.item.manufacturer.externalName }}"
-                },
-                "sku"           : "{{ itemData.variation.number }}",
-                "gtin13"          : "{{ itemData.barcodes[0].code }}",
-                "offers": {
-                    "@type"         : "Offer",
-                    "priceCurrency" : "{{ itemData.prices.default.currency }}",
-                    "price"         : "{{ itemData.prices.default.unitPrice.value | number_format(2, '.', '') }}",
-                    "priceValidUntil": "2040-11-20",
-                    "url"           : "{{ detailurl }}",
-                    {% if itemData.prices.default.baseLot > 0 %}
-                    "priceSpecification": {
-                        "@type": "UnitPriceSpecification",
-                        "price": "{{ item.documents[0].data.prices.default.baseSinglePrice | number_format(2, '.', '') }}",
-                        "priceCurrency": "{{ item.documents[0].data.prices.default.currency }}",
-                        "priceValidUntil": "2040-11-20",
-                        "referenceQuantity": {
-                            "@type": "QuantitativeValue",
-                            "value": "{{ item.documents[0].data.prices.default.baseLot }}",
-                            "unitCode": "{{ item.documents[0].data.prices.default.baseUnit }}"
-                        }
-                    },
+            {% set offer = {
+                '@type': 'Offer', 'priceCurrency': itemData.prices.default.currency ~ '',
+                'priceValidUntil': '2040-11-20', 'url': detailurl ~ '',
+                'availability': itemData.variation.availability.mappedAvailability ~ '',
+                'itemCondition': conditionOfItem ~ '', 'serialNumber': itemData.variation.number ~ ''
+            } %}
+            {% if hasUnitPrice %}
+                {% set offer = offer|merge({'price': unitPriceValue|number_format(2, '.', '')}) %}
+            {% endif %}
+            {% set basePrice = itemData.prices.default.baseSinglePrice ?? null %}
+            {% if itemData.prices.default.baseLot > 0 and basePrice matches pricePattern %}
+                {% set offer = offer|merge({'priceSpecification': {
+                    '@type': 'UnitPriceSpecification', 'price': basePrice|number_format(2, '.', ''),
+                    'priceCurrency': offer.priceCurrency, 'priceValidUntil': offer.priceValidUntil,
+                    'referenceQuantity': {'@type': 'QuantitativeValue', 'value': itemData.prices.default.baseLot ~ '',
+                        'unitCode': itemData.prices.default.baseUnit ~ ''}
+                }}) %}
+            {% endif %}
+            {# The Ceres macro renders an HTML label. JSON-LD needs its text content. #}
+            {% set schemaName = ItemName.get(itemData|itemName, itemData.variation.bundleType)|trim|replace({'&lt;':'<', '&gt;':'>', '&quot;':'"', '&#039;':"'", '&amp;':'&'}) %}
+            {% set product = {
+                '@context': 'http://schema.org/', '@type': 'Product', '@id': itemData.variation.id ~ '',
+                'name': schemaName,
+                'category': defaultCategory.details[0].name ~ '', 'releaseDate': itemData.variation.releasedAt ~ '',
+                'image': itemData.images.all[0].urlMiddle ~ '', 'identifier': itemData.variation.id ~ '',
+                'description': itemData.texts.description|default('')|striptags|filterTabs,
+                'disambiguatingDescription': itemData.texts.shortDescription ~ '',
+                'brand': {'@type': 'Brand', 'name': itemData.item.manufacturer.externalName ~ ''},
+                'manufacturer': {'@type': 'Organization', 'name': itemData.item.manufacturer.externalName ~ ''},
+                'sku': itemData.variation.number ~ '', 'offers': offer,
+                'depth': {'@type': 'QuantitativeValue', 'value': '0'},
+                'width': {'@type': 'QuantitativeValue', 'value': '0'},
+                'height': {'@type': 'QuantitativeValue', 'value': '0'},
+                'weight': {'@type': 'QuantitativeValue', 'value': itemData.variation.weightG ~ ''}
+            } %}
+            {% set untypedGtin = '' %}
+            {% for barcode in itemData.barcodes|default([]) %}
+                {% set type = barcode.type|default(barcode.barcodeType|default(''))|trim|upper %}
+                {% if product.gtin13 is not defined and barcode.code matches '/^[0-9]{13}$/D' %}
+                    {% if type in ['GTIN_13', 'EAN_13', 'EAN13', 'EAN'] %}
+                        {% set product = product|merge({'gtin13': barcode.code ~ ''}) %}
+                    {% elseif type == '' and untypedGtin == '' %}
+                        {% set untypedGtin = barcode.code ~ '' %}
                     {% endif %}
-                    "availability"  : "{{ itemData.variation.availability.mappedAvailability }}",
-                    "itemCondition" : "{{ conditionOfItem }}",
-                    "serialNumber"  : "{{ itemData.variation.number }}"
-                },
-                "depth": {
-                    "@type"         : "QuantitativeValue",
-                    "value"         : "0"
-                },
-                "width": {
-                    "@type"         : "QuantitativeValue",
-                    "value"         : "0"
-                },
-                "height": {
-                    "@type"         : "QuantitativeValue",
-                    "value"         : "0"
-                },
-                "weight": {
-                    "@type"         : "QuantitativeValue",
-                    "value"         : "{{ itemData.variation.weightG }}"
-                }
-                {% if itemData.item.feedbackCount > 0 %}
-                    ,"aggregateRating": {
-                      "@type": "AggregateRating",
-                      "ratingValue": "{{ itemData.item.feedbackDecimal }}",
-                      "ratingCount": "{{ itemData.item.feedbackCount }}",
-                      "bestRating": "5",
-                      "worstRating": "1"
-                    }
                 {% endif %}
-            }
+            {% endfor %}
+            {% if product.gtin13 is not defined and untypedGtin != '' %}
+                {% set product = product|merge({'gtin13': untypedGtin}) %}
+            {% endif %}
+            {% if pdpFeedbackCount > 0 and validRating %}
+                {% set product = product|merge({'aggregateRating': {
+                    '@type': 'AggregateRating', 'ratingValue': itemData.item.feedbackDecimal ~ '',
+                    'ratingCount': itemData.item.feedbackCount ~ '', 'bestRating': '5', 'worstRating': '1'
+                }}) %}
+            {% endif %}
+            {{ product|json_encode(15)|raw }}
         {% endblock %}
     {% endembed %}
+{% endif %}
 {% endblock %}
 {% block PageBody %}
 {% if not isQuickView %}
@@ -169,26 +185,24 @@
         <div class="d-lg-block clearfix">
             {% if isQuickView %}
             <div class="col-12 col-xl-6 pull-lg-left stickyarticle z-index1">
-                <div class="row">                   
-                    <div class="col-md-2 col-lg-2 col-xl-2 d-none d-md-block">
-                        {% if itemData.images.all | length>1 %}
+                <div class="row eg-item-gallery">
+                    <div class="col-md-2 col-lg-2 col-xl-2 d-none d-md-block eg-gallery-thumbnails">
+
                          {% set stepIndex = 0 %}
                         <div class="single-prev-images d-none d-md-block">
-                            {% for prevImg in itemData.images.all  | orderByKey('position') %}
+                            {% for prevImg in sortedItemImages %}
                                 <a href="{{ prevImg.url }}" rel="zoom-id:ItemImgZoom" data-image="{{ prevImg.urlMiddle }}" title="{{ itemData | itemName }}" data-stepindex="{{ stepIndex - 3 }}">
                                     <img src="" data-src="{{ prevImg.urlSecondPreview }}" alt="{{ itemData | itemName }}" title="{{ itemData | itemName }}" class="lozad" width="100%" height="100%"/>
                                 </a>
                                 {% set stepIndex = stepIndex+1 %}
                             {% endfor %}
                         </div>
-                        {% endif %}
                     </div>
                     <div class="col-md-10 col-lg-10 col-xl-10">
-                        {% set image = item.data.images.all | first %}
-                        <div class="relative">
+                        <div class="relative eg-gallery-frame" data-eg-gallery-count="{{ galleryCount }}">
                             {% set storeSpecialClass = '' %}
                             {% set storeSpecialTxt = '' %}
-                            {% if  item.data.item.storeSpecial.id == 2 %}
+                            {% if itemData.item.storeSpecial.id == 2 %}
                                 {% set storeSpecialClass = 'i-action-top' %}
                                 {% set storeSpecialTxt = 'Top' %}
                             {% endif %}
@@ -196,27 +210,20 @@
                                 {% set storeSpecialClass = 'i-action-new' %}
                                 {% set storeSpecialTxt = 'Neu' %}
                             {% endif %}
-							{% if hasRRP %}
-                            {% set percent = (1 - itemPrices.default.unitPrice.value / itemPrices.rrp.unitPrice.value ) * -100 %}
-                            {% set percent = percent | number_format(dezimalcount, ',', '.') %}
-							{% set storeSpecialClass = 'i-action-sale' %}
-							{% set storeSpecialTxt = '' %}
-							{% endif %}
-							{% if storeSpecialClass is not empty %}
-							<span class="item-action {{ storeSpecialClass }}">
-                                                            {{ storeSpecialTxt }}<span data-eg-item-rrp-percent>{{ percent }}</span>%
-							</span>  
-							{% endif %}
+                            {% if storeSpecialClass is not empty %}
+                            <span data-eg-item-special class="item-action {{ storeSpecialClass }}{% if hasRRP %} d-none{% endif %}">{{ storeSpecialTxt }}</span>
+                            {% endif %}
+                            <span data-eg-item-discount class="item-action i-action-sale{% if not hasRRP %} d-none{% endif %}"><span data-eg-item-rrp-percent>{{ hasRRP ? ((1 - unitPriceValue / rrpUnitValue) * -100)|number_format(dezimalcount, ',', '.') : '' }}</span>%</span>
                                                         {% for tag in itemData.tags %}
                                                         {% if tag.id == 284 %}
-                                                        <span class="item-action i-action-nachhaltig-item">{{ trans("GuardiansBasic::Template.sustainability") }}</span>
+                                                        <span class="item-action i-action-nachhaltig-item">{{ trans("GuardiansBasicB2B::Template.sustainability") }}</span>
                                                         {% endif %}
                                                         {% endfor %}
                                                         <span class="wishlist-info1">
-				<button aria-label="In die Merkliste" data-eg-event="click" data-eg-handler="watchListTrigger" class="btn btn-watch-h align-items-center justify-content-center btn-secondary wishlist-count1{% if isInWishList %} item-in-wishlist{% endif %}"><span class="icon-heart-o"></span></button>
+				<button type="button" disabled aria-busy="true" title="{{ trans('GuardiansBasicB2B::Template.dialogLoading') }}" aria-label="{{ trans('GuardiansBasicB2B::Template.galleryWishlist') }}" aria-pressed="{{ isInWishList ? 'true' : 'false' }}" data-eg-event="click" data-eg-handler="watchListTrigger" {% if variationsWithAttributes|length > 1 %}aria-haspopup="dialog" aria-controls="eg-wish-picker"{% endif %} class="btn btn-watch-h align-items-center justify-content-center btn-secondary wishlist-count1{% if isInWishList %} item-in-wishlist{% endif %}"><span class="icon-spinner9" aria-hidden="true"></span></button><span data-wish-notice role="status"></span>
                             </span>
-                            <a href="{{ mainImg.url }}" aria-label="{{ itemData | itemName }}" title="{{ itemData | itemName }}" id="ItemImgZoom" class="MagicZoomPlus" data-options="zoomMode: off; transitionEffect: false; lazyZoom: true; cssClass: white-bg; textBtnClose: Closes; textBtnNext: Nexts; textBtnPrev: Previouss; textHoverZoomHint: ; textClickZoomHint: ; textExpandHint:    " data-mobile-options="zoomMode: off; textTouchZoomHint: ; textClickZoomHint: ; textExpandHint: ">
-                                <img fetchpriority="high" src="{{ mainImg.urlMiddle }}" alt="{{ itemData | itemName }}" title="{{ itemData | itemName }}"  width="560px" height="560px">
+                            <a {% if galleryCount %}href="{{ mainImg.url }}"{% endif %} aria-label="{{ itemData | itemName }}" title="{{ itemData | itemName }}" id="ItemImgZoom" class="eg-pdp-photo {% if galleryCount %}MagicZoomPlus{% endif %}" data-options="zoomMode: off; transitionEffect: false; lazyZoom: true; cssClass: white-bg; textBtnClose: {{ trans('GuardiansBasicB2B::Template.facetClose') }}; textBtnNext: {{ trans('GuardiansBasicB2B::Template.galleryNext') }}; textBtnPrev: {{ trans('GuardiansBasicB2B::Template.galleryPrevious') }}; textHoverZoomHint: ; textClickZoomHint: ; textExpandHint:    " data-mobile-options="zoomMode: off; textTouchZoomHint: ; textClickZoomHint: ; textExpandHint: ">
+                                <img fetchpriority="high" {% if galleryCount %}src="{{ mainImg.urlMiddle }}"{% endif %} alt="{{ itemData | itemName }}" title="{{ itemData | itemName }}"  width="560px" height="560px">
                             </a>
                             {# Modeldaten zwischenspeichern – nur ein Loop! #}
                             {% set modelHeight = null %}
@@ -238,23 +245,23 @@
                             <div class="modelinfo-1" style="">
                               <span class="modelinfo-2" style="" data-darkreader-inline-bgcolor="">
                                 <span class="modelinfo-3" style="" data-darkreader-inline-color="">
-                                  {{ trans("GuardiansBasic::Template.ourmodelis") }} ({{ modelHeight }} {{ trans("GuardiansBasic::Template.cmtall") }}
-                                  {% if modelWeight %} - {{ modelWeight }}{{ trans("GuardiansBasic::Template.kg") }}{% endif %})
+                                  {{ trans("GuardiansBasicB2B::Template.ourmodelis") }} ({{ modelHeight }} {{ trans("GuardiansBasicB2B::Template.cmtall") }}
+                                  {% if modelWeight %} - {{ modelWeight }}{{ trans("GuardiansBasicB2B::Template.kg") }}{% endif %})
                                   {% if modelSize %}
-                                    <br>{{ trans("GuardiansBasic::Template.ourmodelwearssize") }}: {{ modelSize }}
+                                    <br>{{ trans("GuardiansBasicB2B::Template.ourmodelwearssize") }}: {{ modelSize }}
                                   {% endif %}
                                 </span>
                               </span>
                             </div>
                             {% endif %}
 
-                            <div class="lupe-1"><span class="" style=""><span class="" style=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="s-icon s-icon-icon-zoom-in" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="m14.473 13.526-2.453-2.453a5.975 5.975 0 0 0 1.314-3.74 6 6 0 1 0-6 6 5.975 5.975 0 0 0 3.74-1.313l2.453 2.453c.26.26.687.26.947 0a.672.672 0 0 0 0-.947ZM2.668 7.333a4.663 4.663 0 0 1 4.667-4.667A4.663 4.663 0 0 1 12 7.333a4.673 4.673 0 0 1-1.34 3.273.142.142 0 0 1-.033.02l-.007.007c-.006.007-.013.02-.02.027a4.663 4.663 0 0 1-7.933-3.327Zm7.333 0A.67.67 0 0 1 9.334 8H8v1.333C8 9.7 7.7 10 7.333 10a.669.669 0 0 1-.666-.667V8H5.334a.669.669 0 0 1-.667-.667c0-.367.3-.667.667-.667h1.333V5.333c0-.367.3-.667.667-.667.366 0 .666.3.666.667v1.333h1.334c.366 0 .666.3.666.667Z"/></svg></span></span></div>
-                            {% if itemData.images.all|length>1 %}
-                            <button class="zoombtnnav zoomnavleft" aria-label="Bild zurück"><span class="icon-left-open-big fontGreen"></span></button>
-                            <button class="zoombtnnav zoomnavright" aria-label="Bild vor"><span class="icon-right-open-big fontGreen"></span></button> 
-                            {% endif %}
-                            <div class="zoom-nav-list mt-3 mb-3 d-md-none"></div>
+                            <span class="eg-gallery-counter" data-eg-gallery-counter{% if galleryCount < 2 %} hidden{% endif %}>{% if galleryCount > 1 %}1 / {{ galleryCount }}{% endif %}</span>
+                            <button type="button" class="eg-gallery-expand" aria-label="{{ trans('GuardiansBasicB2B::Template.galleryExpand') }}">
+                                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6M6 10h8M10 6v8"/></svg>
+                                <span>{{ trans('GuardiansBasicB2B::Template.galleryExpand') }}</span>
+                            </button>
+                            <button type="button" class="zoombtnnav zoomnavleft" aria-label="{{ trans('GuardiansBasicB2B::Template.galleryPrevious') }}"><span class="icon-left-open-big" aria-hidden="true"></span></button>
+                            <button type="button" class="zoombtnnav zoomnavright" aria-label="{{ trans('GuardiansBasicB2B::Template.galleryNext') }}"><span class="icon-right-open-big" aria-hidden="true"></span></button>
                         </div>
                     </div>
                 </div>
@@ -265,7 +272,7 @@
                 {% endif %}
                 <h1 class="item-title" data-eg-item-title>{{ itemData | itemName }}</h1>
                  {% if isQuickView %}
-                    {% if itemData.item.feedbackCount>0 %}
+                    {% if pdpFeedbackCount > 0 and validRating %}
                         {% set percentTotal = (itemData.item.feedbackDecimal / 5) * 100 %}
                     <div class="item-ratings-top item-ratings-head clearfix d-inline-block item-ratings-first bew-abstand display-flex-important">
                         <div class="rating-grey f-size14">
@@ -280,7 +287,7 @@
                                 {% endfor %}
                             </div>
                         </div>
-                    <div class="tab-rating-info"><a href="#tabrating" title="Bewertung {{ itemData.item.feedbackCount }}" class="slideToRating">{{ trans("GuardiansBasic::Template.ratingtitle") }}</a></div>
+                    <div class="tab-rating-info"><a href="#tabrating" title="Bewertung {{ itemData.item.feedbackCount }}" class="slideToRating">{{ trans("GuardiansBasicB2B::Template.ratingtitle") }}</a></div>
                     </div>
                     {% endif %}
                 {% endif %}
@@ -290,7 +297,7 @@
                         {% set hasLogo = itemData.item.manufacturer.logo is not empty %}
                         {% set hasUrl = itemData.item.manufacturer.url is not empty %}
                         {% if hasLogo and hasUrl %}
-                            {% set vendorlogo = itemData.item.manufacturer.logo | replace({'https://cdn02.outlet46.de/frontend/vendor/': 'https://cdn02.outlet46.de/plugin/427/guardiansbasic/images/vendors/'}) %}
+                            {% set vendorlogo = itemData.item.manufacturer.logo | replace({'https://cdn02.outlet46.de/frontend/vendor/': plugin_path('GuardiansBasicB2B') ~ '/images/vendors/'}) %}
 
                             {# Default-URLs setzen #}
                             {% set categoryURL = '#' %}
@@ -314,27 +321,27 @@
                         {% endif %}
                     {% endif %}
                     <div class="col-7 padding-10-0{% if itemData.prices.graduatedPrices|length>1 %}hasGruadetPrices{% endif %}">
-                    <span class="bold single-item-price">
+                    <span class="bold single-item-price{% if not hasUnitPrice %} d-none{% endif %}">
                       <span data-eg-item-price class="bold single-item-price">
-                        {{ (itemPrices.default.unitPrice.value ?? 0)|number_format(2, ',', '.') }}
+                        {{ hasUnitPrice ? unitPriceValue|number_format(2, ',', '.') : '' }}
                       </span>
-                      {{ currencyData[currencyFormat] }} <span class="mwstinfo">{{ trans("GuardiansBasic::Template.exklmwst") }}</span>
+                      {{ currencyData[currencyFormat] }} <span class="mwstinfo">{{ trans("GuardiansBasicB2B::Template.exklmwst") }}</span>
                     </span>
 
-                    {% set rabatt = ((itemPrices.rrp.unitPrice.value ?? 0) - (itemPrices.default.unitPrice.value ?? 0))|number_format(2, ',', '.') %}
+                    {% set rabatt = hasRRP ? (rrpUnitValue - unitPriceValue)|number_format(2, ',', '.') : '' %}
 
-                    <div class="cat-rrp-item">
+                    <div data-eg-item-discount class="cat-rrp-item{% if not hasRRP %} d-none{% endif %}">
                       <span class="cat-rrp-item-price">
-                        {{ trans("GuardiansBasic::Template.statt") }}
+                        {{ trans("GuardiansBasicB2B::Template.statt") }}
                         <span data-eg-item-rrp class="cat-rrp-item-price">
-                          {{ (itemPrices.rrp.unitPrice.value ?? 0)|number_format(2, ',', '.') }}
+                          {{ hasRRP ? rrpUnitValue|number_format(2, ',', '.') : '' }}
                         </span>
                         {{ currencyData[currencyFormat] }}
                       </span>*</div>
 
-                    <div class="cat-rrp-item">
+                    <div data-eg-item-discount class="cat-rrp-item{% if not hasRRP %} d-none{% endif %}">
                       <span class="single-item-rabatt">
-                        {{ trans("GuardiansBasic::Template.Dusparst") }}
+                        {{ trans("GuardiansBasicB2B::Template.Dusparst") }}
                         <span data-eg-item-rrp-spar class="single-item-rabatt">{{ rabatt }}</span>
                         {{ currencyData[currencyFormat] }}!
                       </span>
@@ -342,7 +349,7 @@
 
                     </div>
 
-                        {#<a href="#" data-eg-handler="modalContent" data-eg-type="modal-lg" data-eg-event="click" data-eg-href="{% if lang == "de" %}{% elseif lang == "en" %}/en{% elseif lang == "fr" %}/fr{% elseif lang == "it" %}/it{% elseif lang == "es" %}/es{% endif %}/getShopBuilderContent?categoryId=5934" data-eg-title="{{ trans("GuardiansBasic::Template.10percentcode") }}"><div class="benefit-detailview"><span class="benefit-detailview--text">{{ trans("GuardiansBasic::Template.10percentcode") }}</span></div></a>#}
+                        {#<a href="#" data-eg-handler="modalContent" data-eg-type="modal-lg" data-eg-event="click" data-eg-href="{% if lang == "de" %}{% elseif lang == "en" %}/en{% elseif lang == "fr" %}/fr{% elseif lang == "it" %}/it{% elseif lang == "es" %}/es{% endif %}/getShopBuilderContent?categoryId=5934" data-eg-title="{{ trans("GuardiansBasicB2B::Template.10percentcode") }}"><div class="benefit-detailview"><span class="benefit-detailview--text">{{ trans("GuardiansBasicB2B::Template.10percentcode") }}</span></div></a>#}
                     <hr class="hr-style">
                 {% endif %} 
                             {# Ausgabe nur wenn etwas vorhanden ist #}
@@ -350,9 +357,9 @@
                             <div class="" style="">
                               <span class="modelinfo-2" style="" data-darkreader-inline-bgcolor="">
                                 <span class="modelinfo-3" style="" data-darkreader-inline-color="">
-                                  {{ trans("GuardiansBasic::Template.ourmodelis") }} ({{ modelHeight }} {{ trans("GuardiansBasic::Template.cmtall") }}
-                                  {% if modelWeight %} - {{ modelWeight }}{{ trans("GuardiansBasic::Template.kg") }}{% endif %})
-                                  {% if modelSize %}{{ trans("GuardiansBasic::Template.ourmodelwearssize") }}: {{ modelSize }}
+                                  {{ trans("GuardiansBasicB2B::Template.ourmodelis") }} ({{ modelHeight }} {{ trans("GuardiansBasicB2B::Template.cmtall") }}
+                                  {% if modelWeight %} - {{ modelWeight }}{{ trans("GuardiansBasicB2B::Template.kg") }}{% endif %})
+                                  {% if modelSize %}{{ trans("GuardiansBasicB2B::Template.ourmodelwearssize") }}: {{ modelSize }}
                                   {% endif %}
                                 </span>
                               </span>
@@ -361,14 +368,14 @@
 <div data-item-variation class="row"
      data-eg-handler="initVariation"
      data-eg-event="load"
-     data-eg-variations="{{ variationsWithAttributes | json_encode | e('html_attr') }}">
+     data-eg-variations="{{ variationsWithAttributes | map(v => {variationId: v.variationId, attributes: v.attributes}) | json_encode | e('html_attr') }}">
 
 {% set sizeAttr = null %}
 {% set colorAttr = null %}
 
 {# Tokens für Attribut-Namen in deinen Sprachen #}
-{% set sizeTokens  = ['größe','groesse','size','taille','taglia','dimensione','misura','tamaño','tamano'] %}
-{% set colorTokens = ['farb','farbe','color','couleur','colore'] %}
+{% set sizeTokens  = ['größe','groesse','size','taille','taglia','dimensione','misura','tamaño','tamano','talla'] %}
+{% set colorTokens = ['farb','farbe','color','colour','couleur','colore'] %}
 
 {% for a in attributes %}
   {% set an = (a.name is defined and a.name ? a.name : '')|lower %}
@@ -427,11 +434,12 @@
     <p class="data-stock-warn"></p>
 
     {% if "<table" in itemData.texts.technicalData|raw %}
-      <p class="size-chart-linkname">{{ trans("GuardiansBasic::Template.sizetable") }}</p>
+      <p class="size-chart-linkname">{{ trans("GuardiansBasicB2B::Template.sizetable") }}</p>
     {% endif %}
 
     <div class="eg-size-matrix"
          data-eg-size-matrix
+         style="--eg-matrix-row-count: {{ variationsWithAttributes|default([])|filter(v => v.variationId is defined and v.variationId)|length }}"
          data-eg-mode="{{ mode }}"
          data-eg-size-attribute-id="{{ hasSize ? sizeAttr.attributeId : '' }}"
          data-eg-color-attribute-id="{{ hasColor ? colorAttr.attributeId : '' }}"
@@ -439,36 +447,85 @@
          data-eg-color-values="{{ hasColor ? (colorAttr.values | json_encode | e('html_attr')) : '[]' }}"
          data-eg-base-variation-id="{{ itemData.variation.id }}">
 
-      <div class="eg-size-matrix-head" style="display:flex; font-weight:700; padding:10px; background:#6b9f01; color:#fff;">
-        {% if mode == 'size_color' %}
-          <div style="flex:1; text-align:center;" data-eg-col="size">{{ trans("GuardiansBasic::Template.sizematrix") }}</div>
-          <div style="flex:1; text-align:center;" data-eg-col="color">{{ trans("GuardiansBasic::Template.colormatrix") }}</div>
-        {% elseif mode == 'size' %}
-          <div style="flex:1; text-align:center;" data-eg-col="size">{{ trans("GuardiansBasic::Template.sizematrix") }}</div>
-        {% elseif mode == 'color' %}
-          <div style="flex:1; text-align:center;" data-eg-col="color">{{ trans("GuardiansBasic::Template.colormatrix") }}</div>
-        {% endif %}
-
-        <div style="flex:1; text-align:center;" data-eg-col="stock">{{ trans("GuardiansBasic::Template.stockmatrix") }}</div>
-        <div style="flex:1; text-align:center;" data-eg-col="price">{{ trans("GuardiansBasic::Template.epricematrix") }}</div>
-        <div style="flex:1; text-align:center;" data-eg-col="ean">{{ trans("GuardiansBasic::Template.eanmatrix") }}</div>
-        <div style="flex:1; text-align:center;" data-eg-col="sub">{{ trans("GuardiansBasic::Template.submatrix") }}</div>
-        <div style="flex:1; text-align:center;" data-eg-col="qty">{{ trans("GuardiansBasic::Template.qtymatrix") }}</div>
+      <div class="eg-size-matrix-table" aria-busy="true">
+      <div class="eg-size-matrix-head">
+        {% set matrixColumns = {
+          'size': 'sizematrix', 'color': 'colormatrix', 'stock': 'stockmatrix',
+          'price': 'epricematrix', 'ean': 'eanmatrix', 'sub': 'submatrix', 'qty': 'qtymatrix'
+        } %}
+        {% for column, label in matrixColumns %}
+          {% if (column != 'size' or hasSize) and (column != 'color' or hasColor) %}
+            {% set matrixLabel = trans('GuardiansBasicB2B::Template.' ~ label) %}<div data-eg-col="{{ column }}" data-eg-label="{{ matrixLabel | e('html_attr') }}" title="{{ matrixLabel | e('html_attr') }}">
+              <span class="eg-label-full">{{ matrixLabel }}</span>
+              <span class="eg-label-short">{{ trans('GuardiansBasicB2B::Template.' ~ label ~ 'Short') }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
       </div>
 
-      {# Body bleibt leer -> JS baut IMMER korrekt (keine Doppel-Render / keine kaputten Zeilen) #}
-      <div class="eg-size-matrix-body"></div>
+      {# Only text that can outgrow a normal row needs its actual wrapping width before JS. #}
+      {% set sizeText = {} %}
+      {% for value in (hasSize ? sizeAttr.values : []) %}
+        {% if value.name|default('')|length > 3 %}
+          {% set sizeText = sizeText|merge({('v' ~ (value.attributeValueId ?? value.id)): value.name}) %}
+        {% endif %}
+      {% endfor %}
+      {% set colorText = {} %}
+      {% for value in (hasColor ? colorAttr.values : []) %}
+        {% if value.imageUrl|default('')|trim == '' and value.name|default('')|length > 3 %}
+          {% set colorText = colorText|merge({('v' ~ (value.attributeValueId ?? value.id)): value.name}) %}
+        {% endif %}
+      {% endfor %}
+      <div class="eg-size-matrix-body">
+        {%- if sizeText or colorText -%}
+          {%- set normalRows = 0 -%}
+          {%- set hasMeasuredRows = false -%}
+          {%- for variation in variationsWithAttributes|default([]) -%}
+            {%- if variation.variationId|default(0) -%}
+              {%- set sizeLabel = '' -%}
+              {%- set colorLabel = '' -%}
+              {%- for attr in variation.attributes|default([]) -%}
+                {%- if hasSize and attr.attributeId == sizeAttr.attributeId -%}
+                  {%- set sizeLabel = sizeText['v' ~ attr.attributeValueId]|default('') -%}
+                {%- elseif hasColor and attr.attributeId == colorAttr.attributeId -%}
+                  {%- set colorLabel = colorText['v' ~ attr.attributeValueId]|default('') -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if sizeLabel or colorLabel -%}
+                {%- set hasMeasuredRows = true -%}
+                <div class="col-12 eg-matrix-measure" aria-hidden="true" style="visibility:hidden">
+                  {%- if sizeLabel -%}<div data-eg-col="size">{{ sizeLabel }}</div>{%- endif -%}
+                  {%- if colorLabel -%}<div data-eg-col="color"><span class="eg-color-link">{{ colorLabel }}</span></div>{%- endif -%}
+                </div>
+              {%- else -%}
+                {%- set normalRows = normalRows + 1 -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if hasMeasuredRows and normalRows -%}
+            <div class="eg-matrix-base-rows" style="--eg-matrix-row-count: {{ normalRows }}" aria-hidden="true"></div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+      </div>
 
-      <div class="eg-size-matrix-footer" style="padding:12px 10px;">
-        <div class="row" style="margin-bottom:10px;">
-          <div class="col-6 tcenter">{{ trans("GuardiansBasic::Template.gesamtstmatrix") }} <span data-eg-total-qty>0</span></div>
-          <div class="col-6 tcenter">{{ trans("GuardiansBasic::Template.submatrix") }} <span data-eg-total-sum>0,00 €</span></div>
+      <div class="eg-size-matrix-footer">
+        <div class="eg-matrix-totals">
+          <div>{{ trans("GuardiansBasicB2B::Template.gesamtstmatrix") }} <span data-eg-total-qty>0</span></div>
+          <div class="eg-matrix-error-slot">
+            {% set matrixMissing = trans('GuardiansBasicB2B::Template.matrixMissing') %}
+            <button type="button" data-eg-matrix-error-toggle aria-label="{{ matrixMissing }}" title="{{ matrixMissing }}" aria-expanded="false" hidden><span aria-hidden="true">⚠</span></button>
+          </div>
+          <div>{{ trans("GuardiansBasicB2B::Template.submatrix") }} <span data-eg-total-sum>0,00 €</span></div>
         </div>
+        <div role="status" aria-atomic="true" data-eg-matrix-status
+             data-partial="{{ trans('GuardiansBasicB2B::Template.matrixPartial') }}"
+             data-unavailable="{{ trans('GuardiansBasicB2B::Template.matrixUnavailable') }}"></div>
 
         <button type="button"
                 class="btn btn-primary d-flex align-items-center justify-content-center btn-big product-list add-to-basket-lg-container item-actions"
                 data-eg-matrix-add>
-          <span class="icon-online-shopping-cart mr-2"></span>{{ trans("GuardiansBasic::Template.inbasket") }}
+          <span class="icon-online-shopping-cart mr-2"></span>{{ trans("GuardiansBasicB2B::Template.inbasket") }}
         </button>
       </div>
 
@@ -491,9 +548,9 @@
 {% endif %}
   {{ itemData.texts.description|raw }}
       <div class="property-box">
-{% set orderedKeys = [46, 115, 105, 196, 197, 198, 7, 107, 108, 122, 111, 73, 127, 110, 109, 123, 124, 106, 118, 119, 125, 102, 103, 101, 104] %}
+{% set orderedKeys = [46, 115, 105, 196, 197, 198, 7, 107, 108, 122, 111, 73, 127, 110, 109, 123, 124, 106, 118, 119, 125, 102, 103, 101, 104] %}{% set propertiesById = getItemPropertiesById(itemData.properties) %}
 {% for id in orderedKeys %}
-    {% set property = item.documents[0].data.properties | filter(p => p.property.id == id) | first %}
+    {% set property = propertiesById[id] ?? false %}
     {% if property is defined %}
         {% set label = attributeCache[id] %}
         {% set value = property.texts.value ?? property.selection.name ?? null %}
@@ -507,10 +564,10 @@
 {% endfor %}
     </div>
     {% if itemData.item.manufacturer.street or itemData.item.manufacturer.houseNo or itemData.item.manufacturer.postcode or itemData.item.manufacturer.town or itemData.item.manufacturer.email or itemData.item.manufacturer.contactUrl or itemData.item.manufacturer.phoneNumber or itemData.item.manufacturer.responsibleName or itemData.item.manufacturer.responsibleStreet or itemData.item.manufacturer.responsibleHouseNo or itemData.item.manufacturer.responsiblePostCode or itemData.item.manufacturer.responsibleTown or itemData.item.manufacturer.responsibleEmail or itemData.item.manufacturer.responsibleContactUrl or itemData.item.manufacturer.responsiblePhoneNo is not empty %}
-    <button class="collapsible font-w700">{{ trans("GuardiansBasic::Template.EUresponsibleperson") }}</button>
+    <button class="collapsible font-w700">{{ trans("GuardiansBasicB2B::Template.EUresponsibleperson") }}</button>
 <div class="content">
         {% if itemData.item.manufacturer.street or itemData.item.manufacturer.houseNo or itemData.item.manufacturer.postcode or itemData.item.manufacturer.town or itemData.item.manufacturer.email or itemData.item.manufacturer.contactUrl or itemData.item.manufacturer.phoneNumber is not empty %}
-        {{ trans("GuardiansBasic::Template.Manufacturer") }}
+        {{ trans("GuardiansBasicB2B::Template.Manufacturer") }}
         <div><span class="span-item1">{{ itemData.item.manufacturer.name }}</span></div>
         <div><span class="span-item1">{{ itemData.item.manufacturer.street }} {{ itemData.item.manufacturer.houseNo }}</span></div>        
         <div><span class="span-item1">{{ itemData.item.manufacturer.postcode }} {{ itemData.item.manufacturer.town }}</span></div>       
@@ -518,12 +575,12 @@
         <div><span class="span-item1"><a href="mailto:{{ itemData.item.manufacturer.email }}">{{ itemData.item.manufacturer.email }}</a></span></div>
         <div><span class="span-item1">{{ itemData.item.manufacturer.contactUrl }}</span></div>
         {% if itemData.item.manufacturer.phoneNumber is not empty %}
-        <div><span class="span-item1">{{ trans("GuardiansBasic::Template.phone") }}: {{ itemData.item.manufacturer.phoneNumber }}</span></div>   
+        <div><span class="span-item1">{{ trans("GuardiansBasicB2B::Template.phone") }}: {{ itemData.item.manufacturer.phoneNumber }}</span></div>
         {% endif %}
         <br> <br>
         {% endif %}
         {% if itemData.item.manufacturer.responsibleName or itemData.item.manufacturer.responsibleStreet or itemData.item.manufacturer.responsibleHouseNo or itemData.item.manufacturer.responsiblePostCode or itemData.item.manufacturer.responsibleTown or itemData.item.manufacturer.responsibleEmail or itemData.item.manufacturer.responsibleContactUrl or itemData.item.manufacturer.responsiblePhoneNo is not empty %}
-        {{ trans("GuardiansBasic::Template.EUresponsibleperson") }}
+        {{ trans("GuardiansBasicB2B::Template.EUresponsibleperson") }}
         <div><span class="span-item1">{{ itemData.item.manufacturer.responsibleName }}</span></div>
         <div><span class="span-item1">{{ itemData.item.manufacturer.responsibleStreet }} {{ itemData.item.manufacturer.responsibleHouseNo }}</span></div>        
         <div><span class="span-item1">{{ itemData.item.manufacturer.responsiblePostCode }} {{ itemData.item.manufacturer.responsibleTown }}</span></div>       
@@ -531,7 +588,7 @@
         <div><span class="span-item1"><a href="mailto:{{ itemData.item.manufacturer.responsibleEmail }}">{{ itemData.item.manufacturer.responsibleEmail }}</a></span></div>
         <div><span class="span-item1">{{ itemData.item.manufacturer.responsibleContactUrl }}</span></div>
         {% if itemData.item.manufacturer.responsiblePhoneNo is not empty %}
-        <div><span class="span-item1">{{ trans("GuardiansBasic::Template.phone") }}: {{ itemData.item.manufacturer.responsiblePhoneNo }}</span></div>  
+        <div><span class="span-item1">{{ trans("GuardiansBasicB2B::Template.phone") }}: {{ itemData.item.manufacturer.responsiblePhoneNo }}</span></div>
         {% endif %}
         {% endif %}
 </div>
@@ -568,15 +625,17 @@
                     {% set catURL = services.url.getCategoryURL(currentcatId).toAbsoluteUrl(false) %}
                     {% set catURLint = services.url.getCategoryURL(currentcatId).toAbsoluteUrl(true) %}
                     <a href="{{ lang == 'de' ? catURL : catURLint }}?sorting=item.feedbackDecimal_desc">
-                        <span>{{ trans("GuardiansBasic::Template.moreinterestingarticles") }}</span>
+                        <span>{{ trans("GuardiansBasicB2B::Template.moreinterestingarticles") }}</span>
                     </a>
                 </div>
                 <div class="col-12">
                     <div class="category-product-list row disp-flexi">
+                        {% set crossAttributeMapsByItem = getCardAttributeMaps(crossSimiliar|map(item => item.data.variation.itemId)) %}
                         {% for itemCross in crossSimiliar %}
                             <div class="col-6 col-sm-6 col-md-3 col-lg-3 col-xl-3 col-xlg-3 col-xxlg-3">
-                                {% include "GuardiansBasic::Category.Item.Partials.CategoryListItem" with {
+                                {% include "GuardiansBasicB2B::Category.Item.Partials.CategoryListItem" with {
                                     'item': itemCross,
+                                    'cardAttributeMap': crossAttributeMapsByItem[itemCross.data.variation.itemId] ?? null,
                                     'currencycheck': currencycheck,
                                     'isShoeCategory': isShoeCategory,
                                     'translations': translations,
@@ -590,21 +649,27 @@
         {% endif %}
 
         </div>
-         <div class="container">
-        <div class="row">
-    <div class="col-12">
-        <hr class="hr-style2">
-        {% include "GuardiansBasic::Containers.FeedbackContainer" with { 'itemId': itemData.item.id, 'longDescription' : false } %}
-        <hr class="hr-style2">
-    </div> </div> </div>
+        {% if pdpFeedbackCount is null or pdpFeedbackCount > 0 %}
+            {% include "GuardiansBasicB2B::Containers.FeedbackContainer" with { 'itemId': itemData.item.id, 'longDescription': false, 'pdpFeedback': true } %}
+        {% endif %}
     {% endif %} 
 </article>
-    <script>
+{% if isQuickView %}
+{% include 'GuardiansBasicB2B::Item.Partials.WishListPicker' %}
+{# PageDesign's isQuickView flag is true for a full page, false for the AJAX fragment. #}
+<script>
 window.dataLayer = window.dataLayer || [];
-
-window.addEventListener("load", function() {
-  dataLayer.push({ 'itemid': '{{ itemData.item.id }}' });
-});
+(function () {
+    function trackItem() {
+        window.dataLayer.push({ 'itemid': '{{ itemData.item.id }}' });
+    }
+    if (document.readyState === 'complete') {
+        trackItem();
+    } else {
+        window.addEventListener('load', trackItem, { once: true });
+    }
+}());
 </script>
+{% endif %}
 
 {% endblock %}

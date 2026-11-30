@@ -1,0 +1,23 @@
+{
+  "name": "outlet46-b2b-theme-assets",
+  "private": true,
+  "scripts": {
+    "test:cross": "playwright test --config=playwright.config.cjs",
+    "build": "node scripts/build-matrix-assets.cjs",
+    "check:assets": "node scripts/build-matrix-assets.cjs --check",
+    "test:asset-versioning": "node tests/asset_versioning.cjs",
+    "build:css": "node scripts/build-css.cjs",
+    "check:css": "node scripts/build-css.cjs --check",
+    "test:css-build": "node tests/css_build.cjs",
+    "build:js": "node scripts/build-js.cjs",
+    "check:js": "node scripts/build-js.cjs --check",
+    "test:bundles": "node tests/theme_bundles.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "acorn": "8.15.0",
+    "clean-css": "5.3.3",
+    "postcss": "8.5.6",
+    "terser": "5.44.0"
+  }
+}
