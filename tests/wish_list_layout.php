@@ -128,6 +128,11 @@ foreach ($cases as $name => [$route, $id, $builder, $quick, $expected]) {
         }
     }
     if ($expected) {
+        if (!preg_match('~<script data-o46-wish-quantity>(.*?)</script>~s', $html, $registration) ||
+            strpos($html,$registration[0]) > strpos($html,'window.createApp("#vue-app")')) {
+            throw new RuntimeException("Missing wishlist quantity registration before mount on $name");
+        }
+        $results['quantityRegistration'] = $registration[1];
         $offset = strpos($html, '<!-- SSR:template(wish-list) -->');
         foreach (['<!-- SSR:entry(', 'ceres-client.min.js', 'ceres-base.min.js', 'window.createApp("#vue-app")', 'vueApp.$mount('] as $entry) {
             if ($offset === false || strpos($html, $entry) === false || $offset >= strpos($html, $entry)) {

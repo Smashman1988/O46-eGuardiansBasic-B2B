@@ -72,6 +72,7 @@ $templates = [
     'fixture' => '{% extends "layout" %}{% block PageBody %}<div class="fixture-body">{{ fixtureBody | raw }}</div>{% endblock %}',
     'brands' => readView('Category/Item/CategoryItem'),
     'GuardiansBasicB2B::Category.Item.CategoryItemBrands' => readView('Category/Item/CategoryItemBrands'),
+    'GuardiansBasicB2B::WishList.Components.WishList' => readView('WishList/Components/WishList'),
     'Ceres::PageDesign.Macros.LayoutContainer' => '{% macro show(name) %}{% endmacro %}',
     'Ceres::PageDesign.Macros.IncludeComponents' => '{% macro include_components() %}{% endmacro %}',
     'Ceres::PageDesign.Macros.Translations' => '{% macro add(plugin, file) %}{% endmacro %}'
@@ -102,7 +103,7 @@ addFunction($twig, 'getPartial', function ($name) {
 addFunction($twig, 'plugin_path', function ($name) { return '/plugins/' . $name; });
 addFunction($twig, 'trans', function ($name) { return $name; });
 addFunction($twig, 'config', function ($name) {
-    return ['IO.routing.category_basket' => 9001, 'Ceres.currency.format' => 'name'][$name] ?? '';
+    return ['IO.routing.category_basket' => 9001, 'IO.routing.category_wish-list' => 9002, 'Ceres.currency.format' => 'name'][$name] ?? '';
 });
 addFunction($twig, 'createSeoPage', function () { return new AssetScopeSeo(); });
 addFunction($twig, 'queryString', function () { return ''; });
@@ -144,6 +145,8 @@ $cases = [
     'basket' => ['template' => 'tpl.category.content', 'category' => 9001, 'basketClass' => true,
         'page' => 'vue', 'facets' => false, 'checkoutCss' => true, 'jquery' => false],
     'login' => ['template' => 'tpl.login', 'page' => 'main', 'checkoutCss' => true],
+    'wishlist' => ['template' => 'tpl.wish-list', 'page' => 'main', 'checkoutCss' => true, 'jquery' => false],
+    'linked-wishlist' => ['template' => 'tpl.category.content', 'category' => 9002, 'page' => 'cat', 'facets' => true, 'checkoutCss' => true, 'jquery' => false],
     'register' => ['template' => 'tpl.register', 'page' => 'main', 'checkoutCss' => true],
     'checkout' => ['template' => 'tpl.checkout', 'page' => 'main', 'checkoutCss' => true],
     'content' => ['template' => 'tpl.category.content', 'category' => 9000, 'builder' => true,
@@ -230,6 +233,7 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
                 $ctx['urls']['includeLanguage'] = $language !== 'de';
             }
             $html = $twig->render($case['view'] ?? 'fixture', $ctx);
+            check(substr_count($html,'<script data-o46-wish-quantity>') === (in_array($name,['wishlist','linked-wishlist'],true) ? 1 : 0),'Wrong wishlist quantity script scope');
             check((strpos($html, 'id="page-body" class="isHome"') !== false) === ($ctx['urls']['templateType'] === 'home'), 'Homepage card styles scoped to wrong page');
             preg_match_all('~<script\s+src="(/plugins/GuardiansBasicB2B/([^"]+))"([^>]*)>~', $html, $tags, PREG_SET_ORDER);
             $actual = array_map(function ($tag) { return html_entity_decode($tag[2], ENT_QUOTES, 'UTF-8'); }, $tags);

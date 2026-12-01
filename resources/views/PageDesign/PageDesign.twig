@@ -77,6 +77,15 @@
     'es': 'es/content/newsletter'
 } %}
 {% set currentPath = currentRequestUri|split('?')|first|split('#')|first|trim('/')|lower %}
+{% set newsletterPath = newsletterPaths[lang]|default('')|lower %}
+{% set isNewsletterPage = newsletterPath and (currentPath == newsletterPath or (lang ~ '/' ~ currentPath) == newsletterPath) %}
+{% if lang == 'fr' and category.id and not isItem and not isNewsletterPage %}
+    {# IO's routed category URL is also used by Head. It survives rewritten request paths. #}
+    {% set newsletterRouteUrl = services.url.getCanonicalURL(null, true) %}
+    {% set routePath = newsletterRouteUrl|default('')|split('?')|first %}
+    {% set routePath = '://' in routePath ? routePath|split('/')|slice(3)|join('/') : routePath %}
+    {% set isNewsletterPage = routePath|trim('/')|lower == newsletterPath %}
+{% endif %}
 {% set showNewsletter = lang in newsletterPaths|keys
     and currentPath not in newsletterPaths|map(path => path|lower)
     and not isShopBuilder
@@ -214,7 +223,7 @@
                 </div>
             {% endif %}
             {% include getPartial('header') %}
-            <div id="page-body" {% if isWishListPage %}data-o46-wishlist{% endif %} {% if currentTemplate == "tpl.wish-list" %}class="isWishList"{% elseif urls.templateType == 'home' %}class="isHome"{% endif %}>
+            <div id="page-body"{% if isWishListPage %} data-o46-wishlist{% endif %}{% if currentTemplate == "tpl.wish-list" %} class="isWishList"{% elseif urls.templateType == 'home' %} class="isHome"{% endif %}>
             {% endif %}
             {% if hasCheckoutWidgets and isVueView %}
                 {# Wrap the native tag emitted by Ceres CouponWidget before Vue compiles the page. #}
@@ -387,6 +396,10 @@
             {% if isBasketPage %}
                 {% include "GuardiansBasicB2B::Basket.Partials.QuantitySync" %}
             {% endif %}
+            {% if isWishListPage %}
+                {% from "GuardiansBasicB2B::WishList.Components.WishList" import registerQuantity %}
+                {{ registerQuantity() }}
+            {% endif %}
             <!-- SSR:on() -->
             <script>
                 window.createApp("#vue-app");
@@ -519,8 +532,8 @@
 </div>    
             {# The brands directory explicitly renders no product grid or facets. #}
             {% if (category.id or isSearch) and not isItem and not isBasketPage and (rendersItemGrid is not defined or rendersItemGrid) %}
-                {% if currentTemplate == 'tpl.login' or (currentTemplate == 'tpl.category.content' and (currentPath in newsletterPaths|map(path => path|lower)
-                    or (bodyClasses is defined ? 'category-login' in bodyClasses : category.id == config('IO.routing.category_login')))) %}
+                {% if isNewsletterPage or currentTemplate == 'tpl.login' or (currentTemplate == 'tpl.category.content'
+                    and (bodyClasses is defined ? 'category-login' in bodyClasses : category.id == config('IO.routing.category_login'))) %}
                 <script data-facets-src="{{ plugin_path('GuardiansBasicB2B') }}/js/facets.min.js?v=3">
                     (function (src) {
                         var loading = false;
@@ -565,7 +578,8 @@
                 {% set themePageScript = 'item.min.js?v=30' %}
                 {% set matrixInPageScript = true %}
             {% endif %}
-            {% if themeNeedsJquery %}
+            {# Wishlist purchases must reach the IO listeners registered on Ceres' jQuery. #}
+            {% if themeNeedsJquery and not isWishListPage %}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/jquery-3.7.1.min.js?v=1"></script>
             {% endif %}
             <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=56" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=14" defer></script>

@@ -3,6 +3,7 @@
 {% if pageMax > 1 %}
     {% set canonicalURL = services.url.getCanonicalURL() %}
     {% set showPageAt = currentPage %}
+    {% set previousPage = min(currentPage - 1, pageMax) %}
         <ul class="pagination list-no-style{% if compactPagination and pageMax >= 100 %} paging-many{% endif %}">
                 {% if currentPage > 0 %}{% set pageLabel = trans("GuardiansBasicB2B::Template.page") %}
             <!-- PREV LINK -->
@@ -11,7 +12,7 @@
                 <span class="icon-left-open-big"></span>
             </li>
 {% endif %}
-            {% if (currentPage - 1) < 2 %}
+            {% if previousPage < 2 %}
             <li class="page-nextprev page-item{% if currentPage < 2 %} disabled{% endif %}">
                 <a class="page-link" href="{{ canonicalURL ~ queryString(publicQuery|merge({ 'page': null })) }}" title="{{ compactPagination ? pageLabel ~ ' 1' : trans("GuardiansBasicB2B::Template.lastpage") }}">
                     <span class="icon-left-open-big"{% if compactPagination %} aria-hidden="true"{% endif %}></span>
@@ -19,7 +20,7 @@
             </li>
             {% else %}
             <li class="page-nextprev page-item{% if currentPage < 2 %} disabled{% endif %}">
-                <a class="page-link" href="{{ canonicalURL ~ queryString(publicQuery|merge({ 'page': currentPage - 1  })) }}" title="{{ compactPagination ? pageLabel ~ ' ' ~ (currentPage - 1) : trans("GuardiansBasicB2B::Template.lastpage") }}">
+                <a class="page-link" href="{{ canonicalURL ~ queryString(publicQuery|merge({ 'page': previousPage })) }}" title="{{ compactPagination ? pageLabel ~ ' ' ~ previousPage : trans("GuardiansBasicB2B::Template.lastpage") }}">
                     <span class="icon-left-open-big"></span>
                 </a>
             </li>
@@ -46,10 +47,10 @@
             {% endif %}
             
             {% if currentPage > 1 %}
-                {% if (currentPage - 1) > 1 %}
+                {% if previousPage > 1 %}
                 <li class="page-item{% if compactPagination and currentPage > 3 and currentPage < pageMax %} paging-neighbor{% endif %}">
                     <a class="page-link"
-                       href="{{ canonicalURL ~ queryString(publicQuery|merge({ 'page': currentPage -1 })) }}" title="{{ pageLabel }} {{  currentPage - 1 }}">{{ currentPage - 1 }}</a>
+                       href="{{ canonicalURL ~ queryString(publicQuery|merge({ 'page': previousPage })) }}" title="{{ pageLabel }} {{ previousPage }}">{{ previousPage }}</a>
                 </li>
                 {% endif %}
             {% endif %}

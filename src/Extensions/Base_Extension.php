@@ -588,7 +588,6 @@ class Base_Extension extends Twig_Extension
         return '';
     }
 
-    /** The second argument is retained for compatibility with saved ShopBuilder widgets. */
     private function categoryPageCount($page)
     {
         if (!is_array($page['documents'] ?? null) || !empty($page['error']) || !empty($page['errors'])
@@ -598,6 +597,7 @@ class Base_Extension extends Twig_Extension
         return count($page['documents']);
     }
 
+    /** The second argument is retained for compatibility with saved ShopBuilder widgets. */
     public function getItemsFromCat($categoryId, $maxItemsPerPage, $ownFacets, $priceFilter = [0,0])
     {
         $categoryService = pluginApp(CategoryService::class);
@@ -648,40 +648,27 @@ class Base_Extension extends Twig_Extension
         $total = $resultItems['itemList']['total'];
         $documentCount = $this->categoryPageCount($resultItems['itemList']);
         $resultItems['itemList'] = $resultItems['itemList']['documents'] ?? null;
-        // A short, non-empty page proves the end of the filtered dealer list.
-        // At a full page near the estimate, probe only the next page's IDs.
-        $end = $effectivePage * $effectiveSize;
-        if ($documentCount !== null && $documentCount < $effectiveSize && ($documentCount > 0 || $effectivePage === 1)) {
-            $total = $end - $effectiveSize + $documentCount;
-        } elseif ($documentCount === $effectiveSize && $total < $end + $effectiveSize) {
-            $nextOptions = $itemListOptions;
-            $nextOptions['page']++;
-            $factory = CategoryItems::getSearchFactory($nextOptions);
-            $factory->withResultFields(['variation.id']);
-            try {
-                $boundary = $itemSearchService->getResults(['boundary' => $factory])['boundary'] ?? [];
-            } catch (\Exception $exception) {
-                // The optional look-ahead must not discard the current page's successful result.
-                $boundary = [];
-            }
-            $nextCount = $this->categoryPageCount($boundary);
-            if ($nextCount !== null) {
-                $total = $end + $nextCount;
+        // The grouped total is an estimate. Use only this page's regular search result.
+        if ($documentCount !== null && $documentCount <= $effectiveSize) {
+            $offset = ($effectivePage - 1) * $effectiveSize;
+            if ($documentCount === 0) {
+                $total = min($total, $offset);
+            } elseif ($documentCount < $effectiveSize) {
+                $total = $offset + $documentCount;
+            } else {
+                $total = max($total, $offset + $documentCount);
             }
         }
-        $reportedPages = $total / $effectiveSize;
-        $pageMax = ceil($reportedPages);
-        if ($documentCount > 0 && $effectivePage > $pageMax) {
-            $pageMax = $effectivePage;
+        $pageMax = ceil($total / $effectiveSize);
+        if ($documentCount === $effectiveSize) {
+            // A full page can have a successor even when the estimate ends here.
+            $pageMax = max($pageMax, $effectivePage + 1);
         }
         $resultItems['currentPage'] = $effectivePage;
         $resultItems['itemCountTotal'] = $total;
         $resultItems['itemCountPage'] = $effectiveSize;
-        // A full page that already exceeds the total can offer one more navigation
-        // link. Its destination makes its own SEO decision from its own documents.
-        $resultItems['pageMax'] = $documentCount === $effectiveSize && $effectivePage > $reportedPages
-            ? $pageMax + 1 : $pageMax;
-        $resultItems['pageLimit'] = $resultItems['pageMax'];
+        $resultItems['pageMax'] = $pageMax;
+        $resultItems['pageLimit'] = $pageMax;
         $resultItems['categoryId'] = $categoryId;
         $resultItems['category'] = $activeCategory;
         if (!$listFragment) {

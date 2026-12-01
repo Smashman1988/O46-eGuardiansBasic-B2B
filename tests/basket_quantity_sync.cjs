@@ -420,12 +420,16 @@ async function main() {
     const views = renderTemplates();
     const browser = await chromium.launch({ executablePath: process.env.O46_BROWSER_EXECUTABLE });
     try {
-        const cases = [['de','widgets'],['de','extras'],['de','live-shopping'],['de','rapid-components'],['de','rapid-inputs'], ...Object.keys(views).map(lang => [lang, 'normal']),
+        const cases = [['de','widgets'],['de','extras'],['de','language-dialog'],['de','live-shopping'],['de','rapid-components'],['de','rapid-inputs'], ...Object.keys(views).map(lang => [lang, 'normal']),
             ...['queued','missingEvent','failedWrite','bothFailed','newIntent','newSnapshot','newSnapshotReadError',
                 'tab:beforeInit','tab:coalesced','tab:afterWrite','tab:oldReadError'].map(mode => ['de',mode])];
         const selected = process.env.O46_BASKET_CASE ? cases.filter(([,mode]) => mode === process.env.O46_BASKET_CASE) : cases;
         assert.ok(selected.length, 'Requested basket case exists');
         for (const [lang, mode] of selected) {
+            if (mode === 'language-dialog') {
+                await require('./basket_language_dialog.cjs')({browser,views,fixture,php,twig});
+                continue;
+            }
             if (mode === 'live-shopping') {
                 await require('./basket_live_shopping.cjs')({browser,views,fixture,snapshot,php,twig});
                 continue;

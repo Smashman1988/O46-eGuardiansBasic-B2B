@@ -1,5 +1,45 @@
 # B2B-Transferliste
 
+## Lokale Nachprüfung vom 1. Dezember 2026
+
+Ausgangspunkt ist der nativ geprüfte B2B-Commit `8a847a0` auf Pluginset 427. Die folgenden Werte stammen aus lokalen Tests mit den B2B-Templates, den Ceres-Komponenten und kontrollierten IO-Antworten.
+
+| Bereich | Ursache und Ergebnis |
+|---|---|
+| Merkliste | Ceres registriert seinen IO-Listener auf der beim Start verwendeten jQuery-Instanz. Eine später geladene zweite Instanz übernimmt die Ajax-Ereignishandler nicht. Der Kontrolllauf mit zwei Instanzen ließ den Kaufbutton für 1449777 nach dem zweiten Stück stehen. Direkte und verknüpfte Merklisten verwenden jetzt die Ceres-Instanz. Das Mengenfeld summiert bestätigte Positionsmengen derselben Variante, wie die Händlermatrix. Das ist auch beim Verringern nötig, weil Ceres die Positionsmenge bereits vor der PUT-Antwort ändert. Erst die bestätigte Antwort gibt die Karte wieder frei. Der Browser erfasste für Hinzufügen und Verringern zusammen genau einen POST und einen PUT. |
+| Französischer Newsletter | Der archivierte französische Shop-HTML-Stand zeigt die Inhaltskategorie „Bulletin“, den Frontendtyp `category` und die Sprachroute `/fr/content/Bulletin/`. Der bisherige Twig-Zweig verlangte gleichzeitig `tpl.category.content` und einen vollständigen Sprachpfad. Ein lokal vorliegender französischer Pfad `/content/Bulletin/` fiel durch, während `/content/newsletter/` bereits dem deutschen Eintrag entsprach. Die Prüfung deckt beide Pfadformen sowie die von IO aufgelöste französische Kategorie-URL ab. Head verwendet denselben bereits gelesenen Routenwert. Der interne PHP-Anfragewert des nativen Aufrufs vom 1. Dezember ist im HTML nicht protokolliert. Ohne Filterdaten blieb der Browser bei null Skriptabrufen. |
+| Sprachdialog im Warenkorb | Das Checkout-Stylesheet gab dem Sprachwidget unter den fünf Zeilen 2 rem Außenabstand. Bei 1440 × 900 entsprach das 30 px unnötigem Überlauf. Mit `checkout.min.css?v=5` beträgt der Überlauf bei 1440 × 900 und 390 × 844 jeweils 0 px. Bei 680 × 320 lassen sich 129 px bis zur fünften Sprache scrollen. |
+
+### Kategorie „Alle Artikel“
+
+Verbindliche Performance-Entscheidung vom 1. Dezember 2026 für B2B `develop`. Je gerenderter ShopBuilder-Kategorieliste ist genau ein regulärer Suchservice-Aufruf vorgesehen. Die gewöhnliche Seite bündelt Artikel und Facetten, das Infinite-Scroll-Fragment fordert nur Artikel an. Für die letzte Seite sind zusätzliche ID-, COUNT-, REST- oder Hintergrundabfragen und separat gespeicherte oder gecachte Grenzen ausgeschlossen.
+
+Die nummerierte Navigation verwendet die gruppierte Trefferschätzung und die zwölf regulären Karten. Eine volle Seite erlaubt das Weiterblättern auch jenseits der Schätzung. Eine kürzere, befüllte Seite belegt das Ende. Eine leere Folgeseite beendet den Abruf und erhält Basis-Canonical und NOINDEX unter Beibehaltung strengerer Robots-Vorgaben. Ein überzähliger letzter Link ist akzeptiert. Maßgeblich sind die im jeweiligen Sprach-, Kunden-, Preis-, Sortier- und Bestandskontext tatsächlich gelieferten Treffer.
+
+Lokaler Vorher-/Nachher-Vergleich am Listen-Einstiegspunkt mit kontrolliertem Suchservice, 2.580 geschätzten und 2.563 verfügbaren Treffern. Die Zahlen gelten je einzeln gerenderter Liste.
+
+| Seite | Artikel | Reguläre Aufrufe vorher → nachher | Grenzabfragen vorher → nachher |
+|---|---:|---:|---:|
+| 1, 2, 10, 50, 100, jeweils | 12 | 1 → 1 | 1 → 0 |
+| 213 | 12 | 1 → 1 | 1 → 0 |
+| 214 | 7 | 1 → 1 | 0 → 0 |
+| 215 | 0 | 1 → 1 | 1 → 0 |
+
+Bei einer Schätzung von 300 für 1.200 Treffer sank die Zahl der Zusatzabfragen auf Seite 1 von zwei auf null. Auf einer vollen letzten Seite mit exakt zwölf Artikeln kann „Weiter“ einmal auf eine leere Seite führen. In den lokalen Filter-, Sortier- und Fragmentfällen blieb ebenfalls jeweils nur der reguläre Aufruf. Produktive Laufzeiten und ShopBooster-Trefferquoten wurden nicht gemessen.
+
+Gezielte lokale Nachprüfung auf B2B `develop` bei `8a847a0` mit den bereits vorhandenen Arbeitsbaumänderungen. Twig 2.16.1 und 3.30.0 bestanden jeweils 680 SEO- und Paginierungsfälle sowie 133 Facettenfälle. Chrome bestand 21 Browserverläufe mit 182 Vergleichen der Head-Daten. Darunter war eine volle letzte Seite mit leerem Folgefragment, 24 lückenlosen Artikel-IDs über zwei Seiten und funktionierender Zurück-/Vorwärtsnavigation. Der PlentyONE-stable7-Prüfer bestand mit 18 produktiven PHP-Dateien und neun Kontrollfällen. Der Asset-Abgleich im Prüfmodus meldete null abweichende Dateien.
+
+### Gezielte lokale Tests der vorangegangenen Korrekturrunde
+
+| Prüfung | Ergebnis |
+|---|---|
+| Twig 2.16.1 und 3.30.0 | Je 180 produktive Templates geparst und 38 von 38 Renderfällen mit der Referenz verglichen. |
+| Seitenspezifische Assets | Je Engine 110 von 110 Fällen und 1.465 Assertions bestanden, einschließlich der zehn Startseitenfälle. |
+| Paginierung und SEO | Je Engine 678 von 678 Fällen bestanden. Lokaler Chrome prüfte bei 20 Browserfällen 177 Vergleiche der Head-Daten für Navigation und History. |
+| Facetten | Je Engine 27 Routenfälle in den fünf Shopsprachen. Im Browser null Abrufe ohne Widget, je ein Abruf in den vier Szenarien mit Filterdaten. |
+| Merkliste und Warenkorbdialog | Vier Ceres-Merklistenszenarien, die serverseitige Verfügbarkeitsprüfung und drei Dialoggrößen bestanden. |
+| Auslieferungsdateien und PHP | Der Asset-Check meldete identische Build-Ergebnisse. 25 Versionsprüfungen, 18 produktive PHP-Dateien und neun PlentyONE-stable7-Kontrollfälle bestanden. |
+
 ## Lokaler B2C-Abgleich vom 30. November 2026
 
 Referenz ist B2C `develop` bei `2d998ed1` mit der lokalen Preisfacettenkorrektur. Der B2B-Ausgangspunkt ist `ce322286`. Der Abgleich umfasst die Arbeitsdateien beider Themes, Commitfolgen, beide Changelog-Sprachen, die bisherigen Transferlisten sowie Build- und Testinventare. Die vollständige Übersicht mit Referenzcommit, Pfad, Ausgangsbefund, Änderung, Test und Einschränkung liegt als übernahmefertiger Nachtrag **hier im B2B-Repository**. [Vollständige Transfermatrix und B2C-Nachtrag](B2C-Transferlisten-Nachtrag.md)
@@ -8,7 +48,7 @@ Referenz ist B2C `develop` bei `2d998ed1` mit der lokalen Preisfacettenkorrektur
 |---|---|
 | Header und Merkliste | Rotes 35-px-Herz mit identischen Koordinaten vor und nach der Änderung. Bis 1100 px breite Merklistenansicht mit einer H1, Varianteninformationen, Mengenwahl, Händlerstaffel, vergleichbarer UVP und Toast nach erfolgreichem Ceres-Kauf. |
 | Warenkorb, Gutschein und Zahlungsartenlogos | Optionales 50/50-Raster mit zweimal maximal 750 px und 16 px Abstand. Native Gutscheineingabe unterstützt alle fünf Sprachen. CSS begrenzt das native Logo auf 40 px. |
-| Suche und Kategorien | Zwölf Suchartikel je Seite in DE, EN, FR, IT und ES. Die Kategorieprüfung korrigiert überzählige und fehlende Folgelinks nahe dem geschätzten Ende. Sie benötigt höchstens eine zusätzliche ID-Suche auf betroffenen vollen Seiten. |
+| Suche und Kategorien | Zwölf Suchartikel je Seite in DE, EN, FR, IT und ES. Die frühere Prüfung der Folgeseite wurde durch die oben dokumentierte Entscheidung abgelöst. |
 | Taglisten und Facetten | Beschriftete Kaufaktionen, Produkt- und Quickview-Links mit aktiver Währung. Bei 50 Karten sinken OneSize-Übersetzungen und Herstellerpfad-Aufrufe jeweils von 50 auf einen. Login-/Newsletter-Inhalte ohne Filter sparen einen Skriptabruf. |
 | Build und Abnahme | `main.min.css` v46, `checkout.min.css` v4 und `core.min.js` v56. Ergebnisse beziehen sich auf lokale Fixtures. Die frühere native Abnahme weiter unten bezieht sich auf den vorher bereitgestellten Stand. |
 

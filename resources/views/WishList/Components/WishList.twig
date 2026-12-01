@@ -59,11 +59,13 @@
         <div class="o46-wish-actions">
           <div class="o46-wish-quantity">
             <quantity-input
+                :is="$options.components['o46-wish-quantity'] || 'quantity-input'"
                 @quantity-change="quantity = $event"
                 :value="wishListItem.variation.minimumOrderQuantity || wishListItem.variation.intervalOrderQuantity || 1"
                 :min="wishListItem.variation.minimumOrderQuantity || wishListItem.variation.intervalOrderQuantity || 1"
                 :max="[wishListItem.variation.maximumOrderQuantity, wishListItem.stock && wishListItem.stock.net].filter(value => value > 0).reduce((max, value) => max == null ? Number(value) : Math.min(max, value), null)"
                 :timeout="0"
+                :waiting="quantity === 0"
                 :interval="wishListItem.variation.intervalOrderQuantity"
                 :variation-id="wishListItem.variation.id">
             </quantity-input>
@@ -115,3 +117,42 @@
 {% endverbatim %}
 </script>
 <!-- /SSR -->
+
+{% macro registerQuantity() %}
+<script data-o46-wish-quantity>
+(function (Vue, store) {
+    const nativeInput = Vue && Vue.component('quantity-input');
+    if (!nativeInput || !store) return;
+    const confirmed = Vue.observable({quantities: {}});
+    function receive(rows) {
+        if (!Array.isArray(rows)) return;
+        const quantities = {};
+        for (const row of rows) {
+            const id = row?.variationId ?? row?.variation?.data?.variation?.id;
+            const qty = row?.quantity;
+            if (!/^\d+$/.test(String(id)) || !Number.isSafeInteger(Number(id)) ||
+                !['number', 'string'].includes(typeof qty) || String(qty).trim() === '' ||
+                !Number.isFinite(Number(qty)) || Number(qty) < 0) return;
+            if (Number(id) > 0) quantities[Number(id)] = (quantities[Number(id)] || 0) + Number(qty);
+        }
+        confirmed.quantities = Object.freeze(quantities);
+    }
+    receive(store.state.basket.items);
+    store.subscribe(function (mutation) {
+        // Session/IO snapshots only. Ceres also mutates individual rows before a PUT completes.
+        if (mutation.type === 'setBasketItems' || mutation.type === 'updateBasketItems') receive(mutation.payload);
+    });
+    Vue.component('o46-wish-quantity', async function () {
+        const component = nativeInput.options || await nativeInput();
+        return {
+            extends: component.default || component,
+            computed: {
+                variationBasketQuantity() { return confirmed.quantities[this.variationId] || 0; },
+                // The inherited watcher recalculates min, max and interval when this variant changes.
+                basketItems() { return this.variationBasketQuantity; }
+            }
+        };
+    });
+})(window.Vue, window.ceresStore);
+</script>
+{% endmacro %}

@@ -70,8 +70,6 @@ namespace Ceres\Helper {
 namespace Plenty\Modules\Webshop\ItemSearch\SearchPresets {
     class CategoryItems extends \ArrayObject {
         public static function getSearchFactory($options) { return new self($options); }
-        public $fields;
-        public function withResultFields($fields) { $this->fields = $fields; return $this; }
     }
     class Facets { public static function getSearchFactory($options) { return $options; } }
 }
@@ -81,29 +79,26 @@ namespace Plenty\Modules\Webshop\ItemSearch\Services {
         public $total = 1654;
         public $documentTotal = null;
         public $omitDocuments = false;
-        public $boundaryUnavailable = false;
-        public $partialPage = null;
+        public $partialPage = false;
         public $totalResolver = null;
         public function getResults($factories) {
-            $boundary = isset($factories['boundary']);
-            if ($boundary && $this->boundaryUnavailable) throw new \RuntimeException('Fixture service unavailable');
-            if ($boundary && (count($factories) !== 1 || $factories['boundary']->fields !== ['variation.id'])) {
-                throw new \RuntimeException('Expected an ID-only boundary probe');
+            if (!in_array(array_keys($factories), [['itemList'], ['facets','itemList']], true)) {
+                throw new \RuntimeException('Expected only the regular list search and its optional facets');
             }
-            $options = ($factories['itemList'] ?? $factories['boundary'])->getArrayCopy();
-            $factories[$boundary ? 'boundary' : 'itemList'] = $options;
+            $options = $factories['itemList']->getArrayCopy();
+            $factories['itemList'] = $options;
             $this->calls[] = $factories;
             $total = $this->totalResolver ? ($this->totalResolver)($options) : $this->total;
             $result = isset($factories['facets']) ? ['facets'=>[]] : [];
             if ($this->omitDocuments) { return $result + ['itemList'=>['total'=>$total]]; }
             $first = ((int)$options['page'] - 1) * (int)$options['itemsPerPage'];
             $items = [];
-            for ($id = $first + 1; $id <= min($this->documentTotal ?? $total, $first + (int)$options['itemsPerPage']); $id++) {
+            $available = $this->documentTotal ?? $total;
+            for ($id = $first + 1; $id <= min($available, $first + (int)$options['itemsPerPage']); $id++) {
                 $items[] = ['data' => ['variation' => ['id' => $id], 'images' => ['all' => []],
                     'item' => ['manufacturer' => ['logo' => '']]]];
             }
-            $key = $boundary ? 'boundary' : 'itemList';
-            return $result + [$key => ['total' => $total, 'documents' => $items, 'timed_out' => $this->partialPage === $key]];
+            return $result + ['itemList' => ['total' => $total, 'documents' => $items, 'timed_out' => $this->partialPage]];
         }
     }
 }
@@ -206,7 +201,7 @@ namespace {
     function checkPluginSource($source): array {
         $allowed = ['array_chunk','array_diff','array_filter','array_key_exists','array_keys','array_merge','array_unique','array_values',
             'ceil','count','explode','filter_var','floor','implode','in_array','intval','is_array','is_float','is_int',
-            'is_string','preg_match','preg_split','strpos','strtolower','strtoupper','trim','pluginapp'];
+            'is_string','max','min','preg_match','preg_split','strpos','strtolower','strtoupper','trim','pluginapp'];
         $tokens = array_values(array_filter(token_get_all($source), function ($token) {
             return !is_array($token) || !in_array($token[0],[T_OPEN_TAG,T_WHITESPACE,T_COMMENT,T_DOC_COMMENT],true);
         }));
@@ -404,7 +399,7 @@ namespace {
             $request->params = $params; $search->calls = []; $builderCalls = 0; $builderMode = 'single';
             $before = serialize($context); $route = serialize($categoryService->getCurrentCategory());
             $html = $twig->render('content', $base);
-            check($builderCalls === 1 && count($search->calls) === 1,'Builder/query executed more than once');
+            check($builderCalls === 1 && count($search->calls) === 1,'Expected one render and one regular search');
             check(serialize($context) === $before && serialize($categoryService->getCurrentCategory()) === $route,'Routed category changed');
             $page = $params['page'] ?? '1';
             $valid = in_array($page,['1','2','69'],true);
@@ -429,7 +424,7 @@ namespace {
                 $builderMode = $mode; $builderCalls = 0; $search->calls = []; $request->params = ['page'=>$number];
                 $html = $twig->render('content',$base);
                 check($builderCalls === 1,'Builder not once');
-                check(count($search->calls) === (in_array($mode,['none','empty'],true) ? 0 : 2),'Unexpected query count');
+                check(count($search->calls) === (['none'=>0,'empty'=>0,'multiple'=>2,'simple'=>2][$mode]),'Unexpected query count');
                 $suffix = $mode === 'simple' && $number === '2' ? '?page=2' : '';
                 check(canonical($html) === 'https://example.test/damen/' . $suffix,'Unproven list became main list');
                 return ['queries'=>count($search->calls),'canonical'=>canonical($html)];
@@ -452,7 +447,7 @@ namespace {
             $extension->getItemsFromCat(200,$size,[]);
             check($renderer->params['itemCountPage'] === 12 && $renderer->params['pageMax'] === 138.0,'Validated size not used');
             check($renderer->params['query']['items'] === 12 && $renderer->params['pageLimit'] === 138.0,'List size/page limit inconsistent');
-            check(count($search->calls) === 1,'Extra query for count');
+            check(count($search->calls) === 1,'Expected only the regular list search');
         });
     }
     test('list/reject-changed-effective-size',function () use ($extension,$search) {
@@ -469,7 +464,7 @@ namespace {
             $html = $twig->createTemplate('{{ ' . $call . ' | raw }}')->render([]);
             preg_match_all('~class="item">(\d+)</span>~',$html,$cards);
             check(array_map('intval',$cards[1]) === range(13,24),'Widget delivered unexpected second page: ' . $call);
-            check(count($search->calls) === 1,'Extra query for widget: ' . $call);
+            check(count($search->calls) === 1,'Unexpected widget queries: ' . $call);
         }
         $search->calls = [];
         $simple = $twig->createTemplate('{{ getItemsFromCatSimple(60, 24, []) | raw }}')->render([]);
@@ -490,16 +485,21 @@ namespace {
     }
     // The search total and the documents available by offset can disagree in Plenty.
     // Check the actual ShopBuilder/Twig path including the link consumed by Infinite Scroll.
+    // Each row specifies estimate, available hits, page, visible hits, displayed total, navigation limit and validity.
     foreach ([
-        [1315,1323,110,12,111,111,true], [1315,1323,111,3,111,111,true], [1315,1323,112,0,110,110,false],
-        [1314,1322,111,2,111,111,true],
-        [1271,1277,107,5,107,107,true], [1271,1277,999,0,106,106,false], [1654,1658,139,2,139,139,true],
-        [36,13,3,0,3,3,false], [24,24,2,12,2,2,true], [23,23,2,11,2,2,true],
-        [2468,2460,205,12,205,205,true], [2468,2460,206,0,206,206,false],
-        [0,13,1,12,2,2,true], [0,13,2,1,2,2,true], [0,0,2,0,0,0,false],
-        [12,49,4,12,5,5,true], [12,49,5,1,5,5,true],
-    ] as [$total,$available,$number,$docs,$seoMax,$navMax,$valid]) {
-        test("documents/$total/$available/$number",function () use ($total,$available,$number,$docs,$seoMax,$navMax,$valid,$search,$renderer,$request,$twig,$base,&$builderCalls,&$builderMode) {
+        [1315,1323,110,12,1320,111,true], [1315,1323,111,3,1323,111,true], [1315,1323,112,0,1315,110,false],
+        [1314,1322,111,2,1322,111,true], [1271,1277,107,5,1277,107,true], [1271,1277,999,0,1271,106,false],
+        [1654,1658,139,2,1658,139,true], [36,13,3,0,24,2,false],
+        [24,24,2,12,24,3,true], [24,24,3,0,24,2,false], [24,25,2,12,24,3,true], [23,23,2,11,23,2,true],
+        [3240,3276,270,12,3240,271,true], [3241,3276,273,12,3276,274,true], [3241,3276,274,0,3241,271,false],
+        [2468,2460,205,12,2468,206,true], [2468,2460,206,0,2460,205,false],
+        [0,13,1,12,12,2,true], [0,13,2,1,13,2,true], [0,0,2,0,0,0,false],
+        [12,49,4,12,48,5,true], [12,49,5,1,49,5,true],
+        [2580,2563,1,12,2580,215,true], [2580,2563,2,12,2580,215,true], [2580,2563,10,12,2580,215,true],
+        [2580,2563,50,12,2580,215,true], [2580,2563,100,12,2580,215,true], [2580,2563,213,12,2580,215,true],
+        [2580,2563,214,7,2563,214,true], [2580,2563,215,0,2568,214,false],
+    ] as [$total,$available,$number,$docs,$displayTotal,$navMax,$valid]) {
+        test("documents/$total/$available/$number",function () use ($total,$available,$number,$docs,$displayTotal,$navMax,$valid,$search,$renderer,$request,$twig,$base,&$builderCalls,&$builderMode) {
             $search->total = $total; $search->documentTotal = $available;
             $request->params = ['page'=>(string)$number]; $builderMode = 'single'; $search->calls = []; $builderCalls = 0;
             $ctx = $base; $ctx['category']['details'][0]['metaRobots'] = 'INDEX,FOLLOW';
@@ -508,15 +508,14 @@ namespace {
                 $state = json_decode(meta($html,'o46-pagination'),true);
                 $suffix = $valid && $number > 1 ? ' – Seite ' . $number : '';
                 check(count($renderer->params['itemList']) === $docs && substr_count($html,'<article ') === $docs,'Wrong number of rendered documents');
-                $probes = (int)($docs === 12 && $total < ($number+1)*12);
-                $expectedTotal = $probes ? min($available, ($number+1)*12) : ($docs > 0 && $docs < 12 ? $available : $total);
-                check($renderer->params['itemCountTotal'] === $expectedTotal && (int)$renderer->params['pageMax'] === $navMax,'Total or navigation bound disagrees with documents');
-                check($state['valid'] === $valid && $state['pageMax'] === $seoMax,'SEO bound conflicts with the page evidence');
+
+                check($renderer->params['itemCountTotal'] === $displayTotal && (int)$renderer->params['pageMax'] === $navMax,'Total or navigation bound disagrees with documents');
+                check($state['valid'] === $valid && $state['pageMax'] === $navMax,'SEO bound conflicts with the page evidence');
                 check(meta($html,'robots') === ($valid ? 'INDEX,FOLLOW' : 'NOINDEX,FOLLOW'),'Incorrect indexing decision');
                 check(canonical($html) === 'https://example.test/damen/' . ($suffix ? '?page=' . $number : ''),'Incorrect canonical');
                 check(strpos($html,'<title>Route title' . $suffix . '</title>') !== false && meta($html,'description') === 'Route description' . $suffix,'Incorrect page suffix');
                 check((strpos($html,'class="pagination__next"') !== false) === ($number < $navMax),'Incorrect Infinite Scroll next link');
-                check($builderCalls === 1 && count($search->calls) === 1+$probes,'Unexpected boundary search count');
+                check($builderCalls === 1 && count($search->calls) === 1,'Unexpected boundary search count');
                 return $state;
             } finally { $search->total = 1654; $search->documentTotal = null; }
         });
@@ -540,25 +539,14 @@ namespace {
             } finally { $search->total = 1654; $search->documentTotal = null; SearchOptions::$overridePage = null; $builderMode = 'single'; }
         });
     }
-    test('documents/failed-boundary-keeps-primary-result',function () use ($request,$extension,$renderer,$search) {
-        $request->params = ['page'=>'205'];
-        $search->total = 2468; $search->documentTotal = 2460; $search->boundaryUnavailable = true;
+    test('documents/partial-primary-keeps-estimate',function () use ($request,$extension,$renderer,$search) {
+        $request->params = ['page'=>'1'];
+        $search->partialPage = true; $search->total = 2468; $search->documentTotal = 3;
         try {
             $extension->getItemsFromCat(200,12,[]);
-            check($renderer->params['itemCountTotal'] === 2468 && count($renderer->params['itemList']) === 12,
-                'Optional probe failure discarded the primary result or changed the estimate');
-        } finally { $search->boundaryUnavailable = false; $search->total = 1654; $search->documentTotal = null; }
+            check($renderer->params['itemCountTotal'] === 2468, 'Partial result used as exact total');
+        } finally { $search->partialPage = false; $search->total = 1654; $search->documentTotal = null; }
     });
-    foreach (['itemList','boundary'] as $partial) {
-        test('documents/partial-'.$partial,function () use ($partial,$request,$extension,$renderer,$search) {
-            $request->params = ['page'=>$partial === 'itemList' ? '1' : '205'];
-            $search->partialPage = $partial; $search->total = 2468; $search->documentTotal = $partial === 'itemList' ? 3 : 2460;
-            try {
-                $extension->getItemsFromCat(200,12,[]);
-                check($renderer->params['itemCountTotal'] === 2468, 'Partial result used as exact total');
-            } finally { $search->partialPage = null; $search->total = 1654; $search->documentTotal = null; }
-        });
-    }
     test('documents/missing-collection-keeps-reported-bound',function () use ($request,$twig,$base,$search) {
         $request->params = ['page'=>'2']; $search->omitDocuments = true;
         try {
@@ -644,7 +632,7 @@ namespace {
             try { $legacy = $baselineExtension->getItemsFromCat(200,12,[7],[10,80]); }
             finally { foreach (get_object_vars(unserialize($before)) as $key=>$value) { $context->$key = $value; } }
             check($current === $legacy,'List HTML, structure or item order changed');
-            check($currentQueries == $search->calls && count($search->calls) === 1,'Query options or count changed');
+            check($currentQueries == $search->calls && count($search->calls) === 1,'Primary query changed or unexpected boundary calls');
             check(serialize($context) === $before,'Context altered by list render');
             return ['bytes'=>strlen($current),'sha256'=>hash('sha256',$current),'identical'=>true];
         });
@@ -788,8 +776,7 @@ namespace {
                 $category = $base['category']; $category['details'][0]['metaRobots'] = 'ALL';
                 try {
                     $html = $twig->render('content',array_replace($base,['category'=>$category]));
-                    $probe = (int)($number * 12 <= $filteredTotal && $filteredTotal < ($number+1)*12);
-                    check($builderCalls === 1 && count($search->calls) === 1+$probe,'Unexpected ShopBuilder search count');
+                    check($builderCalls === 1 && count($search->calls) === 1,'Unexpected ShopBuilder search count');
                     check($renderer->params['itemCountTotal'] === $filteredTotal && $renderer->params['pageMax'] === (float)$last,'SEO total not from filtered item query');
                     check($renderer->params['itemCountPage'] === 12, 'List and query disagree on page size');
                     $valid = $number <= $last;
@@ -1232,6 +1219,18 @@ namespace {
                         'head'=>implode("\n", $tags[0])];
                 }
             }
+        }
+        // Full final page followed by an empty fragment despite a high service estimate.
+        $search->total = 300; $search->documentTotal = 228;
+        foreach ([18,19,20] as $number) {
+            $request->params = ['page'=>$number,'quickViewItem'=>'true'];
+            $search->calls = [];
+            $listHtml = $extension->getItemsFromCat(60,12,[]);
+            check(count($search->calls) === 1 && array_keys($search->calls[0]) === ['itemList'], 'Extra search on history fragment');
+            $historyPages['de']['plain'][$number]['tail'] = [
+                'ids'=>array_column(array_column(array_column($renderer->params['itemList'],'data'),'variation'),'id'),
+                'next'=>strpos($listHtml,'class="pagination__next"') !== false
+            ];
         }
         file_put_contents($historyFile, json_encode($historyPages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }

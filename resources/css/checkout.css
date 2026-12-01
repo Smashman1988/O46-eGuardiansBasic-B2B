@@ -16395,6 +16395,11 @@ span.feedback-item-title {
     margin-left: 0px !important;
 }
 
+/* The five language rows already reserve their full height inside the dialog. */
+[data-o46-basket-sync] .eg-modal--language .widget-code:has(.eg-language-list) {
+    margin-bottom: 0;
+}
+
 /* ShopBuilder supplies the 50/50 columns and their mobile stacking. The
    reservation notice is the code widget immediately before the marked row. */
 .o46-basket-layout.widget-grid,

@@ -81,7 +81,7 @@ for (const lang of ['it','es']) {
 const layout=layouts.de;
 
 // This runs in the browser and, for hydration controls, in the Ceres server bundle's own JS realm.
-function initialise({active, inactive, sessionIds, dictionary, lang, serverSide, count = false, heart = false}) {
+function initialise({active, inactive, sessionIds, dictionary, lang, serverSide, quantityRegistration, count = false, heart = false}) {
     const req = globalThis.ceresRequire;
     globalThis.App = {urls:{wishList:'/wish',home:'/'}, templateType:'wish-list', isSSR:!!serverSide, language:lang, decimalSeparator:'.',
         config:{item:{},global:{shippingCostsCategoryId:0},log:{data:[]}}};
@@ -99,6 +99,13 @@ function initialise({active, inactive, sessionIds, dictionary, lang, serverSide,
     const componentNames = {'quantity-input':'item/QuantityInput','icon':'pageDesign/Icon','loading-animation':'pageDesign/LoadingAnimation',
         'add-to-basket':'basket/AddToBasket','wish-list-count':'wishList/WishListCount','add-to-wish-list':'item/AddToWishList'};
     for (const [name, file] of Object.entries(componentNames)) Vue.component(name,component(file).default);
+    if (!serverSide && quantityRegistration) {
+        window.Vue = Vue;
+        window.ceresStore = store;
+        const script = document.createElement('script');
+        script.textContent = quantityRegistration;
+        document.head.appendChild(script);
+    }
     Vue.component('wish-list', () => Promise.resolve(component('wishList/WishList')));
     Vue.directive('tooltip',{});
     Vue.directive('waiting-animation-infinite',{});
@@ -198,7 +205,8 @@ async function run() {
         requestLog=[];
         wishlistResponse=new Promise(resolve=>{answerWishlist=resolve;});
         const group=originalTranslations ? layouts[lang].originalTranslations : layouts[lang].translations;
-        const input={active:ssr?articleIds:[],inactive:ssr?inactiveIds:[],sessionIds:[...articleIds,...inactiveIds],dictionary:readGroup(group),lang,count,heart};
+        const input={active:ssr?articleIds:[],inactive:ssr?inactiveIds:[],sessionIds:[...articleIds,...inactiveIds],dictionary:readGroup(group),lang,count,heart,
+            quantityRegistration:fixed ? layouts[lang].quantityRegistration : null};
         const rendered=ssr?await serverMarkup(input):'<main id="vue-app"></main>';
         markup='<!doctype html><html lang="'+lang+'"><head>'+(fixed?layouts[lang].markup:'')+group+'</head><body>'+rendered+
             '<script src="/base.js"></script><script src="/chunks.js"></script></body></html>';

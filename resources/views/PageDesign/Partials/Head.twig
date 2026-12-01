@@ -52,7 +52,7 @@
 {% set headSeoPage = seoPage is defined ? seoPage : createSeoPage(currentTemplate is defined ? currentTemplate : services.template.getCurrentTemplate(), pageMax is defined ? pageMax : null, currentPage is defined ? currentPage : null, itemCountTotal is defined ? itemCountTotal : null) %}
 {% set pagination = headSeoPage.pagination %}
 {% set canonicalUrl = services.url.getCanonicalURL() %}
-{% set routeCanonicalUrl = services.url.getCanonicalURL(null, true) %}
+{% set routeCanonicalUrl = newsletterRouteUrl is defined ? newsletterRouteUrl : services.url.getCanonicalURL(null, true) %}
 {% set hasConfiguredCanonical = category is defined and category is not null and category.details[0].canonicalLink is not empty or canonicalUrl != routeCanonicalUrl %}
 {% set canonicalPageQuery = pagination.valid and pagination.currentPage > 1 ? '?page=' ~ pagination.currentPage : '' %}
 {% if forcedCanonicalUrl is defined and forcedCanonicalUrl | trim is not empty %}
@@ -159,8 +159,8 @@
 </style>
 {% endif %}
 {% if isVueView %}
-<link rel="stylesheet" href="{{ headThemePath }}/css/checkout.min.css?v=4" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ headThemePath }}/css/checkout.min.css?v=4"></noscript>
+<link rel="stylesheet" href="{{ headThemePath }}/css/checkout.min.css?v=5" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ headThemePath }}/css/checkout.min.css?v=5"></noscript>
 {% endif %}
 <link rel="stylesheet" href="{{ headThemePath }}/css/main.min.css?v=46" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{{ headThemePath }}/css/main.min.css?v=46"></noscript>
