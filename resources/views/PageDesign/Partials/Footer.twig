@@ -54,14 +54,21 @@
                 </div>
             </div>
             <div class="col-12 col-md-6 col-lg-3 col-xl-3 col-xlg-2">
-                {% set linksService = [5407, 5414, 26] %}
+                {% set linksService = [5407, 5414] %}
                 <p class="footer-title clickable-title">{{ trans("GuardiansBasicB2B::Template.Service") }}</p>
                 <div class="footer-link-list clearfix footer-content">
                     {% for linkIdInfo in linksService %}
                         {% set categoryByRoute = services.category.get(linkIdInfo, lang) %}
                         {% set caturl = services.category.getURL( categoryByRoute ) %}
                         <a href="{{ caturl }}" title="{{ categoryByRoute.details[0].name }}">&raquo; {{ categoryByRoute.details[0].name }}</a>
-                    {% endfor %}               
+                    {% endfor %}
+                    {% set newsletterLinks = {
+                        26: trans("GuardiansBasicB2B::Template.footerNewsletterSubscribe"),
+                        5479: trans("GuardiansBasicB2B::Template.footerNewsletterUnsubscribe")
+                    } %}
+                    {% for categoryId, label in newsletterLinks %}
+                        <a href="{{ services.category.getURLById(categoryId, lang) }}" title="{{ label }}">&raquo; {{ label }}</a>
+                    {% endfor %}
                 </div>
             </div>
             <div class="col-12 d-none d-md-block d-lg-none d-xl-none"><hr /></div>

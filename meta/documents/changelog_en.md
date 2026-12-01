@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The footer’s SERVICE section now lists “Subscribe to newsletter” and “Unsubscribe from newsletter” together. Both links open the corresponding category in the selected shop language.
+
 - The red header heart and centred wishlist cards show the saved variation, dealer price, applicable quantity tier and comparable RRP. The open wishlist picks up confirmed basket changes immediately. Adding the last available unit disables the quantity input and hides the purchase button. Reducing the basket quantity makes the variation available again.
 - The optional ShopBuilder class `o46-basket-layout` centres two basket columns of up to 750 px each with a 16 px gap. Existing native coupon inputs support keyboard disclosure and open when a coupon is confirmed. Payment method logos use a maximum height of 40 px.
 - Search returns twelve items per page in DE, EN, FR, IT and ES.

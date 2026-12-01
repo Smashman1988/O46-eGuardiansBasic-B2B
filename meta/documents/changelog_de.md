@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Im Footer unter SERVICE stehen „Newsletter anmelden“ und „Newsletter abmelden“ direkt untereinander. Beide Links führen zur jeweiligen Kategorie in der gewählten Shopsprache.
+
 - Das rote Header-Herz und die zentrierten Merklistenkarten zeigen die gemerkte Variante mit Händlerpreis, passender Preisstaffel und vergleichbarer UVP. Die geöffnete Merkliste übernimmt bestätigte Warenkorbänderungen sofort. Nach dem letzten verfügbaren Stück sperrt sie die Mengenwahl und blendet den Kaufbutton aus. Eine Verringerung gibt die Variante wieder frei.
 - Die optionale ShopBuilder-Klasse `o46-basket-layout` begrenzt die Warenkorbspalten auf je 750 px mit 16 px Abstand. Vorhandene native Gutscheinfelder lassen sich per Tastatur öffnen und öffnen sich bei einem bestätigten Code automatisch. Zahlungsartenlogos sind auf 40 px Höhe begrenzt.
 - Die Suche liefert zwölf Artikel pro Seite in DE, EN, FR, IT und ES.

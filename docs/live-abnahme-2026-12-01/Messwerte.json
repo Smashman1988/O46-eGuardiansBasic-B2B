@@ -1,0 +1,3652 @@
+{
+  "datum": "2026-12-01",
+  "methode": "Sequenzielle Abnahme mit maximal einem Chrome und einem Testworker gleichzeitig. Isolierte Gastkontexte, Desktop 1440 × 900. Funktionsbedingte Wiederholungen und Neustarts bei Prüfhürden. Keine Cacheumgehung. Performancefenster bis load (maximal acht Sekunden) plus etwa eine Sekunde.",
+  "shops": {
+    "B2C": {
+      "pluginsets": [
+        "428"
+      ],
+      "namespaces": [
+        "guardiansbasic"
+      ],
+      "assets": [
+        {
+          "name": "css/checkout.min.css",
+          "version": 12,
+          "sha256": "6620bcf5a269eed972de9c59019dbea58bf0f46809fbf44f12dcfe18c607d7c2",
+          "expected": "6620bcf5a269eed972de9c59019dbea58bf0f46809fbf44f12dcfe18c607d7c2",
+          "match": true,
+          "http": 200,
+          "bytes": 349414,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "css/main.min.css",
+          "version": 9,
+          "sha256": "5fd3576a5b1f654dd38193817b66939a34c99d7093d959a6639fc1a7455e6ba7",
+          "expected": "5fd3576a5b1f654dd38193817b66939a34c99d7093d959a6639fc1a7455e6ba7",
+          "match": true,
+          "http": 200,
+          "bytes": 221869,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/cat.min.js",
+          "version": 5,
+          "sha256": "10ad69732d63d7611dbdbda4905b7496d1178518efe214dcf50175bdf65d2fa1",
+          "expected": "10ad69732d63d7611dbdbda4905b7496d1178518efe214dcf50175bdf65d2fa1",
+          "match": true,
+          "http": 200,
+          "bytes": 40147,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/core.min.js",
+          "version": 43,
+          "sha256": "eb3429ee14a53c9126cc0217a32e94f68f4fd4134de4853ebd5fc930ea747b61",
+          "expected": "eb3429ee14a53c9126cc0217a32e94f68f4fd4134de4853ebd5fc930ea747b61",
+          "match": true,
+          "http": 200,
+          "bytes": 140187,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/facets.min.js",
+          "version": 3,
+          "sha256": "294c359842094534337726b04adf4f0e73518e98fc260d067c8cc8e13a4f9d35",
+          "expected": "294c359842094534337726b04adf4f0e73518e98fc260d067c8cc8e13a4f9d35",
+          "match": true,
+          "http": 200,
+          "bytes": 8395,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/item.min.js",
+          "version": 6,
+          "sha256": "5b7d72e49eeaa7df0a95f456c808cbc6e6e5c67ad6dc890bee77970a7eff9269",
+          "expected": "5b7d72e49eeaa7df0a95f456c808cbc6e6e5c67ad6dc890bee77970a7eff9269",
+          "match": true,
+          "http": 200,
+          "bytes": 13520,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/jquery-3.7.1.min.js",
+          "version": 1,
+          "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a",
+          "expected": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a",
+          "match": true,
+          "http": 200,
+          "bytes": 87533,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/magiczoom.min.js",
+          "version": 1,
+          "sha256": "1e23342e39817586c448d281818f8e8e255d4183baa6bbcef3c24c6d52eeb81e",
+          "expected": "1e23342e39817586c448d281818f8e8e255d4183baa6bbcef3c24c6d52eeb81e",
+          "match": true,
+          "http": 200,
+          "bytes": 93262,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/main.min.js",
+          "version": 4,
+          "sha256": "87e6d49e7c7371c09939b7e529c19903e3612bc5ef863e4d5ca09e1010a6e313",
+          "expected": "87e6d49e7c7371c09939b7e529c19903e3612bc5ef863e4d5ca09e1010a6e313",
+          "match": true,
+          "http": 200,
+          "bytes": 12468,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/vue.min.js",
+          "version": 4,
+          "sha256": "2e6aba92bf5e56f0d9fc2e1c90bac673de8c5c3c226a2804b47896f02a8af534",
+          "expected": "2e6aba92bf5e56f0d9fc2e1c90bac673de8c5c3c226a2804b47896f02a8af534",
+          "match": true,
+          "http": 200,
+          "bytes": 12581,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "css/main-111025.min.css",
+          "version": null,
+          "sha256": "0b7ce7da32981645147964131b6dc975ef3827c77913cb4632b23c7733577ca9",
+          "expected": "0b7ce7da32981645147964131b6dc975ef3827c77913cb4632b23c7733577ca9",
+          "match": true,
+          "http": 200,
+          "bytes": 195699,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "css/checkout-140525.min.css",
+          "version": null,
+          "sha256": "4f1bbf4447c2404522ce23692aa470eac58a8f01665003bae1b718ad6fdf7b0c",
+          "expected": "4f1bbf4447c2404522ce23692aa470eac58a8f01665003bae1b718ad6fdf7b0c",
+          "match": true,
+          "http": 200,
+          "bytes": 346944,
+          "cdn": "Miss from cloudfront"
+        },
+        {
+          "name": "js/cat-050525.min.js",
+          "version": null,
+          "sha256": "7383043fab7707ac453759146afdf38d7ff4688eb0c4eaf87c42e905f29a723c",
+          "expected": "7383043fab7707ac453759146afdf38d7ff4688eb0c4eaf87c42e905f29a723c",
+          "match": true,
+          "http": 200,
+          "bytes": 222604,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/item-050525.min.js",
+          "version": null,
+          "sha256": "a9480adbe72c23cff995a48eff2e972511478d36cfae163a29ed1a8bd362c966",
+          "expected": "a9480adbe72c23cff995a48eff2e972511478d36cfae163a29ed1a8bd362c966",
+          "match": true,
+          "http": 200,
+          "bytes": 203012,
+          "cdn": "Miss from cloudfront"
+        },
+        {
+          "name": "js/main-050525.min.js",
+          "version": null,
+          "sha256": "47e38f926601711fd78bfa6cea760183016b228c2687c788e55b66636ee65801",
+          "expected": "47e38f926601711fd78bfa6cea760183016b228c2687c788e55b66636ee65801",
+          "match": true,
+          "http": 200,
+          "bytes": 201067,
+          "cdn": "Miss from cloudfront"
+        },
+        {
+          "name": "js/vue-060525.min.js",
+          "version": null,
+          "sha256": "e7b01b2f28211ffca4e2803b2e5dac58c4a3f163c2d7123bb183f74c31e8d1f4",
+          "expected": "e7b01b2f28211ffca4e2803b2e5dac58c4a3f163c2d7123bb183f74c31e8d1f4",
+          "match": true,
+          "http": 200,
+          "bytes": 197212,
+          "cdn": "Miss from cloudfront"
+        }
+      ],
+      "htmlReferenzen": [
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/css/main.min.css?v=9",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "css/main.min.css",
+          "v": "9"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/facets.min.js?v=3",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/facets.min.js",
+          "v": "3"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/jquery-3.7.1.min.js?v=1",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/jquery-3.7.1.min.js",
+          "v": "1"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/core.min.js?v=43",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/core.min.js",
+          "v": "43"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/magiczoom.min.js?v=1",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/magiczoom.min.js",
+          "v": "1"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/main.min.js?v=4",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/main.min.js",
+          "v": "4"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/cat.min.js?v=5",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/cat.min.js",
+          "v": "5"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/item.min.js?v=6",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "js/item.min.js",
+          "v": "6"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/css/checkout.min.css?v=12",
+          "set": "428",
+          "plugin": "guardiansbasic",
+          "name": "css/checkout.min.css",
+          "v": "12"
+        }
+      ],
+      "geladeneThemeURLs": [
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/facets.min.js?v=3",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/jquery-3.7.1.min.js?v=1",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/css/main.min.css?v=9",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/main.min.js?v=4",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/core.min.js?v=43",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/cat.min.js?v=5",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/item.min.js?v=6",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/js/magiczoom.min.js?v=1",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/css/checkout.min.css?v=12"
+      ],
+      "performance": [
+        {
+          "seite": "Startseite",
+          "label": "Startseite",
+          "url": "/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 470391,
+          "requests": 158,
+          "browserCached": 0,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 89,
+          "transfer": 57629,
+          "lcp": 808,
+          "cls": 0.1642,
+          "dom": 3380,
+          "title": "Online Outlet für Mode, Schuhe, Elektronik, Haushalt, Spielzeug | 90% Rabatt",
+          "canonical": "https://www.outlet46.de/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 66,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Kategorie",
+          "label": "Kategorie",
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 301690,
+          "requests": 57,
+          "browserCached": 22,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 33,
+          "transfer": 48581,
+          "lcp": 224,
+          "cls": 0.0023,
+          "dom": 1739,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Kategorie, Preisbereich",
+          "label": "Gefilterte Kategorie",
+          "primary": {
+            "ids": [
+              "2351930",
+              "2351929",
+              "2351928",
+              "2351927",
+              "2351926",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351916",
+              "2351911",
+              "2351908"
+            ],
+            "last": 178,
+            "next": "https://www.outlet46.de/alle-artikel/?priceMin=3&priceMax=20&page=2&quickViewItem=true",
+            "countText": "(2135)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?priceMin=3&priceMax=20",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 301167,
+          "requests": 55,
+          "browserCached": 32,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1516,
+          "transfer": 45522,
+          "lcp": 1644,
+          "cls": 0.0001,
+          "dom": 1741,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Artikeldetailseite",
+          "label": "PDP",
+          "url": "/22l-puma-phase-backpack-ii-rucksack-44x30x14cm-mit-gepolsterten-schultergurten-reissverschlussfaechern-mesh-seitentasche-fuer-schule-sport-freizeit-in-mintgruen/a-2351930/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 275529,
+          "requests": 48,
+          "browserCached": 23,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1495,
+          "transfer": 42626,
+          "lcp": 1708,
+          "cls": 0,
+          "dom": 1540,
+          "title": "22L PUMA Phase Backpack II Rucksack 44x30x14cm mit gepolsterten Schultergurten, Reißverschlussfächern & Mesh-Seitentasche für Schule, Sport & Freizeit in Mintgrün",
+          "canonical": "https://www.outlet46.de/22l-puma-phase-backpack-ii-rucksack-44x30x14cm-mit-gepolsterten-schultergurten-reissverschlussfaechern-mesh-seitentasche-fuer-schule-sport-freizeit-in-mintgruen/a-2351930/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 4,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Suche",
+          "label": "Suche",
+          "url": "/search/?query=adidas",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 306317,
+          "requests": 64,
+          "browserCached": 25,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1654,
+          "transfer": 43120,
+          "lcp": 1728,
+          "cls": 0,
+          "dom": 1859,
+          "title": "Suchergebnisse für: adidas",
+          "canonical": "https://www.outlet46.de/search/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Einzelmarke",
+          "label": "Einzelmarke",
+          "primary": {
+            "ids": [
+              "2351856",
+              "2351296",
+              "2351285",
+              "2351286",
+              "2330197",
+              "2329934",
+              "2329205",
+              "2325900",
+              "2325739",
+              "224126",
+              "224384",
+              "224379"
+            ],
+            "last": 2,
+            "next": "https://www.outlet46.de/marken-online-outlet/adidas-im-outlet/?page=2&quickViewItem=true",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/marken-online-outlet/adidas-im-outlet/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 325511,
+          "requests": 61,
+          "browserCached": 25,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1740,
+          "transfer": 49450,
+          "lcp": 1828,
+          "cls": 0,
+          "dom": 1946,
+          "title": "adidas Outlet-SALE | SPARE bei adidas Schuhe & Mode ❤",
+          "canonical": "https://www.outlet46.de/marken-online-outlet/adidas-im-outlet/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Merkliste",
+          "label": "Merkliste Kauf",
+          "primary": {
+            "ids": [],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/merkliste/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 348768,
+          "requests": 59,
+          "browserCached": 32,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/session",
+            "GET /rest/guardiansbasic/wishlist/items/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 40,
+          "transfer": 66909,
+          "lcp": 668,
+          "cls": 0.0799,
+          "dom": 2061,
+          "title": "Deine Merkliste auf Outlet46.de",
+          "canonical": "https://www.outlet46.de/merkliste/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 0,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Warenkorb",
+          "label": "Warenkorb befüllt",
+          "primary": {
+            "ids": [
+              "2351189",
+              "2350137",
+              "2350090",
+              "2351260"
+            ],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/warenkorb/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 380976,
+          "requests": 83,
+          "browserCached": 41,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/session"
+          ],
+          "errors": [
+            "paypal_plenty_sdk.Googlepay is not a function"
+          ],
+          "failed": [],
+          "httpErrors": [
+            {
+              "origin": "https://www.paypal.com",
+              "path": "/credit-presentment/smart/message",
+              "status": 422
+            }
+          ],
+          "ttfb": 1720,
+          "transfer": 69575,
+          "lcp": 2492,
+          "cls": 0.1095,
+          "dom": 2529,
+          "title": "Der Warenkorb für Schnäppchen aus dem Outlet 46",
+          "canonical": "https://www.outlet46.de/warenkorb/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 4,
+          "preview": false,
+          "header": "1",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Kasseneinstieg",
+          "label": "Kasse mit Gastwarenkorb",
+          "primary": {
+            "ids": [],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/login/?backlink=https%3A%2F%2Fwww.outlet46.de%2Fkasse%2F",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 338569,
+          "requests": 56,
+          "browserCached": 27,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/session"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1582,
+          "transfer": 61588,
+          "lcp": 1692,
+          "cls": 0.0707,
+          "dom": 2064,
+          "title": "Sicherer Login von Outlet46.de",
+          "canonical": "https://www.outlet46.de/login/",
+          "robots": "noindex, nofollow",
+          "cards": 0,
+          "preview": false,
+          "header": "1",
+          "activeHearts": 0
+        }
+      ],
+      "seitenvergleiche": [
+        {
+          "label": "Kategorie",
+          "primary": {
+            "ids": [
+              "2351930",
+              "2351929",
+              "2351928",
+              "2351927",
+              "2351926",
+              "2351925",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919"
+            ],
+            "last": 266,
+            "next": "https://www.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 301690,
+          "requests": 57,
+          "browserCached": 34,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 34,
+          "transfer": 48563,
+          "lcp": 188,
+          "cls": 0.0016,
+          "dom": 1739,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Folgeseite",
+          "primary": {
+            "ids": [
+              "2351918",
+              "2351917",
+              "2351916",
+              "2351914",
+              "2351913",
+              "2351912",
+              "2351911",
+              "2351910",
+              "2351908",
+              "2351907",
+              "2351906",
+              "2351905"
+            ],
+            "last": 266,
+            "next": "https://www.outlet46.de/alle-artikel/?page=3&quickViewItem=true",
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?page=2",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 299601,
+          "requests": 68,
+          "browserCached": 29,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 40,
+          "transfer": 48278,
+          "lcp": 164,
+          "cls": 0.0013,
+          "dom": 2069,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de – Seite 2",
+          "canonical": "https://www.outlet46.de/alle-artikel/?page=2",
+          "robots": "INDEX,FOLLOW",
+          "cards": 24,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Leere Folgeseite",
+          "primary": {
+            "ids": [],
+            "last": 274,
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?page=274",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 260571,
+          "requests": 58,
+          "browserCached": 29,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1420,
+          "transfer": 43228,
+          "lcp": 1464,
+          "cls": 0,
+          "dom": 1378,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 0,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Kategorie",
+          "primary": {
+            "ids": [
+              "2351930",
+              "2351929",
+              "2351928",
+              "2351927",
+              "2351926",
+              "2351925",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919"
+            ],
+            "last": 266,
+            "next": "https://www.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 301690,
+          "requests": 57,
+          "browserCached": 34,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 44,
+          "transfer": 48557,
+          "lcp": 180,
+          "cls": 0.0001,
+          "dom": 1739,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 1
+        },
+        {
+          "label": "Folgeseite",
+          "primary": {
+            "ids": [
+              "2351918",
+              "2351917",
+              "2351916",
+              "2351914",
+              "2351913",
+              "2351912",
+              "2351911",
+              "2351910",
+              "2351908",
+              "2351907",
+              "2351906",
+              "2351905"
+            ],
+            "last": 266,
+            "next": "https://www.outlet46.de/alle-artikel/?page=3&quickViewItem=true",
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?page=2",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 299601,
+          "requests": 64,
+          "browserCached": 30,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 47,
+          "transfer": 48278,
+          "lcp": 172,
+          "cls": 0.0013,
+          "dom": 2069,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de – Seite 2",
+          "canonical": "https://www.outlet46.de/alle-artikel/?page=2",
+          "robots": "INDEX,FOLLOW",
+          "cards": 24,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Kategorie mit Merk- und Kaufposition",
+          "primary": {
+            "ids": [
+              "2351930",
+              "2351929",
+              "2351928",
+              "2351927",
+              "2351926",
+              "2351925",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919"
+            ],
+            "last": 266,
+            "next": "https://www.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 301690,
+          "requests": 57,
+          "browserCached": 34,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 36,
+          "transfer": 48557,
+          "lcp": 168,
+          "cls": 0.0023,
+          "dom": 1739,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "1",
+          "activeHearts": 1
+        },
+        {
+          "label": "Kategorie Gast B",
+          "primary": {
+            "ids": [
+              "2351930",
+              "2351929",
+              "2351928",
+              "2351927",
+              "2351926",
+              "2351925",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919"
+            ],
+            "last": 266,
+            "next": "https://www.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(3186)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 301690,
+          "requests": 64,
+          "browserCached": 0,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasic/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 71,
+          "transfer": 48557,
+          "lcp": 652,
+          "cls": 0.009,
+          "dom": 1739,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von Outlet46.de",
+          "canonical": "https://www.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        }
+      ],
+      "ergebnisse": {
+        "assets": {
+          "base": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/",
+          "pass": 16,
+          "count": 16
+        },
+        "category": {
+          "first": [
+            "2351930",
+            "2351929",
+            "2351928",
+            "2351927",
+            "2351926",
+            "2351925",
+            "2351924",
+            "2351923",
+            "2351922",
+            "2351921",
+            "2351920",
+            "2351919"
+          ],
+          "appended": [
+            "2351918",
+            "2351917",
+            "2351916",
+            "2351914",
+            "2351913",
+            "2351912",
+            "2351911",
+            "2351910",
+            "2351908",
+            "2351907",
+            "2351906",
+            "2351905"
+          ],
+          "direct": [
+            "2351918",
+            "2351917",
+            "2351916",
+            "2351914",
+            "2351913",
+            "2351912",
+            "2351911",
+            "2351910",
+            "2351908",
+            "2351907",
+            "2351906",
+            "2351905"
+          ],
+          "history": [
+            "/alle-artikel/",
+            "/alle-artikel/?page=2"
+          ],
+          "logos": [
+            {
+              "id": "2351930",
+              "logo": [
+                "PUMA Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/puma.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.outlet46.de/item/images/2351930/preview/Puma-Rucksack-Mintgruen.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351929",
+              "logo": [
+                "PUMA Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/puma.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.outlet46.de/item/images/2351929/preview/Puma-Rucksack-Peacoat.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351928",
+              "logo": [
+                "O46HI (MB11) Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/MysteryBrandSchriftzug.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.outlet46.de/item/images/2351928/preview/-B--Solar-Lichterkette-9926218.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351927",
+              "logo": [
+                "PUMA Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/puma.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.outlet46.de/item/images/2351927/preview/Puma-Rucksack-Black.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351926",
+              "logo": [
+                "O46HI (MB11) Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/MysteryBrandSchriftzug.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.outlet46.de/item/images/2351926/preview/-B--Kochtopf-8159702_1.png.avif",
+                267
+              ]
+            },
+            {
+              "id": "2351925",
+              "logo": [
+                "hecht international Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/hecht-international.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.outlet46.de/item/images/2351925/preview/-B--FARBWANNEN-SET--Modell-1.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351924",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://www.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351923",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://www.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351922",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://www.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351921",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://www.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351920",
+              "logo": [
+                "hecht international Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/hecht-international.jpg",
+                150
+              ],
+              "photo": [
+                "https://www.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351919",
+              "logo": [
+                "romberg Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+                150
+              ],
+              "photo": [
+                "https://www.outlet46.de/alle-artikel/",
+                0
+              ]
+            }
+          ]
+        },
+        "brandRows": [
+          {
+            "label": "O46HI (MB11) Logo",
+            "url": "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/MysteryBrandSchriftzug.jpg",
+            "w": 150
+          },
+          {
+            "label": "romberg Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+            "w": 150
+          },
+          {
+            "label": "andiamo Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/andiamo.jpg",
+            "w": 150
+          },
+          {
+            "label": "romberg Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+            "w": 150
+          },
+          {
+            "label": "CLEANmaxx Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/cleanmaxx.jpg",
+            "w": 150
+          },
+          {
+            "label": "romberg Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+            "w": 150
+          },
+          {
+            "label": "andiamo Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/andiamo.jpg",
+            "w": 150
+          },
+          {
+            "label": "romberg Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+            "w": 150
+          },
+          {
+            "label": "andiamo Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/andiamo.jpg",
+            "w": 150
+          },
+          {
+            "label": "romberg Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+            "w": 150
+          },
+          {
+            "label": "DR Home Divison Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/428/guardiansbasic/images/vendors/dr-home-division.jpg",
+            "w": 150
+          },
+          {
+            "label": "andiamo Logo",
+            "url": "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/andiamo.jpg",
+            "w": 150
+          }
+        ],
+        "empty": {
+          "tested": 274,
+          "estimatedLast": 266
+        },
+        "brandDetail": {
+          "url": "/marken-online-outlet/adidas-im-outlet/",
+          "title": "adidas Outlet-SALE | SPARE bei adidas Schuhe & Mode ❤",
+          "primary": 12
+        },
+        "wishlist": {
+          "id": 1454827,
+          "visible": true,
+          "pre": {
+            "guest": true,
+            "ids": [
+              1454827
+            ],
+            "lines": [],
+            "qty": 0
+          }
+        },
+        "priceCheck": {
+          "url": "/alle-artikel/?priceMin=3&priceMax=20&facets=9262",
+          "chip": [
+            "3 € - 20 €",
+            "accademia mugnano",
+            "Alle Filter zurücksetzen"
+          ]
+        },
+        "filterUI": {
+          "url": "?priceMin=3&priceMax=20",
+          "count": 12
+        },
+        "extraAssets": [],
+        "assetCache": {
+          "status": 200,
+          "cache": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront"
+        },
+        "savedBuy": {
+          "id": 1454827,
+          "ack": 201,
+          "after": {
+            "guest": true,
+            "ids": [
+              1454827
+            ],
+            "lines": [
+              {
+                "line": 17536616,
+                "id": 1454827,
+                "qty": 1,
+                "netOrUnit": 9.99
+              }
+            ],
+            "qty": 1
+          },
+          "toast": true
+        },
+        "privateCategory": {
+          "guest": true,
+          "header": "1",
+          "rawHeader": [],
+          "rawMarked": 0,
+          "cache": "no-cache",
+          "plenty": "hit"
+        },
+        "independent": {
+          "A": {
+            "guest": true,
+            "ids": [
+              1454827
+            ],
+            "lines": [
+              {
+                "line": 17536616,
+                "id": 1454827,
+                "qty": 1,
+                "netOrUnit": 9.99
+              }
+            ],
+            "qty": 1
+          },
+          "B": {
+            "guest": true,
+            "ids": [],
+            "lines": [],
+            "qty": 0
+          },
+          "Aagain": {
+            "guest": true,
+            "ids": [
+              1454827
+            ],
+            "lines": [
+              {
+                "line": 17536616,
+                "id": 1454827,
+                "qty": 1,
+                "netOrUnit": 9.99
+              }
+            ],
+            "qty": 1
+          },
+          "Bheader": "0",
+          "Bactive": 0
+        },
+        "basketDetails": {
+          "details": {
+            "rows": [
+              {
+                "label": "2351930",
+                "qty": "1",
+                "text": "22L PUMA Phase Backpack II Rucksack 44x30x14cm mit gepolsterten Schultergurten, Reißverschlussfächern & Mesh-Seitentasche für Schule, Sport & Freizeit in Mintgrün 9,99 € 22,95 € Löschen "
+              }
+            ],
+            "minimum": "54,00 €",
+            "saving": "12,96 €",
+            "live": 4,
+            "layout": [
+              705,
+              705
+            ],
+            "totals": [
+              "Warenwert (Brutto)9,99 € Versandkosten (Brutto)6,99 € MwSt. 19%2,71 € Gesamtsumme (Brutto)16,98 €"
+            ]
+          },
+          "state": {
+            "guest": true,
+            "ids": [
+              1454827
+            ],
+            "lines": [
+              {
+                "line": 17536616,
+                "id": 1454827,
+                "qty": 1,
+                "netOrUnit": 9.99
+              }
+            ],
+            "qty": 1
+          },
+          "visible": [
+            "9,99 €",
+            "22,95 €",
+            "54,00 €",
+            "Noch 44,01 € bis zur Versandfreigrenze von 54,00 € in Deutschland.",
+            "Warenwert (Brutto)9,99 € Versandkosten (Brutto)6,99 € MwSt. 19%2,71 €",
+            "Gesamtsumme (Brutto)16,98 €",
+            "12,96 €",
+            "UVP: 14,99 €*",
+            "3,99 €",
+            "UVP: 12,99 €*",
+            "3,33 €",
+            "UVP: 9,99 €*",
+            "1,99 €",
+            "UVP: 4,87 €*",
+            "1,99 €"
+          ]
+        },
+        "quickPurchase": {
+          "item": "Solar-Lichterkette 10 LED-Glühbirnen ca. 4,3m inklusive Solarpane",
+          "id": 1454825,
+          "groups": 0,
+          "status": "btn btn-primary d-flex align-items-center justify-content-center btn-big product-list add-to-basket-lg-container ",
+          "chosen": [],
+          "options": [],
+          "http": 201,
+          "basket": {
+            "guest": true,
+            "ids": [],
+            "lines": [
+              {
+                "line": 17536641,
+                "id": 1454825,
+                "qty": 1,
+                "netOrUnit": 4.99
+              }
+            ],
+            "qty": 1
+          }
+        }
+      },
+      "preisproben": [
+        {
+          "lo": 3,
+          "hi": 0,
+          "v": [
+            9.99,
+            9.99,
+            4.99,
+            9.99,
+            5.99,
+            6.99,
+            6.99,
+            3.99,
+            3.99,
+            5.99,
+            29.99,
+            5.99
+          ],
+          "chip": [
+            "3 € -  €"
+          ],
+          "robots": "NOINDEX,FOLLOW",
+          "canonical": "https://www.outlet46.de/alle-artikel/"
+        },
+        {
+          "lo": 0,
+          "hi": 20,
+          "v": [
+            9.99,
+            9.99,
+            4.99,
+            9.99,
+            5.99,
+            1.49,
+            6.99,
+            6.99,
+            3.99,
+            3.99,
+            1.99,
+            1.99
+          ],
+          "chip": [
+            " € - 20 €"
+          ],
+          "robots": "NOINDEX,FOLLOW",
+          "canonical": "https://www.outlet46.de/alle-artikel/"
+        },
+        {
+          "lo": 3,
+          "hi": 20,
+          "v": [
+            9.99,
+            9.99,
+            4.99,
+            9.99,
+            5.99,
+            6.99,
+            6.99,
+            3.99,
+            3.99,
+            5.99,
+            5.99,
+            5.99
+          ],
+          "chip": [
+            "3 € - 20 €"
+          ],
+          "robots": "NOINDEX,FOLLOW",
+          "canonical": "https://www.outlet46.de/alle-artikel/"
+        }
+      ],
+      "abgebrochenePruefschritte": {
+        "category": 1,
+        "empty": 1,
+        "filter": 2,
+        "filterUI": 2,
+        "pdpAndWish": 3,
+        "wishlist": 2,
+        "privateCategory": 5,
+        "independent": 5,
+        "basketPage": 4,
+        "cardBuy": 4,
+        "dismiss": 1,
+        "known": 1,
+        "savedBuy": 1,
+        "basketDetails": 1
+      },
+      "bereinigung": {
+        "guest": true,
+        "ids": [],
+        "lines": [],
+        "qty": 0
+      },
+      "referenz": "685c008",
+      "vorschauMarker": 0,
+      "gepruefteManifestdateien": 10,
+      "tatsaechlichLeereSeite": "/alle-artikel/?page=274",
+      "werkzeughinweis": "Die Anzahl abgebrochener Prüfschritte umfasst Locator-Wartefristen, Assertions und überholte Prüfvoraussetzungen. Bestätigte Endzustände stehen in ergebnisse.",
+      "puma": {
+        "artikel": 2351930,
+        "variante": 1454827,
+        "beobachteterPdpButton": [
+          "btn btn-primary d-flex align-items-center justify-content-center btn-big product-list add-to-basket-lg-container inBasketBtnDisabled",
+          "In den Warenkorb",
+          null
+        ],
+        "direkterKaufbeleg": false,
+        "merklistenkauf": {
+          "id": 1454827,
+          "ack": 201,
+          "after": {
+            "guest": true,
+            "ids": [
+              1454827
+            ],
+            "lines": [
+              {
+                "line": 17536616,
+                "id": 1454827,
+                "qty": 1,
+                "netOrUnit": 9.99
+              }
+            ],
+            "qty": 1
+          },
+          "toast": true
+        }
+      },
+      "fruehererReferenzartikel": 404,
+      "befuellteSeite267": "INDEX,FOLLOW"
+    },
+    "B2B": {
+      "pluginsets": [
+        "427"
+      ],
+      "namespaces": [
+        "guardiansbasicb2b"
+      ],
+      "assets": [
+        {
+          "name": "css/checkout.min.css",
+          "version": 5,
+          "sha256": "aebc30287c11eff763659265164211524a334286a92d7c0fb6b7c047521406db",
+          "expected": "aebc30287c11eff763659265164211524a334286a92d7c0fb6b7c047521406db",
+          "match": true,
+          "http": 200,
+          "bytes": 349217,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "css/contact-widget.css",
+          "version": 3,
+          "sha256": "89b76b4c91f2127ee9d06a90faaa711ccdba5708ae01b59bd872a994664f34cf",
+          "expected": "89b76b4c91f2127ee9d06a90faaa711ccdba5708ae01b59bd872a994664f34cf",
+          "match": true,
+          "http": 200,
+          "bytes": 6380,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "css/main.min.css",
+          "version": 46,
+          "sha256": "c83e7deb5e208f9f4f0b33234cd16c5b56eb3309adc8448624d03a578f2d80bd",
+          "expected": "c83e7deb5e208f9f4f0b33234cd16c5b56eb3309adc8448624d03a578f2d80bd",
+          "match": true,
+          "http": 200,
+          "bytes": 234100,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/cat.min.js",
+          "version": 13,
+          "sha256": "7822e220591c59b467bf9fa9394de74f7cce7b63ada1b77503b83b843c6188ae",
+          "expected": "7822e220591c59b467bf9fa9394de74f7cce7b63ada1b77503b83b843c6188ae",
+          "match": true,
+          "http": 200,
+          "bytes": 41324,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/core.min.js",
+          "version": 56,
+          "sha256": "725fc7759d5c377df0caef820ad3a7ce7d589e65ce560730e0a42874a63fcaf7",
+          "expected": "725fc7759d5c377df0caef820ad3a7ce7d589e65ce560730e0a42874a63fcaf7",
+          "match": true,
+          "http": 200,
+          "bytes": 145045,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/facets.min.js",
+          "version": 3,
+          "sha256": "a3ab23afd12ead3831e5ad8f967d883fdc0bc5c244f2f1a27ec289d9c69aafab",
+          "expected": "a3ab23afd12ead3831e5ad8f967d883fdc0bc5c244f2f1a27ec289d9c69aafab",
+          "match": true,
+          "http": 200,
+          "bytes": 8349,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/item.min.js",
+          "version": 30,
+          "sha256": "3b20c1d39b59a5f41656ba9f0b5ab15d4d16b3d0c4da89ca25a1d6de2477687e",
+          "expected": "3b20c1d39b59a5f41656ba9f0b5ab15d4d16b3d0c4da89ca25a1d6de2477687e",
+          "match": true,
+          "http": 200,
+          "bytes": 56602,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/jquery-3.7.1.min.js",
+          "version": 1,
+          "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a",
+          "expected": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a",
+          "match": true,
+          "http": 200,
+          "bytes": 87533,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/magiczoom.min.js",
+          "version": 1,
+          "sha256": "1e23342e39817586c448d281818f8e8e255d4183baa6bbcef3c24c6d52eeb81e",
+          "expected": "1e23342e39817586c448d281818f8e8e255d4183baa6bbcef3c24c6d52eeb81e",
+          "match": true,
+          "http": 200,
+          "bytes": 93262,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/main.min.js",
+          "version": 8,
+          "sha256": "11a72638f0dc7d65990eeb480f29f4dbe1708ce9773307558865600f453599fc",
+          "expected": "11a72638f0dc7d65990eeb480f29f4dbe1708ce9773307558865600f453599fc",
+          "match": true,
+          "http": 200,
+          "bytes": 12886,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/matrix.min.js",
+          "version": 14,
+          "sha256": "9bed7ed471a2d33e7c86c682441d52a8ce287304bbf8acb50ba809375b61ccbd",
+          "expected": "9bed7ed471a2d33e7c86c682441d52a8ce287304bbf8acb50ba809375b61ccbd",
+          "match": true,
+          "http": 200,
+          "bytes": 41713,
+          "cdn": "Hit from cloudfront"
+        },
+        {
+          "name": "js/vue.min.js",
+          "version": 6,
+          "sha256": "d51a33f2df4eeba587315c67f32a2c5203dd8d5d347d5857814e0242605576e2",
+          "expected": "d51a33f2df4eeba587315c67f32a2c5203dd8d5d347d5857814e0242605576e2",
+          "match": true,
+          "http": 200,
+          "bytes": 12999,
+          "cdn": "Miss from cloudfront"
+        }
+      ],
+      "htmlReferenzen": [
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=46",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "css/main.min.css",
+          "v": "46"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "css/contact-widget.css",
+          "v": "3"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=3",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/facets.min.js",
+          "v": "3"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/jquery-3.7.1.min.js",
+          "v": "1"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=56",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/core.min.js",
+          "v": "56"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/magiczoom.min.js",
+          "v": "1"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/matrix.min.js?v=14",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/matrix.min.js",
+          "v": "14"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/main.min.js",
+          "v": "8"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/cat.min.js",
+          "v": "13"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/item.min.js?v=30",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "js/item.min.js",
+          "v": "30"
+        },
+        {
+          "url": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=5",
+          "set": "427",
+          "plugin": "guardiansbasicb2b",
+          "name": "css/checkout.min.css",
+          "v": "5"
+        }
+      ],
+      "geladeneThemeURLs": [
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/contact-widget.css?v=3",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/main.min.css?v=46",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/jquery-3.7.1.min.js?v=1",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/facets.min.js?v=3",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/main.min.js?v=8",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/core.min.js?v=56",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/cat.min.js?v=13",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/item.min.js?v=30",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/magiczoom.min.js?v=1",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/css/checkout.min.css?v=5",
+        "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/js/matrix.min.js?v=14"
+      ],
+      "performance": [
+        {
+          "seite": "Startseite",
+          "label": "Startseite",
+          "primary": {
+            "ids": [
+              "2348468",
+              "2351693",
+              "2330429",
+              "2330046",
+              "2350360",
+              "2351148"
+            ],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 441158,
+          "requests": 155,
+          "browserCached": 0,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 129,
+          "transfer": 53789,
+          "lcp": 808,
+          "cls": 0.1642,
+          "dom": 3272,
+          "title": "Mode-Grosshandel & B2B Outlet-Shopping für Fashion, Mode & Schuhe | B2B.Outlet46",
+          "canonical": "https://b2b.outlet46.de/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 66,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Kategorie",
+          "label": "Kategorie",
+          "primary": {
+            "ids": [
+              "2351931",
+              "2351930",
+              "2351929",
+              "2351927",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919",
+              "2351917",
+              "2351914"
+            ],
+            "last": 218,
+            "next": "https://b2b.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(2608)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 266598,
+          "requests": 58,
+          "browserCached": 22,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 37,
+          "transfer": 44952,
+          "lcp": 132,
+          "cls": 0.0021,
+          "dom": 1619,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Kategorie, Preisbereich",
+          "label": "Preisprüfung 3 bis 20",
+          "primary": {
+            "ids": [
+              "2351930",
+              "2351929",
+              "2351927",
+              "2351924",
+              "2351923",
+              "2351913",
+              "2351903",
+              "2351901",
+              "2351879",
+              "2351878",
+              "2351875",
+              "2351868"
+            ],
+            "last": 94,
+            "next": "https://b2b.outlet46.de/alle-artikel/?priceMin=3&priceMax=20&page=2&quickViewItem=true",
+            "countText": "(1119)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?priceMin=3&priceMax=20",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 265001,
+          "requests": 59,
+          "browserCached": 32,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1350,
+          "transfer": 41556,
+          "lcp": 1416,
+          "cls": 0.0001,
+          "dom": 1627,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Artikeldetailseite",
+          "label": "PDP",
+          "primary": {
+            "ids": [
+              "217837",
+              "230257",
+              "217840",
+              "230271"
+            ],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/nitro-cannon-203-cm-snowboard/a-2350757/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 244017,
+          "requests": 50,
+          "browserCached": 22,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1368,
+          "transfer": 39723,
+          "lcp": 1540,
+          "cls": 0,
+          "dom": 1448,
+          "title": "Nitro Cannon 203 cm Snowboard",
+          "canonical": "https://b2b.outlet46.de/nitro-cannon-203-cm-snowboard/a-2350757/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 4,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Suche",
+          "label": "Suche",
+          "primary": {
+            "ids": [
+              "2351296",
+              "2351285",
+              "2351286",
+              "2330221",
+              "2330197",
+              "2329934",
+              "2329205",
+              "2326745",
+              "2325900",
+              "2325739",
+              "224126",
+              "224384"
+            ],
+            "last": 3,
+            "next": "https://b2b.outlet46.de/search/?query=adidas&page=2&quickViewItem=true",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/search/?query=adidas",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 266288,
+          "requests": 62,
+          "browserCached": 23,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1554,
+          "transfer": 39099,
+          "lcp": 1708,
+          "cls": 0.0069,
+          "dom": 1763,
+          "title": "Suchergebnisse für: adidas",
+          "canonical": "https://b2b.outlet46.de/search/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Einzelmarke",
+          "label": "Einzelmarke",
+          "primary": {
+            "ids": [
+              "2351296",
+              "2351285",
+              "2351286",
+              "2330197",
+              "2329934",
+              "2329205",
+              "2325900",
+              "2325739",
+              "224126",
+              "224384",
+              "224379",
+              "223233"
+            ],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/marken-online-outlet/adidas-im-outlet/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 265558,
+          "requests": 57,
+          "browserCached": 34,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 66,
+          "transfer": 41272,
+          "lcp": 224,
+          "cls": 0,
+          "dom": 1749,
+          "title": "adidas im Outlet46 B2B Shop kaufen | B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/marken-online-outlet/adidas-im-outlet/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Merkliste",
+          "label": "Merkliste",
+          "primary": {
+            "ids": [],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/merkliste/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 321213,
+          "requests": 55,
+          "browserCached": 23,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/session",
+            "GET /rest/guardiansbasicb2b/wishlist/items/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1351,
+          "transfer": 62683,
+          "lcp": 1492,
+          "cls": 0.0882,
+          "dom": 1969,
+          "title": "Merkliste im Outlet46 B2B Shop kaufen | B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/merkliste/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 0,
+          "preview": false,
+          "header": "1",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Warenkorb",
+          "label": "Warenkorb befüllt",
+          "primary": {
+            "ids": [
+              "2351189",
+              "2350137",
+              "2350090",
+              "2351260"
+            ],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/warenkorb/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 345371,
+          "requests": 66,
+          "browserCached": 30,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/session"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1353,
+          "transfer": 66791,
+          "lcp": 1520,
+          "cls": 0.1439,
+          "dom": 2398,
+          "title": "Warenkorb im Outlet46 B2B Shop kaufen | B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/warenkorb/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 4,
+          "preview": false,
+          "header": "2",
+          "activeHearts": 0
+        },
+        {
+          "seite": "Kasseneinstieg",
+          "label": "Kasse mit Gastwarenkorb",
+          "primary": {
+            "ids": [],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/login/?backlink=https%3A%2F%2Fb2b.outlet46.de%2Fkasse%2F",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 306290,
+          "requests": 55,
+          "browserCached": 28,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/session"
+          ],
+          "errors": [],
+          "failed": [
+            {
+              "origin": "https://b2b.outlet46.de",
+              "path": "/getShopBuilderContent/",
+              "reason": "net::ERR_ABORTED"
+            }
+          ],
+          "httpErrors": [],
+          "ttfb": 1640,
+          "transfer": 59197,
+          "lcp": 1712,
+          "cls": 0.0512,
+          "dom": 1934,
+          "title": "Sicherer Login von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/login/",
+          "robots": "noindex, nofollow",
+          "cards": 0,
+          "preview": false,
+          "header": "2",
+          "activeHearts": 0
+        }
+      ],
+      "seitenvergleiche": [
+        {
+          "label": "Kategorie",
+          "primary": {
+            "ids": [
+              "2351931",
+              "2351930",
+              "2351929",
+              "2351927",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919",
+              "2351917",
+              "2351914"
+            ],
+            "last": 218,
+            "next": "https://b2b.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(2608)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 266598,
+          "requests": 58,
+          "browserCached": 22,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 37,
+          "transfer": 44952,
+          "lcp": 132,
+          "cls": 0.0021,
+          "dom": 1619,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Folgeseite",
+          "primary": {
+            "ids": [
+              "2351913",
+              "2351912",
+              "2351906",
+              "2351905",
+              "2351904",
+              "2351903",
+              "2351902",
+              "2351901",
+              "2351898",
+              "2351896",
+              "2351891",
+              "2351893"
+            ],
+            "last": 218,
+            "next": "https://b2b.outlet46.de/alle-artikel/?page=3&quickViewItem=true",
+            "countText": "(2608)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?page=2",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 266558,
+          "requests": 68,
+          "browserCached": 32,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 44,
+          "transfer": 45799,
+          "lcp": 168,
+          "cls": 0.0026,
+          "dom": 1958,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de – Seite 2",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/?page=2",
+          "robots": "INDEX,FOLLOW",
+          "cards": 24,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Leere Folgeseite",
+          "primary": {
+            "ids": [],
+            "last": 226,
+            "countText": "(2608)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?page=226",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 225937,
+          "requests": 56,
+          "browserCached": 28,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 979,
+          "transfer": 40078,
+          "lcp": 1052,
+          "cls": 0,
+          "dom": 1264,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 0,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Newsletter",
+          "primary": {
+            "ids": [],
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/fr/content/Bulletin/",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 211080,
+          "requests": 54,
+          "browserCached": 27,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 845,
+          "transfer": 35978,
+          "lcp": 916,
+          "cls": 0.0563,
+          "dom": 1143,
+          "title": "Achetez votre newsletter dans la boutique B2B Outlet46 | B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/fr/content/Bulletin/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 0,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Kategorie mit Merk- und Kaufposition",
+          "primary": {
+            "ids": [
+              "2351931",
+              "2351930",
+              "2351929",
+              "2351927",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919",
+              "2351917",
+              "2351914"
+            ],
+            "last": 218,
+            "next": "https://b2b.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(2608)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 266598,
+          "requests": 58,
+          "browserCached": 34,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 43,
+          "transfer": 44952,
+          "lcp": 104,
+          "cls": 0.0004,
+          "dom": 1619,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "2",
+          "activeHearts": 0
+        },
+        {
+          "label": "Kategorie Gast B",
+          "primary": {
+            "ids": [
+              "2351931",
+              "2351930",
+              "2351929",
+              "2351927",
+              "2351924",
+              "2351923",
+              "2351922",
+              "2351921",
+              "2351920",
+              "2351919",
+              "2351917",
+              "2351914"
+            ],
+            "last": 218,
+            "next": "https://b2b.outlet46.de/alle-artikel/?page=2&quickViewItem=true",
+            "countText": "(2608)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/",
+          "http": 200,
+          "cacheControl": "no-cache",
+          "plenty": "hit",
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 266598,
+          "requests": 65,
+          "browserCached": 0,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 49,
+          "transfer": 44952,
+          "lcp": 180,
+          "cls": 0.0082,
+          "dom": 1619,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "INDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "0",
+          "activeHearts": 0
+        },
+        {
+          "label": "Preisfilter mit Sortierung",
+          "primary": {
+            "ids": [
+              "223173",
+              "223595",
+              "232525",
+              "223345",
+              "2349967",
+              "223946",
+              "2350366",
+              "2350837",
+              "223734",
+              "2335590",
+              "223310",
+              "2330363"
+            ],
+            "last": 94,
+            "next": "https://b2b.outlet46.de/alle-artikel/?sorting=sorting.price.avg_asc&priceMin=3&priceMax=20&page=2&quickViewItem=true",
+            "countText": "(1119)",
+            "markers": [
+              [
+                "",
+                ""
+              ]
+            ],
+            "basketLines": 0,
+            "personalCards": 0,
+            "pressed": 0
+          },
+          "url": "/alle-artikel/?sorting=sorting.price.avg_asc&priceMin=3&priceMax=20",
+          "http": 200,
+          "cacheControl": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront",
+          "age": null,
+          "vary": "Accept-Encoding",
+          "bytes": 272600,
+          "requests": 55,
+          "browserCached": 23,
+          "load": true,
+          "html": {
+            "header": [],
+            "activeWish": 0,
+            "preview": false
+          },
+          "wishReads": [
+            "GET /rest/guardiansbasicb2b/wishlist/basket/"
+          ],
+          "errors": [],
+          "failed": [],
+          "httpErrors": [],
+          "ttfb": 1214,
+          "transfer": 42508,
+          "lcp": 1292,
+          "cls": 0.0017,
+          "dom": 1746,
+          "title": "Alle Artikel: Schuhe, Mode & Accessoires SALE von B2B.Outlet46.de",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "robots": "NOINDEX,FOLLOW",
+          "cards": 12,
+          "preview": false,
+          "header": "2",
+          "activeHearts": 0
+        }
+      ],
+      "ergebnisse": {
+        "category": {
+          "first": [
+            "2351931",
+            "2351930",
+            "2351929",
+            "2351927",
+            "2351924",
+            "2351923",
+            "2351922",
+            "2351921",
+            "2351920",
+            "2351919",
+            "2351917",
+            "2351914"
+          ],
+          "appended": [
+            "2351913",
+            "2351912",
+            "2351906",
+            "2351905",
+            "2351904",
+            "2351903",
+            "2351902",
+            "2351901",
+            "2351898",
+            "2351896",
+            "2351891",
+            "2351893"
+          ],
+          "direct": [
+            "2351913",
+            "2351912",
+            "2351906",
+            "2351905",
+            "2351904",
+            "2351903",
+            "2351902",
+            "2351901",
+            "2351898",
+            "2351896",
+            "2351891",
+            "2351893"
+          ],
+          "history": [
+            "/alle-artikel/",
+            "/alle-artikel/?page=2"
+          ],
+          "logos": [
+            {
+              "id": "2351931",
+              "logo": [
+                "HEDURA Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/hedura.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.plentyone.com/gesikq7l45vs/item/images/2351931/preview/-B--SCHUKO-ADAPTER-P8-HD-SSS-2er_2.jpg.avif",
+                267
+              ]
+            },
+            {
+              "id": "2351930",
+              "logo": [
+                "PUMA Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/puma.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.plentyone.com/gesikq7l45vs/item/images/2351930/preview/Puma-Rucksack-Mintgruen.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351929",
+              "logo": [
+                "PUMA Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/puma.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.plentyone.com/gesikq7l45vs/item/images/2351929/preview/Puma-Rucksack-Peacoat.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351927",
+              "logo": [
+                "PUMA Logo",
+                "https://cdn02.plentymarkets.com/gesikq7l45vs/frontend/vendor/puma.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.plentyone.com/gesikq7l45vs/item/images/2351927/preview/Puma-Rucksack-Black.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351924",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.plentyone.com/gesikq7l45vs/item/images/2351924/preview/Mistral-Home-Sofakissen-Ecru-Black.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351923",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://cdn02.plentyone.com/gesikq7l45vs/item/images/2351923/preview/Mistral-Home-Sofakissen-Ecru-Caramel.jpg.avif",
+                300
+              ]
+            },
+            {
+              "id": "2351922",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://b2b.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351921",
+              "logo": [
+                "Mistral Home Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/Mistral-Home.jpg",
+                150
+              ],
+              "photo": [
+                "https://b2b.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351920",
+              "logo": [
+                "hecht international Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/vendor/hecht-international.jpg",
+                150
+              ],
+              "photo": [
+                "https://b2b.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351919",
+              "logo": [
+                "romberg Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+                150
+              ],
+              "photo": [
+                "https://b2b.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351917",
+              "logo": [
+                "romberg Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+                150
+              ],
+              "photo": [
+                "https://b2b.outlet46.de/alle-artikel/",
+                0
+              ]
+            },
+            {
+              "id": "2351914",
+              "logo": [
+                "romberg Logo",
+                "https://cdn02.plentyone.com/gesikq7l45vs/frontend/romberg.jpg",
+                150
+              ],
+              "photo": [
+                "https://b2b.outlet46.de/alle-artikel/",
+                0
+              ]
+            }
+          ]
+        },
+        "empty": {
+          "tested": 226,
+          "estimatedLast": 218
+        },
+        "matrixInfo": {
+          "page": "https://b2b.outlet46.de/nitro-cannon-203-cm-snowboard/a-2350757/",
+          "matrices": [
+            [
+              "DIV",
+              "col-12 eg-row eg-active",
+              "1449777",
+              "2\n117,65 €\n7630221840838\n0,00 €",
+              "<input type=\"text\" pattern=\"[0-9]*\" autocomplete=\"off\" min=\"0\" max=\"2\" step=\"1\" data-eg-qty=\"\" inputmode=\"numeric\" aria-label=\"Menge \">"
+            ]
+          ],
+          "heart": [
+            "\n        \n            \n        \n    ",
+            "\n        \n            \n        \n    ",
+            "\n        \n            \n        \n    ",
+            "\n        \n            \n        \n    "
+          ],
+          "buy": [
+            [
+              "btn btn-watch-h align-items-center justify-content-center btn-secondary wishlist-count1",
+              null,
+              ""
+            ],
+            [
+              "eg-gallery-expand",
+              null,
+              "Bild vergrößern"
+            ],
+            [
+              "zoombtnnav zoomnavleft",
+              null,
+              ""
+            ],
+            [
+              "zoombtnnav zoomnavright",
+              null,
+              ""
+            ],
+            [
+              "btn btn-primary d-flex align-items-center justify-content-center btn-big product-list add-to-basket-lg-container item-actions",
+              null,
+              "In den Warenkorb"
+            ],
+            [
+              "collapsible font-w700",
+              null,
+              "EU Verantwortlicher"
+            ],
+            [
+              "eg-wish-heart",
+              null,
+              ""
+            ],
+            [
+              "btn-primary linkabso idwk-80",
+              null,
+              "In den Warenkorb"
+            ],
+            [
+              "eg-wish-heart",
+              null,
+              ""
+            ],
+            [
+              "btn-primary linkabso idwk-80",
+              null,
+              "In den Warenkorb"
+            ],
+            [
+              "eg-wish-heart",
+              null,
+              ""
+            ],
+            [
+              "btn-primary linkabso idwk-80",
+              null,
+              "In den Warenkorb"
+            ]
+          ]
+        },
+        "assetCache": {
+          "status": 200,
+          "cache": "must-revalidate, no-store, private",
+          "plenty": null,
+          "cdn": "Miss from cloudfront"
+        },
+        "assets": {
+          "base": "https://cdn02.plentyone.com/gesikq7l45vs/plugin/427/guardiansbasicb2b/",
+          "pass": 12,
+          "count": 12
+        },
+        "extraAssets": [],
+        "searchPage": {
+          "primary": [
+            "2351296",
+            "2351285",
+            "2351286",
+            "2330221",
+            "2330197",
+            "2329934",
+            "2329205",
+            "2326745",
+            "2325900",
+            "2325739",
+            "224126",
+            "224384"
+          ],
+          "hydrated": 12
+        },
+        "brandDetail": {
+          "url": "/marken-online-outlet/adidas-im-outlet/",
+          "title": "adidas im Outlet46 B2B Shop kaufen | B2B.Outlet46.de",
+          "primary": 12
+        },
+        "bulletin": {
+          "widget": 0,
+          "scripts": 0
+        },
+        "sort": {
+          "url": "/alle-artikel/?sorting=sorting.price.avg_asc&priceMin=3&priceMax=20",
+          "robots": "NOINDEX,FOLLOW",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/",
+          "ids": [
+            "223173",
+            "223595",
+            "232525",
+            "223345",
+            "2349967",
+            "223946",
+            "2350366",
+            "2350837",
+            "223734",
+            "2335590",
+            "223310",
+            "2330363"
+          ],
+          "prices": [
+            "3,00 €",
+            "3,00 €",
+            "3,00 €",
+            "3,00 €",
+            "3,00 €",
+            "3,00 €",
+            "3,02 €",
+            "3,12 €",
+            "3,14 €",
+            "3,15 €",
+            "3,18 €",
+            "3,25 €"
+          ]
+        },
+        "b2bMark": {
+          "matrix": {
+            "row": "2\n117,65 €\n7630221840838\n0,00 €",
+            "max": "2"
+          },
+          "state": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 1,
+                "netOrUnit": 117.65
+              }
+            ],
+            "qty": 1
+          }
+        },
+        "wishlist": {
+          "id": 1449777,
+          "pre": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 1,
+                "netOrUnit": 117.65
+              }
+            ],
+            "qty": 1
+          },
+          "after": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 2,
+                "netOrUnit": 117.65
+              }
+            ],
+            "qty": 2
+          },
+          "toast": true,
+          "rest": 0,
+          "disabled": true,
+          "buy": false
+        },
+        "privateCategory": {
+          "guest": true,
+          "header": "2",
+          "rawHeader": [],
+          "rawMarked": 0,
+          "cache": "no-cache",
+          "plenty": "hit"
+        },
+        "independent": {
+          "A": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 2,
+                "netOrUnit": 117.65
+              }
+            ],
+            "qty": 2
+          },
+          "B": {
+            "guest": true,
+            "ids": [],
+            "lines": [],
+            "qty": 0
+          },
+          "Aagain": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 2,
+                "netOrUnit": 117.65
+              }
+            ],
+            "qty": 2
+          },
+          "Bheader": "0",
+          "Bactive": 0
+        },
+        "basketDetails": {
+          "details": {
+            "rows": [
+              {
+                "label": "2350757",
+                "qty": "2",
+                "text": "Nitro Cannon 203 cm Snowboard Gewicht: 2,002 kg 235,30 € 1.259,90 € Löschen "
+              }
+            ],
+            "minimum": "199,00 €",
+            "minText": "Mindestbestellwert erreicht.",
+            "weight": "Gesamtgewicht:\n2,002 kg",
+            "saving": "1.024,60 €",
+            "live": 4,
+            "layout": [
+              705,
+              705
+            ],
+            "totals": [
+              "Warenwert (Netto)235,29 € Warenwert (Brutto)280,00 € Versandkosten (Netto)8,40 € Versandkosten (Brutto)9,99 € Zwischensumme (Netto)243,69 € MwSt. 19%46,30 € Gesamtsumme (Netto)243,69 € Gesamtsumme (Brutto)289,99 €"
+            ]
+          },
+          "state": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 2,
+                "netOrUnit": 117.65
+              }
+            ],
+            "qty": 2
+          },
+          "visible": [
+            "Gewicht: 2,002 kg",
+            "235,30 €",
+            "1.259,90 €",
+            "199,00 €",
+            "Mindestbestellwert erreicht.",
+            "Gesamtgewicht:",
+            "2,002 kg",
+            "Warenwert (Netto)235,29 € Warenwert (Brutto)280,00 € Versandkosten (Netto)8,40 € Versandkosten (Brutto)9,99 € Zwischensumme (Netto)243,69 € MwSt. 19%46,30 €",
+            "Gesamtsumme (Netto)243,69 € Gesamtsumme (Brutto)289,99 €",
+            "1.024,60 €",
+            "UVP 14,99 €*",
+            "1,99 €",
+            "UVP 12,99 €*",
+            "1,50 €",
+            "UVP 9,99 €*",
+            "0,99 €",
+            "UVP 4,87 €*",
+            "0,99 €"
+          ]
+        },
+        "lang": {
+          "h": 350,
+          "scroll": 350,
+          "labels": []
+        },
+        "reduce2": {
+          "before": {
+            "rows": [
+              {
+                "label": "2350757",
+                "qty": "2",
+                "text": "Nitro Cannon 203 cm Snowboard Gewicht: 2,002 kg 235,30 € 1.259,90 € Löschen "
+              }
+            ],
+            "minimum": "199,00 €",
+            "minText": "Mindestbestellwert erreicht.",
+            "weight": "Gesamtgewicht:\n2,002 kg",
+            "saving": "1.024,60 €",
+            "live": 4,
+            "layout": [
+              705,
+              705
+            ],
+            "totals": [
+              "Warenwert (Netto)235,29 € Warenwert (Brutto)280,00 € Versandkosten (Netto)8,40 € Versandkosten (Brutto)9,99 € Zwischensumme (Netto)243,69 € MwSt. 19%46,30 € Gesamtsumme (Netto)243,69 € Gesamtsumme (Brutto)289,99 €"
+            ]
+          },
+          "after": {
+            "rows": [
+              {
+                "label": "2350757",
+                "qty": "1",
+                "text": "Nitro Cannon 203 cm Snowboard Gewicht: 1,001 kg 117,65 € 629,95 € Löschen "
+              }
+            ],
+            "minimum": "199,00 €",
+            "minText": "Noch 81,35 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "weight": "Gesamtgewicht:\n1,001 kg",
+            "saving": "512,30 €",
+            "live": 4,
+            "layout": [
+              705,
+              705
+            ],
+            "totals": [
+              "Warenwert (Netto)117,65 € Warenwert (Brutto)140,00 € Versandkosten (Netto)8,40 € Versandkosten (Brutto)9,99 € Zwischensumme (Netto)126,04 € MwSt. 19%23,95 € Gesamtsumme (Netto)126,04 € Gesamtsumme (Brutto)149,99 €"
+            ]
+          },
+          "freigegeben": 1
+        },
+        "matrixQuick": {
+          "selected": [
+            {
+              "id": 1450795,
+              "max": "47",
+              "row": "27.5\n47\n5,99 €\n883312714755\n0,00 €"
+            },
+            {
+              "id": 1450794,
+              "max": "54",
+              "row": "29\n54\n5,99 €\n883312714762\n0,00 €"
+            }
+          ],
+          "state": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536667,
+                "id": 1449777,
+                "qty": 1,
+                "netOrUnit": 117.65
+              },
+              {
+                "line": 17536673,
+                "id": 1450795,
+                "qty": 1,
+                "netOrUnit": 5.99
+              },
+              {
+                "line": 17536674,
+                "id": 1450794,
+                "qty": 1,
+                "netOrUnit": 5.99
+              }
+            ],
+            "qty": 3
+          }
+        },
+        "del": {
+          "before": {
+            "rows": [
+              {
+                "label": "2350757",
+                "qty": "1",
+                "text": "Nitro Cannon 203 cm Snowboard Gewicht: 1,001 kg 117,65 € 629,95 € Löschen "
+              },
+              {
+                "label": "2350549",
+                "qty": "1",
+                "text": "etnies Cinch SMU Kinder & Damen Sneaker Skater-Schuhe mit Spinnen-Print 430700000-4199 Weiß/Schwarz Gewicht: 0,88 kg Größe: 27.5 5,99 € 59,99 € Löschen "
+              },
+              {
+                "label": "2350549",
+                "qty": "1",
+                "text": "etnies Cinch SMU Kinder & Damen Sneaker Skater-Schuhe mit Spinnen-Print 430700000-4199 Weiß/Schwarz Gewicht: 0,88 kg Größe: 29 5,99 € 59,99 € Löschen "
+              }
+            ],
+            "minimum": "199,00 €",
+            "minText": "Noch 69,37 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "weight": "Gesamtgewicht:\n2,761 kg",
+            "saving": "620,30 €",
+            "live": 4,
+            "layout": [
+              705,
+              705
+            ],
+            "totals": [
+              "Warenwert (Netto)129,63 € Warenwert (Brutto)154,26 € Versandkosten (Netto)8,40 € Versandkosten (Brutto)9,99 € Zwischensumme (Netto)138,02 € MwSt. 19%23,95 € Gesamtsumme (Netto)138,02 € Gesamtsumme (Brutto)164,25 €"
+            ]
+          },
+          "after": {
+            "rows": [
+              {
+                "label": "2350549",
+                "qty": "1",
+                "text": "etnies Cinch SMU Kinder & Damen Sneaker Skater-Schuhe mit Spinnen-Print 430700000-4199 Weiß/Schwarz Gewicht: 0,88 kg Größe: 27.5 5,99 € 59,99 € Löschen "
+              },
+              {
+                "label": "2350549",
+                "qty": "1",
+                "text": "etnies Cinch SMU Kinder & Damen Sneaker Skater-Schuhe mit Spinnen-Print 430700000-4199 Weiß/Schwarz Gewicht: 0,88 kg Größe: 29 5,99 € 59,99 € Löschen "
+              }
+            ],
+            "minimum": "199,00 €",
+            "minText": "Noch 187,02 € bis zum Mindestbestellwert von 199,00 € (netto).",
+            "weight": "Gesamtgewicht:\n1,76 kg",
+            "saving": "108,00 €",
+            "live": 4,
+            "layout": [
+              705,
+              705
+            ],
+            "totals": [
+              "Warenwert (Netto)11,98 € Warenwert (Brutto)14,26 € Versandkosten (Netto)8,40 € Versandkosten (Brutto)9,99 € Zwischensumme (Netto)20,38 € MwSt. 19%3,87 € Gesamtsumme (Netto)20,38 € Gesamtsumme (Brutto)24,25 €"
+            ]
+          },
+          "state": {
+            "guest": true,
+            "ids": [
+              1449777
+            ],
+            "lines": [
+              {
+                "line": 17536673,
+                "id": 1450795,
+                "qty": 1,
+                "netOrUnit": 5.99
+              },
+              {
+                "line": 17536674,
+                "id": 1450794,
+                "qty": 1,
+                "netOrUnit": 5.99
+              }
+            ],
+            "qty": 2
+          }
+        },
+        "priceCheck": {
+          "url": "/alle-artikel/?priceMin=3&priceMax=20&facets=4",
+          "chip": [
+            "3 € - 20 €",
+            "adidas",
+            "Alle Filter zurücksetzen"
+          ]
+        }
+      },
+      "preisproben": [
+        {
+          "lo": 3,
+          "hi": 20,
+          "v": [
+            4.99,
+            4.99,
+            4.99,
+            3.49,
+            3.49,
+            14.99,
+            4.99,
+            4.74,
+            3.99,
+            3.99,
+            3.99,
+            3.99
+          ],
+          "chip": [
+            "3 € - 20 €"
+          ],
+          "robots": "NOINDEX,FOLLOW",
+          "canonical": "https://b2b.outlet46.de/alle-artikel/"
+        }
+      ],
+      "restbestand": {
+        "row": "2\n117,65 €\n7630221840838\n0,00 €",
+        "max": "2"
+      },
+      "news": {
+        "widgets": 0,
+        "facetScripts": 0
+      },
+      "abgebrochenePruefschritte": {
+        "priceCheck": 1,
+        "b2bMark": 2,
+        "wishlist": 1,
+        "privateCategory": 1,
+        "independent": 1,
+        "basketDetails": 1,
+        "lang": 1
+      },
+      "bereinigung": {
+        "guest": true,
+        "ids": [],
+        "lines": [],
+        "qty": 0
+      },
+      "referenz": "df43c2b",
+      "vorschauMarker": 0,
+      "gepruefteManifestdateien": 12,
+      "tatsaechlichLeereSeite": "/alle-artikel/?page=226",
+      "werkzeughinweis": "Die Anzahl abgebrochener Prüfschritte umfasst Locator-Wartefristen, Assertions und überholte Prüfvoraussetzungen. Bestätigte Endzustände stehen in ergebnisse."
+    }
+  }
+}

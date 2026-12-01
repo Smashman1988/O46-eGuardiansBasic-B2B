@@ -1,6 +1,64 @@
 # GuardiansBasic B2B · Freigabeprüfung für Pluginset 427
 
-## 1. Dezember 2026 · FREIGABE MIT EINSCHRÄNKUNGEN
+## 1. Dezember 2026 · Native Nachprüfung nach Deployment · FREIGABE
+
+Die Empfehlung gilt für den in Chrome geprüften Stand von **Outlet46de - B2B_dev, Pluginset 427**. Die Vorschau war aktiv, „Plugins aus dem gewählten Set laden“ eingeschaltet und „Inaktive/unverkäufliche Varianten anzeigen“ ausgeschaltet. Lokale Referenz war der vor der Prüfung saubere B2B-Branch `develop` bei `df43c2b`. Die vier zuletzt korrigierten Funktionen bestanden den gezielten Nachtest.
+
+### Auslieferung
+
+Alle elf auf den geprüften Seiten referenzierten Theme-Ressourcen kamen aus dem B2B-Pfad des Sets 427. Alle elf Versionsparameter entsprachen dem lokalen Manifest. Die drei aus dem Warenkorb über die Chrome-Erweiterung exportierten Stylesheets stimmten zusätzlich per SHA-256 bytegenau überein. [Lokales Asset-Manifest](../../resources/asset-manifest.json)
+
+| Dateien | Versionen in Chrome und Manifest | Nachweis |
+|---|---|---|
+| main.min.css, checkout.min.css, contact-widget.css | 46, 5, 3 | URL und SHA-256 |
+| core.min.js, cat.min.js, facets.min.js, main.min.js | 56, 13, 3, 8 | URL und Version |
+| item.min.js, matrix.min.js, magiczoom.min.js, jquery-3.7.1.min.js | 30, 14, 1, 1 | URL und Version |
+
+### Kategorie, Infinite Scroll und SEO
+
+| Prüfung | Beobachtung |
+|---|---|
+| Reguläre Seiten und Historie | Seite 1 und 2 hatten je zwölf Artikel. Zurück und Vorwärts stellten die jeweilige ID-Folge wieder her. Infinite Scroll lieferte 36 verschiedene Artikel in genau derselben Reihenfolge wie die drei direkt geöffneten Seiten. Beim Scrollen wechselte die URL auf Seite 2. |
+| Preis und Sortierung | 3 bis 20 EUR ergaben eine Anzeige von 1.115 Treffern. „Niedrigster Preis“ setzte `sorting.price.avg_asc`. Seite 2 behielt beide Preisgrenzen und die Sortierung. Beide Seiten enthielten zusammen 24 verschiedene Artikel und hatten `NOINDEX,FOLLOW`. Der Canonical zeigte auf die ungefilterte Kategorie bzw. deren Seite 2. |
+| Letzte befüllte Seite | Seite 1 zeigte zunächst die Schätzung 2.600 und verlinkte auf 217. Tatsächlich endete die Liste auf 216. Beim ersten Direktaufruf waren dort vier Artikel sichtbar, beim späteren Nachladen fünf. Der unmittelbar anschließende Direktaufruf bestätigte dieselben fünf IDs in derselben Reihenfolge. Die zwölf Artikel von Seite 215 und diese fünf ergaben 17 verschiedene IDs. Das Inventar zeigte nur das Folgefragment 216. Die kurze Seite hatte keinen weiteren Nachladelink. |
+| Canonical, Robots und Titel | Seite 1 sowie die befüllten Seiten 2 und 216 hatten einen selbstreferenziellen Canonical und `INDEX,FOLLOW`. Auf 2 und 216 enthielt der Titel die jeweilige Seitennummer. Die zweimal direkt geprüfte Seite 217 war leer, hatte Basis-Canonical, Basistitel ohne Seitensuffix, `NOINDEX,FOLLOW` und keinen Nachladelink. |
+
+### Merklisten-Restmenge und Händlerwarenkorb
+
+Ausgangszustand war der Wurfgleiter 2351889 mit fünf Stück im Warenkorb und einem vorhandenen Merklisteneintrag. Der Nitro Cannon war über den Produktnamen auffindbar. Die PDP-Matrix identifizierte die Variante 1449777, EAN 7630221840838, Bestand zwei und 117,65 EUR netto pro Stück. Die Quickview-Matrix zeigte denselben Bestand, dieselbe EAN und denselben Preis. Eine ausgewählte Einheit ergab dort 117,65 EUR.
+
+1. Ein Stück über die PDP in den Warenkorb gelegt. Auf der Merkliste stand beim Nitro die Menge eins mit aktivem Kaufbutton. Der Header zeigte sechs Stück und 145,89 EUR.
+2. Zweites Stück auf der Merkliste hinzugefügt. Nach Bestätigung zeigte der Header sieben Stück und 283,09 EUR. Auf derselben geöffneten Merkliste sprang das Eingabefeld auf null, war deaktiviert und der Kaufbutton verschwand. Die weiterhin sichtbare Plus-Taste änderte die Null nicht.
+3. Im Warenkorb ausschließlich die Nitro-Zeile von zwei auf eins reduziert. Mindestwert, Gewicht, Ersparnis und Summen aktualisierten sich ohne manuellen Reload. Nach „Zurück“ zur Merkliste waren Menge eins und Kaufbutton wieder verfügbar. Der erneute Kauf zeigte „Dein Artikel wurde in den Warenkorb gelegt.“ und sperrte die Karte erneut.
+4. Bei einer und zwei gemerkten Positionen zeigte das Chrome-Ressourceninventar dieselben gemeinsamen Merklistenpfade für Sitzung und Liste. Beim Hinzufügen erschien zusätzlich der reguläre Warenkorbpfad. Ein eigener Abfragepfad je Variante war nicht sichtbar.
+
+| Zustand mit unveränderter Wurfgleiter-Zeile | Nitro-Zeilensumme netto | Zwischensumme netto nach Warenwertrabatt, vor Versand | Mindestwert 199 EUR netto | Gesamtgewicht | Angezeigte Ersparnis |
+|---|---:|---:|---|---:|---:|
+| Zwei Nitro | 235,30 EUR | 237,89 EUR | Erreicht | 2,102 kg | 1.047,10 EUR |
+| Ein Nitro | 117,65 EUR | 122,60 EUR | Noch 76,40 EUR | 1,101 kg | 534,80 EUR |
+| Nach Bereinigung | – | 7,30 EUR | Noch 191,70 EUR | 0,10 kg | 22,50 EUR |
+
+Bei zwei Nitro betrug der angezeigte Nettowarenwert vor Rabatt 242,74 EUR. Die gerundeten Positionsanzeigen summierten sich auf 242,75 EUR. Die Matrix lieferte einen ungerundeten Einzelpreis von 117,64705882353 EUR. Die Centdifferenz ist mit der Rundung auf unterschiedlichen Ebenen vereinbar.
+
+### Französischer Newsletter und Warenkorbdialoge
+
+- **Newsletter bestanden.** Die französische Route `/fr/content/Bulletin/` zeigte „BULLETIN“, Dokumentsprache Französisch und kein kompaktes Filterwidget. Weder die Skriptreferenzen noch das nach dem Laden erneut geprüfte Ressourceninventar enthielten `facets.min.js`.
+- **Sprachdialog bestanden.** Bei 1440 × 900 betrugen sichtbare Höhe und Inhaltshöhe des Dialogkörpers jeweils 350 px, bei 390 × 844 jeweils 330 px. Alle fünf Sprachen waren ohne Scrollen sichtbar. Bei 680 × 320 standen 215 px für 343 px Inhalt zur Verfügung. Per Tastatur war „Español“ erreichbar und nach dem Scrollen vollständig innerhalb des Dialogkörpers sichtbar.
+- **Währungsdialog bestanden.** Er öffnete im Warenkorb mit EUR als aktueller Währung, 13 Auswahlmöglichkeiten und der Übernahme-Schaltfläche und ließ sich schließen. Die Prüfung behielt EUR bei.
+
+### Bekannte Einschränkungen
+
+Die nummerierte Navigation darf auf eine geschätzte, leere letzte Seite führen. Das trat auf Seite 217 wie vorgesehen auf. Die Zahl verfügbarer Artikel auf Seite 216 änderte sich während der Prüfung. Die Reihenfolgevergleiche beziehen sich auf die dokumentierten Stichproben.
+
+### Fehlende native Nachweise
+
+Die Chrome-Erweiterung zeigt die aktiven Skript-URLs, exportiert jedoch keine JavaScript-Dateien für einen Hashvergleich. Für den zwölften Manifesteintrag `vue.min.js?v=6` gab es auf den geprüften Seiten keine aktive Referenz. Eine serverseitige Git-ID, Suchservice-Aufrufzahlen, Serverlaufzeiten und ShopBooster-Trefferquoten lassen sich aus diesen Browserbelegen nicht bestimmen. Der vorhandene lokale Nachweis ergibt je gerenderter Liste eine reguläre Suche und null Grenzabfragen. Das Ressourceninventar fasst identische URLs zusammen und belegt daher keine exakte Anzahl wiederholter Merklistenrequests. Die Wiederfreigabe nach Mengenreduzierung wurde bei Rückkehr aus dem Warenkorb geprüft. [Lokale Messwerte](../B2B-OPTIMIZATION-TRANSFER.md#kategorie-alle-artikel)
+
+### Bereinigung und Prüfstatus
+
+Die Nitro-Variante wurde vollständig aus Warenkorb und Merkliste entfernt. Wiederhergestellt und geprüft wurden fünf Wurfgleiter, 7,45 EUR Nettowarenwert, die rabattierte Header-Summe von 8,69 EUR und genau der ursprüngliche Merklisteneintrag. Abschließend stand derselbe Chrome-Tab ohne Größenüberschreibung auf `/alle-artikel/`, Deutsch, EUR, Set 427. Zwei Bedienaufrufe meldeten beim Scrollen eine Wartefrist, obwohl die Folgeartikel schon geladen waren. Gemessen wurden anschließend die tatsächlichen IDs im DOM. Die Variantennummer ergab in der Shopsuche keinen Treffer, der Produktname führte zur per Matrix bestätigten Variante. Es gab keine Bestellung, Code- oder Einstellungsänderung. B2C wurde nicht geöffnet. Die einzige Arbeitsbaumänderung dieser Prüfung ist dieses Protokoll.
+
+## 1. Dezember 2026 · Vorherige Prüfung vor den letzten Korrekturen · FREIGABE MIT EINSCHRÄNKUNGEN
 
 Die letzte native Nachabnahme gilt für `ce32228`. Bis zum geprüften B2B-Stand `8a847a00c4eb26cd24a5fb30614113b44932bcfa` folgte ein Commit mit 69 geänderten Dateien. Der Arbeitsbaum war zu Beginn sauber, der lokale Verweis `origin/develop` stand auf demselben Commit. Beide Changelog-Sprachen, die [Transferliste](../B2B-OPTIMIZATION-TRANSFER.md), ihr [Nachtrag](../B2C-Transferlisten-Nachtrag.md) und die tatsächliche Dateidifferenz decken Header-Herz, Merklistenlayout und Händlerkauf, erweiterte IO-Positionsfelder, Warenkorbraster, Gutschein und Logodarstellung, Suchseitengröße, Kategorieende, Taglistenkarten und verzögertes Facettenladen ab. Eine gesonderte Sprachdialogkorrektur ist in dieser Commitdifferenz nicht enthalten.
 
