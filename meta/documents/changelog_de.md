@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+- Produktkarten wählen Preview oder Middle anhand der eingepassten Bildfläche und der Pixeldichte. Die Produktseite verwendet auf großen Bildflächen die vorhandene Full-Quelle bereits für das Hauptbild. MagicZoomPlus nutzt sie beim Öffnen erneut aus dem Browsercache.
+
+- Artikelgalerie und Livesuche bevorzugen AVIF. Die Produktseite lädt die gewählte Quelle mit passendem Preload, die Galerievorschau und die Livesuche verwenden SecondPreview. Beim Zoomen wird nur das gewählte Großbild benötigt. Bei fehlendem AVIF zeigt der Shop das bisherige Bildformat.
+
 - Im Footer unter SERVICE stehen „Newsletter anmelden“ und „Newsletter abmelden“ direkt untereinander. Beide Links führen zur jeweiligen Kategorie in der gewählten Shopsprache.
 
 - Das rote Header-Herz und die zentrierten Merklistenkarten zeigen die gemerkte Variante mit Händlerpreis, passender Preisstaffel und vergleichbarer UVP. Die geöffnete Merkliste übernimmt bestätigte Warenkorbänderungen sofort. Nach dem letzten verfügbaren Stück sperrt sie die Mengenwahl und blendet den Kaufbutton aus. Eine Verringerung gibt die Variante wieder frei.

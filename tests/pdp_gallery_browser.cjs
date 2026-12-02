@@ -27,7 +27,8 @@ async function run() {
         await page.addStyleTag({path:'resources/css/main.min.css'});
         for (const [w,h] of [[700,900],[900,600],[800,800],[1600,320],[300,900]]) {
             dimensions=[w,h];
-            const box=await page.locator('#ItemImgZoom > img').evaluate(async (img, n) => {
+            const box=await page.locator('#ItemImgZoom > img, #ItemImgZoom > picture > img').evaluate(async (img, n) => {
+                img.parentElement.querySelector('source')?.remove();
                 img.src='/format-'+n+'.svg'; await img.decode();
                 const frame=img.closest('.eg-gallery-frame').getBoundingClientRect();
                 return [img.naturalWidth,img.naturalHeight,getComputedStyle(img).objectFit,Math.round(frame.height)];
@@ -40,6 +41,7 @@ async function run() {
         await page.reload();
         await page.addStyleTag({path:'resources/css/main.min.css'});
         await page.addScriptTag({path:'resources/js/jquery-3.7.1.min.js'});
+        await page.addScriptTag({path:'resources/js/core.min.js'});
         const interactions=source.slice(source.indexOf("$(document).on('click', '.eg-gallery-expand"),source.indexOf("$(document).on('click', '.slideToRating"));
         await page.addScriptTag({content:interactions});
         await page.addScriptTag({path:'resources/js/magiczoom.min.js'});
@@ -83,7 +85,7 @@ async function run() {
         assert.deepEqual(await page.evaluate(() => window.galleryTransitions), ['onExpandOpen', 'onExpandClose']);
         assert.equal(await page.locator('.eg-gallery-expand').evaluate(button => document.activeElement === button), true);
         results.push({thumbnail:'3 / 3',zoom:'open and close'});save();
-        await page.evaluate(()=>{document.querySelectorAll('[data-eg-size-matrix]').forEach(x=>x.remove());window.O46Core={installed:{}};});
+        await page.evaluate(()=>{document.querySelectorAll('[data-eg-size-matrix]').forEach(x=>x.remove());});
         await page.addScriptTag({path:'resources/js/matrix.js'});
         await page.evaluate(()=>{
             O46Core.matrix();

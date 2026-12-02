@@ -844,8 +844,10 @@ O46Core.matrix = function () {
       seen.add(full);
       out.push({
         url: full,
-        urlMiddle: im.urlMiddle || im.url || null,
+        urlMiddle: im.urlMiddle || O46Core.articlePhoto.atSize(full, "middle"),
+        width: im.width, height: im.height,
         urlPreview: im.urlPreview || im.urlMiddle || im.url || null,
+        urlSecondPreview: im.urlSecondPreview || null,
         position: (typeof im.position === "number") ? im.position : 9999
       });
     }
@@ -1437,13 +1439,16 @@ O46Core.matrix = function () {
 
     a.setAttribute("href", full);
     a.setAttribute("title", title || "");
-    a.setAttribute("data-image", middle);
-    a.setAttribute("data-zoom-image", full);
+    a.setAttribute("data-image", O46Core.articlePhoto.preferred(middle));
+    a.setAttribute("data-zoom-image", O46Core.articlePhoto.preferred(full));
 
     var img = a.querySelector("img");
 
     if (img) {
-      img.setAttribute("src", middle);
+      const picture = img.closest("picture[data-o46-pdp-picture]");
+      if (picture) picture.replaceWith(img);
+      img.removeAttribute("srcset");
+      img.setAttribute("src", O46Core.articlePhoto.preferred(middle));
       img.setAttribute("alt", title || "");
       img.setAttribute("title", title || "");
     }
@@ -1472,7 +1477,7 @@ O46Core.matrix = function () {
       anchor._egMatrixExpand = null;
       if (toInt(pending.matrix.getAttribute("data-eg-preview-token")) !== pending.token) return;
       anchor._egMatrixExpanded = true;
-      MagicZoom.expand(anchor);
+      O46Core.galleryDialog.show(anchor, MagicZoom);
     });
     MagicZoom.registerCallback("onExpandClose", function (id) {
       var anchor = document.getElementById(id);
@@ -1491,6 +1496,7 @@ O46Core.matrix = function () {
       anchor._egMatrixExpand = null;
       anchor._egMatrixNext = null;
       anchor._egMatrixExpanded = false;
+      O46Core.galleryDialog.cancel(anchor);
       if (window.MagicZoom) MagicZoom.stop(anchor);
       matrices[i]._egMatrixZoomAnchor = null;
     }
@@ -1531,12 +1537,16 @@ O46Core.matrix = function () {
     var firstMiddle = first.urlMiddle || first.url || first.urlLarge || first.urlPreview || null;
 
     if (!firstFull || !firstMiddle) return;
+    firstMiddle = O46Core.articlePhoto.displaySource(a, firstMiddle, firstFull, first.width, first.height);
 
     var scope = matrix.closest("article") || document;
     var prev = scope.querySelector(".single-prev-images");
+    var hidden = !!prev?.closest('[aria-hidden="true"]');
+    if (hidden && !expandRequest) return;
 
     // Dispose selector handlers before replacing their elements.
     a._egMatrixExpand = null;
+    O46Core.galleryDialog.cancel(a);
     MagicZoom.stop(zoomId);
 
     var ttl = getProductTitleForGallery(matrix);
@@ -1551,44 +1561,44 @@ O46Core.matrix = function () {
 
         var full = im.url || im.urlLarge || im.urlMiddle || im.urlPreview || null;
         var mid = im.urlMiddle || im.url || im.urlLarge || im.urlPreview || null;
-        var th = im.urlPreview || im.urlMiddle || im.url || im.urlLarge || null;
+        var th = im.urlSecondPreview || im.urlPreview || im.urlMiddle || im.url || im.urlLarge || null;
 
         if (!full || !mid || !th) continue;
+        var display = O46Core.articlePhoto.displaySource(a, mid, full, im.width, im.height);
 
         th = normalizeThumbUrl(th);
+        th = O46Core.articlePhoto.atSize(th, "secondPreview");
 
         var cls = "white-bg mz-thumb" + (i === 0 ? " mz-thumb-selected" : "");
 
-        html += '<a href="' + escapeHtml(full) + '" rel="zoom-id:' + escapeHtml(zoomId) + '" data-image="' + escapeHtml(mid) + '" title="' + ttlEsc + '" data-stepindex="' + String(i) + '" class="' + cls + '">'
-          + '<img src="' + escapeHtml(th) + '" data-src="' + escapeHtml(th) + '" alt="' + ttlEsc + '" title="' + ttlEsc + '" class="lozad" width="100%" height="100%" data-loaded="true" />'
+        html += '<a href="' + escapeHtml(full) + '" data-zoom-image="' + escapeHtml(O46Core.articlePhoto.preferred(full)) + '" rel="zoom-id:' + escapeHtml(zoomId) + '" data-image="' + escapeHtml(O46Core.articlePhoto.preferred(display)) + '" data-middle="' + escapeHtml(mid) + '" data-photo-width="' + (Number(im.width) || 0) + '" data-photo-height="' + (Number(im.height) || 0) + '" title="' + ttlEsc + '" data-stepindex="' + String(i) + '" class="' + cls + '">'
+          + '<img data-src="' + escapeHtml(O46Core.articlePhoto.preferred(th)) + '" alt="' + ttlEsc + '" title="' + ttlEsc + '" class="' + (hidden ? '' : 'lozad') + '" width="100%" height="100%" />'
           + "</a>";
       }
 
-      if (html) prev.innerHTML = html;
-      if (prev.closest('[aria-hidden="true"]')) {
+      if (html) {
+        prev.innerHTML = html;
+        if (!hidden) window.eGuardians?.events?.lazyObserver?.observe();
+      }
+      if (hidden) {
         prev.querySelectorAll("a").forEach(function (selector) { selector.tabIndex = -1; });
       }
     }
 
     var frame = a.closest(".eg-gallery-frame");
     if (frame) frame.dataset.egGalleryCount = String(images.length);
-    setMainImageNow(zoomId, firstFull, firstMiddle, ttl);
-
-    // Rebuild this gallery from the current anchor and selectors without a click.
     a._egMatrixExpand = expandRequest || null;
     matrix._egMatrixZoomAnchor = a;
-    var options = a.getAttribute("data-options");
-    // v5.3.5's lazy readiness only covers the small image. For an explicit
-    // expansion request load the selected large image, then use onZoomReady.
-    if (expandRequest) a.setAttribute("data-options", (options || "").replace(/lazyZoom\s*:[^;]*/gi, "") + "; lazyZoom: false;");
-    try {
-      MagicZoom.start(zoomId);
-    } finally {
-      if (expandRequest) {
-        if (options == null) a.removeAttribute("data-options");
-        else a.setAttribute("data-options", options);
-      }
-    }
+    if (expandRequest) {
+      // The tap already selected this colour. The native ready callback coalesces later taps.
+      var links = O46Core.galleryDialog.linksFor(a);
+      if (links.length) {
+        a.title = ttl;
+        a.querySelector("img").alt = ttl;
+        O46Core.galleryDialog.prepare(a, MagicZoom, links, links[0], false);
+      } else setMainImageNow(zoomId, firstFull, firstMiddle, ttl);
+    } else setMainImageNow(zoomId, firstFull, firstMiddle, ttl);
+    MagicZoom.start(zoomId);
   }
 
   function setActiveRow(matrix, row) {

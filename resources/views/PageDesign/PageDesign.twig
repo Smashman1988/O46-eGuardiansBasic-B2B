@@ -178,6 +178,116 @@
         {% block PartialHead %}
             {% embed getPartial('page-metadata') %}{% endembed %}
         {% endblock %}
+        <noscript><style>picture[data-eg-card-photo]{display:none!important}.eg-pdp-photo>noscript,.cat-item-image a>noscript{display:contents}</style></noscript>
+        <script data-eg-article-image-format>
+        (function () {
+            let result;
+            const select = window.o46SelectArticleAvif = function () {
+                if (result) return result;
+                result = new Promise(function (resolve) {
+                    const pixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+                    const picture = document.createElement('picture');
+                    const source = document.createElement('source');
+                    const image = document.createElement('img');
+                    // Two local candidates exercise the same type selection as the actual PDP picture.
+                    source.type = 'image/avif';
+                    source.srcset = pixel + '#avif';
+                    image.onload = image.onerror = function () {
+                        if (image.currentSrc) select.supported = image.currentSrc.endsWith('#avif');
+                        resolve(select.supported);
+                    };
+                    picture.append(source, image);
+                    image.src = pixel;
+                });
+                return result;
+            };
+            // Measure the actual gallery, including a constrained product column. Phones
+            // keep Middle even at high DPR to avoid a Full transfer for a small slot.
+            window.o46LargePdpPhoto = function (frame, width, height) {
+                if (!frame) return false;
+                const box = frame.getBoundingClientRect();
+                if (box.width < 480 || !box.height || (width > 0 && height > 0 && Math.max(width, height) <= 560)) return false;
+                const edge = width > 0 && height > 0
+                    ? Math.min(box.width / width, box.height / height) * Math.max(width, height)
+                    : box.width;
+                // A few percent of upscaling do not warrant the jump from Middle to Full.
+                return edge * (window.devicePixelRatio || 1) > 560 * 1.1;
+            };
+            // Eager cards and cards revealed by the existing lazy observer use
+            // the same measured object-fit slot, including in embedded shop widgets.
+            function sizeCard(picture) {
+                const img = picture.querySelector('img');
+                if (!img) return;
+                const box = img.getBoundingClientRect();
+                if (box.width <= 0) return;
+                const w = Number(picture.dataset.photoWidth), h = Number(picture.dataset.photoHeight);
+                const width = w > 0 && h > 0 && box.height > 0 && getComputedStyle(img).objectFit === 'contain'
+                    ? Math.min(box.width, box.height * w / h) : box.width;
+                const size = Math.ceil(width) + 'px';
+                if (img.sizes === size) return;
+                const source = picture.querySelector('source');
+                if (source) {
+                    source.sizes = size;
+                    if (!source.srcset) source.srcset = source.dataset.srcset;
+                }
+                img.sizes = size;
+                if (!img.srcset && img.dataset.srcset) img.srcset = img.dataset.srcset;
+                if (!img.hasAttribute('src')) img.src = img.dataset.src;
+            }
+            const cards = window.ResizeObserver && new ResizeObserver(function (entries) {
+                entries.forEach(({target}) => {
+                    if (target.isConnected) sizeCard(target.parentElement);
+                    else cards.unobserve(target);
+                });
+            });
+            window.o46ActivateCard = function (picture, minViewport) {
+                if (!picture?.hasAttribute('data-eg-card-photo') ||
+                    (minViewport && !matchMedia('(min-width: ' + minViewport + 'px)').matches)) return;
+                if (cards) cards.observe(picture.querySelector('img'));
+                else sizeCard(picture);
+            };
+            document.addEventListener('error', function (event) {
+                const img = event.target;
+                if (img.tagName !== 'IMG' || !img.parentElement?.hasAttribute('data-eg-card-photo')) return;
+                const picture = img.parentElement;
+                if (img.currentSrc.endsWith('.avif')) {
+                    picture.querySelectorAll('source[type="image/avif"]').forEach(source => source.remove());
+                } else if (img.currentSrc.includes('/middle/')) {
+                    picture.querySelectorAll('source').forEach(source => source.remove());
+                    img.removeAttribute('srcset');
+                    img.removeAttribute('data-srcset');
+                    img.src = img.dataset.src || img.src;
+                }
+            }, true);
+            const preload = document.querySelector('link[data-eg-photo-preload]');
+            if (!preload) return;
+            const format = select();
+            window.o46MountPdpPhoto = function (template) {
+                const picture = template.content.firstElementChild;
+                const img = picture.querySelector('img');
+                const frame = template.closest('.eg-gallery-frame');
+                const large = window.o46LargePdpPhoto(frame, template.dataset.width, template.dataset.height);
+                const original = large && preload.dataset.full || preload.dataset.original;
+                const modern = original + '.avif';
+                function load(url) {
+                    if (preload.href === url) return;
+                    preload.href = url;
+                    preload.rel = 'preload';
+                }
+                document.addEventListener('error', function (event) {
+                    if (event.target !== img || img.currentSrc !== modern) return;
+                    load(original);
+                    picture.querySelector('source')?.remove();
+                }, true);
+                format.then(function (supported) {
+                    if (typeof supported === 'boolean' && !preload.href) load(supported ? modern : original);
+                });
+                picture.querySelector('source').srcset = modern;
+                img.src = original;
+                template.replaceWith(picture);
+            };
+        })();
+        </script>
          {% if isQuickView %}
         {% set filteredStyles = get_additional_styles() %}
         {% for styleTemplate in filteredStyles %}
@@ -575,17 +685,17 @@
             {% elseif category.id or isSearch %}
                 {% set themePageScript = 'cat.min.js?v=13' %}
             {% elseif isItem %}
-                {% set themePageScript = 'item.min.js?v=30' %}
+                {% set themePageScript = 'item.min.js?v=32' %}
                 {% set matrixInPageScript = true %}
             {% endif %}
             {# Wishlist purchases must reach the IO listeners registered on Ceres' jQuery. #}
             {% if themeNeedsJquery and not isWishListPage %}
                 <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/jquery-3.7.1.min.js?v=1"></script>
             {% endif %}
-            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=56" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=14" defer></script>
+            <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/core.min.js?v=58" data-eg-magiczoom-src="{{ plugin_path('GuardiansBasicB2B') }}/js/magiczoom.min.js?v=1" data-eg-matrix-src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=16" defer></script>
             {% if isItem and not matrixInPageScript %}
                 {# A PDP routed to another page bundle still needs the matrix before it. #}
-                <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=14" data-eg-matrix defer></script>
+                <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/matrix.min.js?v=16" data-eg-matrix defer></script>
             {% endif %}
             <script src="{{ plugin_path('GuardiansBasicB2B') }}/js/{{ themePageScript }}"{% if not themeNeedsJquery %} data-eg-vue-logout{% endif %}{% if matrixInPageScript %} data-eg-matrix{% endif %} defer></script>
             {% if isItem %}

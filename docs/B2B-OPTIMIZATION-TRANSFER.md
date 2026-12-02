@@ -1,5 +1,19 @@
 # B2B-Transferliste
 
+## V07 · Responsive Produktbilder · 2. Dezember 2026
+
+Auf beiden develop-Arbeitsständen wird die eingepasste Bildbreite der Artikelkarte gemessen. Der Browser wählt Preview oder Middle anhand der Pixeldichte. Weiter unten liegende Karten behalten den vorhandenen Lazy-Observer. Die ersten Karten werden beim Layout aktiviert. Ein fester Preview-Preload entfällt für diese Bilder. Ohne JavaScript stehen native Bildquellen zur Verfügung.
+
+Die PDP verwendet Middle auf Flächen unter 480 CSS-px Breite. Darüber entscheidet die benötigte Langkante aus Fläche, Motivproportion und DPR. Bis 616 benötigte Bildpixel bleibt es bei Middle, danach kann das vorhandene Full die Hauptquelle übernehmen. Ursprungsbilder bis 560 px bleiben bei Middle. Preload, Galerie und Varianten verwenden dieselbe Auswahl. Der Zoomdialog behält SecondPreview als Miniaturquelle. Die vier PlentyONE-Stufen werden weiterverwendet.
+
+## V06 · Artikelgalerie und Livesuche · 2. Dezember 2026
+
+Lokal in beiden Develop-Arbeitsständen umgesetzt, ausgehend von B2C `685c008` und B2B `c2e3029`. Die Bildstufen bleiben bei 300, 200 und 560 px sowie 1800 × 1600 px für Full. PDP und Preload verwenden Middle, beide Vorschaureihen und die Livesuche SecondPreview. MagicZoomPlus lädt Full bei Interaktion. Der geschlossene und der geöffnete Zustand verwenden dieselbe native Instanz. Beim Schließen übernimmt die PDP das im Dialog gewählte Foto.
+
+Die Bildlogik erkennt die beiden geprüften CDN-Pfade. Bei einem fehlenden Derivat können noch ungeprüfte Fotos derselben Galeriestufe auf ihr Original wechseln. Bereits erfolgreich dekodierte AVIFs bleiben verwendbar. Die Livesuche behält die genaue ursprüngliche Antwort-URL als Fallback. PDP und Quickview nutzen die native Formatauswahl des Browsers mit einem lokalen Datenbild. Der Preload folgt auch bei einem Lade- oder Dekodierfehler des Hauptbilds dem gewählten Original. Für die Formatwahl entstehen keine zusätzlichen HTTP-Prüfabrufe, REST-, Such- oder Datenbankabfragen.
+
+B2B verwendet den vorhandenen Matrix-Cache für den Farbzoom. In der Quickview fordert die verborgene Vorschauleiste beim Farbwechsel keine eigenen Bilder an. Die Suche, die Core- und Artikel-Bundles, die PDP-Twig-Ausgabe und der kritische Galeriestil gehören in beiden Themes zusammen. B2B enthält zusätzlich das Matrix-Bundle. Karten, Merkliste und Warenkorb behalten ihre Bildlogik.
+
 ## Lokale Nachprüfung vom 1. Dezember 2026
 
 Ausgangspunkt ist der nativ geprüfte B2B-Commit `8a847a0` auf Pluginset 427. Die folgenden Werte stammen aus lokalen Tests mit den B2B-Templates, den Ceres-Komponenten und kontrollierten IO-Antworten.

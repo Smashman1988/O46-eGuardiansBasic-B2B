@@ -45,6 +45,7 @@ async function scenario(browser, version, lang, mobile) {
             <input id="missing" name="query" data-eg-livesearch placeholder="Search 404"></form><div data-eg-search></div></div>
           <button id="outside">Modal control</button></body></html>`);
         await page.addScriptTag({ content: read('resources/js/jquery-3.7.1.min.js') });
+        if (version.search.includes('articlePhoto')) await page.addScriptTag({ content: read('resources/js/core.min.js') });
         await page.evaluate(({ search, helper, lang }) => {
             window.activeLang = lang; window.messageServiceTranslations = { searchexample: 'Suggestions' };
             window.pending = []; window.timers = new Map(); let next = 0;

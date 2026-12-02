@@ -10,8 +10,10 @@ function functions(source){const found={};function walk(n){if(!n?.type)return;if
  const p=await b.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'}));
  const id=modal?'ItemImgZoom2':'ItemImgZoom';
  await p.setContent(`<h1>Gallery</h1><div class="${modal?'modal-cross show':''}"><article><div class="single-prev-images"><a href="https://gallery-fixture.invalid/old">old</a></div><a id="${id}" class="MagicZoom" href="https://gallery-fixture.invalid/old"><img></a><div id="matrix" data-eg-size-matrix><div data-eg-variation-id="1"></div><div data-eg-variation-id="2"></div></div></article></div>`);
- await p.addScriptTag({content:`window.calls=[];window.pending=[];window.linkClicks=0;var matrixZoomCallbacksReady=false;window.vCache={};window.zoomCallbacks={};document.addEventListener('click',e=>{if(e.target.closest('a'))linkClicks++});
- window.MagicZoom={stop:id=>calls.push(['stop',id]),start:id=>calls.push(['start',id]),update:id=>calls.push(['update',id]),refresh:id=>calls.push(['refresh',id]),expand:node=>calls.push(['expand',node.id]),registerCallback:(name,fn)=>{if(zoomCallbacks[name])throw Error('duplicate callback');zoomCallbacks[name]=fn}};
+ await p.evaluate(()=>{window.O46Core={};});
+ await p.addScriptTag({path:'resources/js/zoom-loader.js'});
+ await p.addScriptTag({content:`window.calls=[];window.pending=[];window.linkClicks=0;var matrixZoomCallbacksReady=false;window.vCache={};window.zoomCallbacks={};window.registered={};document.addEventListener('click',e=>{if(e.target.closest('a'))linkClicks++});
+ window.MagicZoom={stop:id=>calls.push(['stop',id]),start:id=>calls.push(['start',id]),update:id=>calls.push(['update',id]),refresh:id=>calls.push(['refresh',id]),expand:node=>calls.push(['expand',node.id]),registerCallback:(name,fn)=>{const list=registered[name]||(registered[name]=[]);if(list.includes(fn))throw Error('duplicate callback');list.push(fn);zoomCallbacks[name]=id=>list.forEach(cb=>cb(id))}};
  function fetchVariationDetails(id,cb){pending.push({id,cb})}function fetchVariationDetailsSingle(id,cb){pending.push({id,cb})}
  ${functions(readAsset('resources/js/'+name+'.js','utf8'))}`});
  const outcome=await p.evaluate(async id=>{

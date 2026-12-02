@@ -65,7 +65,9 @@ function fixture({delayMatrix = false, realApi = false} = {}) {
     };
     const document = {
         currentScript: { getAttribute: () => '/assets/magiczoom.min.js?v=fixture' },
-        querySelector: () => state.scripts.find(script => !script.removed) || null,
+        querySelector: selector => selector === 'script[data-eg-magiczoom]' ? state.scripts.find(script => !script.removed) || null : null,
+        querySelectorAll: () => [],
+        addEventListener() {},
         createElement() {
             return {
                 listeners: new Map(), removed: false,

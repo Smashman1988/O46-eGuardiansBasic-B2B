@@ -42,7 +42,8 @@ function handlers(asset) {
     // Current page constructors bind shared panel handlers during startup.
     const core = /\bO46Core\b/.test(found.events)
         ? readAsset(path.join(assetDir, asset.endsWith('.min.js') ? 'core.min.js' : 'core.js'), 'utf8') : '';
-    return `${core}\nwindow.eGuardians={helper:{autoCompleteReg:(${found.autoCompleteReg})},
+    const photos = found.events.includes('articlePhoto') && !asset.endsWith('.min.js') ? fs.readFileSync(path.join(assetDir, 'zoom-loader.js'), 'utf8') : '';
+    return `${core}\n${photos}\nwindow.eGuardians={helper:{autoCompleteReg:(${found.autoCompleteReg})},
         apiservice:{get:(url,params,cb)=>$.getJSON(url,params,cb)}};
         (function(${found.owner}){eGuardians.events=${found.events}})(eGuardians);
         eGuardians.events.bindEvents();`;

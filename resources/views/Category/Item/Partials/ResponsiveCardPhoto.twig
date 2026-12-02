@@ -1,0 +1,21 @@
+{% set preview = photo.urlPreview -%}
+{% set middle = preview|replace({'/preview/': '/middle/'}) -%}
+{% set width = photo.width|default(0) -%}
+{% set height = photo.height|default(0) -%}
+{% set ratio = width > 0 and height > width ? width / height : 1 -%}
+{% set originalEdge = width > 0 and height > 0 ? max(width, height) : 560 -%}
+{% set smallWidth = max(1, (min(300, originalEdge) * ratio)|round) -%}
+{% set largeWidth = max(2, (min(560, originalEdge) * ratio)|round) -%}
+{% set hasLarger = originalEdge > 300 -%}
+{% set originals = preview ~ ' ' ~ smallWidth ~ 'w' ~ (hasLarger ? ', ' ~ middle ~ ' ' ~ largeWidth ~ 'w' : '') -%}
+{% set modern = preview ~ '.avif ' ~ smallWidth ~ 'w' ~ (hasLarger ? ', ' ~ middle ~ '.avif ' ~ largeWidth ~ 'w' : '') -%}
+{% set gridSizes = fourColumns|default(false) ? '(min-width: 1200px) calc(25vw - 20px)' : '(min-width: 1200px) calc(16.6667vw - 20px)' -%}
+{% set sizes = (eager|default(false) ? '' : 'auto, ') ~ gridSizes ~ ', (min-width: 768px) calc(25vw - 20px), calc(50vw - 12px)' -%}
+<picture data-eg-card-photo data-photo-width="{{ width }}" data-photo-height="{{ height }}" class="lozad{% if crossSelling|default(false) %} text-center{% endif %}">
+<source type="image/avif" data-srcset="{{ modern }}">
+<img data-srcset="{{ originals }}" data-src="{{ preview }}" decoding="async"{% if priority|default(false) %} fetchpriority="high"{% endif %}{% if crossSelling|default(false) %} class="card-img-top" style="height:auto" width="{{ width ?: 300 }}" height="{{ height ?: 300 }}"{% else %} width="225" height="300" title="{{ label }}"{% endif %} alt="{{ label }}">
+</picture>
+{%- if eager|default(false) or minViewport|default(0) -%}
+<script>window.o46ActivateCard(document.currentScript.previousElementSibling, {{ minViewport|default(0) }});</script>
+{%- endif -%}
+<noscript><picture><source type="image/avif" sizes="{{ sizes }}" srcset="{{ modern }}"><img {% if not eager|default(false) %}loading="lazy"{% endif %} sizes="{{ sizes }}" srcset="{{ originals }}" src="{{ preview }}" width="225" height="300" alt="{{ label }}"{% if crossSelling|default(false) %} class="card-img-top" style="height:auto"{% endif %}></picture></noscript>

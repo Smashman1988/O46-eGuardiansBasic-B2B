@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Product cards select Preview or Middle for their rendered size and pixel density. Large product views use the existing Full image for the main photo and reuse it when opening MagicZoomPlus.
+
+- The product gallery and live search prefer AVIF. The product page preloads its selected main image. Gallery thumbnails and live search use SecondPreview. Zoom uses the selected full-size image, with the original format available if an AVIF is missing.
+
 - The footer’s SERVICE section now lists “Subscribe to newsletter” and “Unsubscribe from newsletter” together. Both links open the corresponding category in the selected shop language.
 
 - The red header heart and centred wishlist cards show the saved variation, dealer price, applicable quantity tier and comparable RRP. The open wishlist picks up confirmed basket changes immediately. Adding the last available unit disables the quantity input and hides the purchase button. Reducing the basket quantity makes the variation available again.

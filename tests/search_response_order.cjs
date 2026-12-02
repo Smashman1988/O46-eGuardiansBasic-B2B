@@ -30,6 +30,7 @@ async function scenario(browser,file,code,lang){
         await p.route('**/*',route=>route.abort());
         await p.setContent(`<html lang="${lang}"><div data-eg-search><div class="search-wrap"><form action="/${lang}/search/"><input data-eg-livesearch><button>Search</button></form></div><div class="related-search">Related</div></div></html>`);
         await p.addScriptTag({content:jquery});await p.evaluate(l=>{window.activeLang=l;window.messageServiceTranslations={searchexample:'Suggestions'}},lang);
+        if (code.includes('articlePhoto')) await p.addScriptTag({path:path.join(dir,'core.min.js')});
         await p.addScriptTag({content:code});const input=p.locator('input');
         const fill=async(query,count)=>{await input.fill(query);await p.waitForFunction(n=>pending.length===n,count)};
         const reply=(index,label)=>p.evaluate(({index,label})=>pending[index].cb({data:{item:[{label,url:'/product/'+label}],suggestion:[{label:'Suggestion '+label}]}}),{index,label});
