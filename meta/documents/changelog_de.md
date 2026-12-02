@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Artikelkarten verwenden die Preview- und Middle-URLs aus der Listensuche. Bei einem Lade- oder Dekodierfehler des AVIF zeigt die Karte das JPG oder PNG derselben Bildstufe.
+
 - Produktkarten wählen Preview oder Middle anhand der eingepassten Bildfläche und der Pixeldichte. Die Produktseite verwendet auf großen Bildflächen die vorhandene Full-Quelle bereits für das Hauptbild. MagicZoomPlus nutzt sie beim Öffnen erneut aus dem Browsercache.
 
 - Artikelgalerie und Livesuche bevorzugen AVIF. Die Produktseite lädt die gewählte Quelle mit passendem Preload, die Galerievorschau und die Livesuche verwenden SecondPreview. Beim Zoomen wird nur das gewählte Großbild benötigt. Bei fehlendem AVIF zeigt der Shop das bisherige Bildformat.

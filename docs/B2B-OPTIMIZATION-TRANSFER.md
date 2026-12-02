@@ -1,5 +1,25 @@
 # B2B-Transferliste
 
+## V08 · Produktkarten und AVIF-Fehler · 2. Dezember 2026
+
+### Befund aus Pluginset 427
+
+Die öffentliche Liste und die private Suche lieferten für alle zwölf geprüften Karten das Preview-Markup der gemeinsamen Teilvorlage `CategoryListItem.twig`. Bei der Kappa-Karte 2352009 fehlten Middle-Kandidat, `sizes` und `data-eg-card-photo`. Der bisherige Fehlerhandler verlangte genau dieses Attribut. Der Browser blieb beim defekten AVIF, obwohl das Original im IMG-Element stand.
+
+Die Listenprojektion enthielt `images.all.urlPreview`, Pfad, Position und Abmessungen. Ein archiviertes natives Listenergebnis (2351456) bestätigt diese Datenform ohne `urlMiddle`. Die frühere Twig-Weiche schaltete die responsive Teilvorlage nur für einen exakt passenden absoluten CDN-URL-Text frei. Der alte Code konnte bei passender URL Middle aus Preview ableiten. Die im Kappa-HTML bereits ausgegebene HTTPS-URL passt lokal auf den alten Ausdruck. Der damalige Twig-Eingangswert und der serverseitig kompilierte Stand sind nicht archiviert. Das fehlende Feld allein erklärt den produktiven Zweig daher nicht.
+
+### Übertragung
+
+- `resources/views/ResultFields/ListItem.fields.json` ergänzt ausschließlich `images.all.urlMiddle` im bestehenden Listenergebnis.
+- `resources/views/Category/Item/Partials/CategoryListItem.twig` und `resources/views/Item/Partials/CrossSelling.twig` erkennen Artikelbilder an der gelieferten Bildstufe, dem Plenty-Speicherpfad oder dem Artikelbildpfad. `ResponsiveCardPhoto.twig` bevorzugt die gelieferte Middle-URL. Fehlt sie in älteren Ergebnissen, kann die Teilvorlage die benachbarte Stufe bei einem erkennbaren Plenty-Bildpfad ableiten. Signierte URLs werden nicht umgeschrieben.
+- `resources/views/Category/Item/CategoryItem.twig` und `resources/views/Category/Content/CategoryContent.twig` überlassen die Auswahl des Kartenbilds dem Browser. Ein vorgezogener Preview-Abruf würde diese Auswahl umgehen.
+- `resources/views/PageDesign/PageDesign.twig` behandelt Bildfehler auch im aufgezeichneten Preview-Markup. Das Entfernen der AVIF-Quelle erhält die Größenwahl des Originalbilds. Ohne JavaScript verwendet die Karte direkt die responsiven Originale.
+- `tests/article_photos.cjs`, `tests/card_image_loading.php` und `tests/fixtures/ResponsiveCardCases.php` gehören zusammen. Der Test verwendet PHP mit Twig sowie Playwright/Chrome. Über `O46_PHP` und `O46_TWIG_AUTOLOAD` können der lokale PHP-Interpreter und der Twig-Autoloader angegeben werden.
+
+### Lokale Abnahme
+
+88 gezielte Kartenfälle und 14 bestehende Bildfälle pro Theme. Die Kartenfälle rendern Kategorie, Suche, Startseitenkarten, LiveShopping, Empfehlungen und Infinite-Scroll-Fragment mit den Theme-Templates. Sie prüfen fünf Fensterbreiten und DPR 1, 2 und 3, die unveränderte explizite Middle-URL sowie ältere Daten ohne diese Stufe. Bei regulärer Auslieferung ergab sich genau ein GET pro Karte. Fehlversuche umfassten HTTP 404/500, unlesbare Daten und einen abgeschnittenen AVIF-Container. Bei einem ebenfalls defekten Original endete der Ablauf nach zwei Versuchen. Die Prüfläufe kamen ohne weitere REST- oder Suchanfrage aus.
+
 ## V07 · Responsive Produktbilder · 2. Dezember 2026
 
 Auf beiden develop-Arbeitsständen wird die eingepasste Bildbreite der Artikelkarte gemessen. Der Browser wählt Preview oder Middle anhand der Pixeldichte. Weiter unten liegende Karten behalten den vorhandenen Lazy-Observer. Die ersten Karten werden beim Layout aktiviert. Ein fester Preview-Preload entfällt für diese Bilder. Ohne JavaScript stehen native Bildquellen zur Verfügung.

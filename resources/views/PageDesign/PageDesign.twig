@@ -248,16 +248,13 @@
             };
             document.addEventListener('error', function (event) {
                 const img = event.target;
-                if (img.tagName !== 'IMG' || !img.parentElement?.hasAttribute('data-eg-card-photo')) return;
+                if (img.tagName !== 'IMG' || !img.currentSrc.toLowerCase().endsWith('.avif')) return;
                 const picture = img.parentElement;
-                if (img.currentSrc.endsWith('.avif')) {
-                    picture.querySelectorAll('source[type="image/avif"]').forEach(source => source.remove());
-                } else if (img.currentSrc.includes('/middle/')) {
-                    picture.querySelectorAll('source').forEach(source => source.remove());
-                    img.removeAttribute('srcset');
-                    img.removeAttribute('data-srcset');
-                    img.src = img.dataset.src || img.src;
-                }
+                if (!picture?.matches('picture[data-eg-card-photo], .cat-item a.product-list > picture, .crossselling-item a > picture')) return;
+                // Keep the original srcset and sizes: the browser retries the same tier.
+                // Removing the failed source once also handles decode errors without retry loops.
+                picture.querySelectorAll('source[type="image/avif"]').forEach(source => source.remove());
+                if (!img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
             }, true);
             const preload = document.querySelector('link[data-eg-photo-preload]');
             if (!preload) return;

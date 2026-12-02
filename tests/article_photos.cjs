@@ -87,6 +87,112 @@ async function checkCardSlots(browser) {
     } finally { await page.close(); }
 }
 
+// O46_TWIG_AUTOLOAD points to the same Twig 2/3 autoloader as card_image_loading.php.
+async function checkProjectedCards(browser) {
+    const root = path.join(__dirname, '..');
+    const autoload = process.env.O46_TWIG_AUTOLOAD || path.join(root, 'vendor/autoload.php');
+    const fixture = require('node:child_process').execFileSync(process.env.O46_PHP || 'php',
+        ['tests/card_image_loading.php', autoload, '--responsive-photos'], {cwd: root, encoding: 'utf8'});
+    const markup = JSON.parse(fixture);
+    const layout = fs.readFileSync(path.join(assets, '../views/PageDesign/PageDesign.twig'), 'utf8');
+    const script = layout.match(/<script data-eg-article-image-format>[\s\S]*?<\/script>/)[0];
+    const core = fs.readFileSync(path.join(assets, 'core.min.js'), 'utf8');
+    const jpeg = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAGAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAABf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJsAaGP/2Q==', 'base64');
+    let checked = 0;
+    async function check(entry, product, width, dpr, mode, tier) {
+        const description = [entry, product, width, dpr, mode, tier].join(' / ');
+        const page = await browser.newPage({viewport: {width, height: 900}, deviceScaleFactor: dpr, javaScriptEnabled: mode !== 'noscript'});
+        const reads = [];
+        const previewImage = {kappa:'Kappa-Sport-Slip-5er-Mix-Deal.jpg', alias:'Kappa-Sport-Slip-5er-Mix-Deal.jpg',
+            png:'LA-GEAR-Damen-Hose-Beige-Mahagoni-Rosa.png', previous:'-B--SOLAR-GARTENKERZE-Modell-1-Pink.jpg'}[product];
+        const expected = '/' + tier + '/' + (product === 'alias' && tier === 'middle' ? 'projected-' : '') + previewImage;
+        try {
+            if (mode === 'disabled') {
+                const session = await page.context().newCDPSession(page);
+                await session.send('Emulation.setDisabledImageTypes', {imageTypes:['avif']});
+            }
+            const lazy = ['home','infinite','recommendation'].includes(entry);
+            // The v427 raw picture lacked the responsive marker. Keep it as a regression for the delegated error handler.
+            const archived = 'https://cdn02.plentyone.com/gesikq7l45vs/item/images/2352009/preview/' + previewImage;
+            const html = entry === 'v427' ? '<div class="cat-item"><a class="product-list"><picture><source type="image/avif" srcset="' +
+                archived + '.avif"><img decoding="async" src="' + archived + '" width="225px" height="300px"></picture></a></div>' : markup[product][entry];
+            await page.route('**/*', route => {
+                const url = new URL(route.request().url());
+                if (url.hostname === 'fixture.test' && url.pathname === '/') {
+                    // The single slot uses the measured B2B grid geometry; other site elements are unnecessary.
+                    const css = 'body{margin:0}.slot{width:calc(100vw / 6 - 21px)}@media(max-width:767px){.slot{width:calc(50vw - 10px)}}' +
+                        '.slot picture,.slot img{display:block;width:100%}.slot img{height:calc(100vw / 6 - 61px);object-fit:contain}' +
+                        '@media(max-width:767px){.slot img{height:205px}}';
+                    return route.fulfill({contentType:'text/html', body:'<!doctype html><style>'+css+'</style>'+script+
+                        '<body><div style="height:'+(lazy ? '2000px' : '0')+'"></div><div class="slot">'+
+                        (entry === 'infinite' ? '' : html)+'</div></body>'});
+                }
+                reads.push([route.request().method(), url.pathname]);
+                if (!url.pathname.includes('/item/images/')) return route.abort();
+                const modern = url.pathname.endsWith('.avif');
+                const status = mode === 'both-missing' ? 404 : modern && ['404','500'].includes(mode) ? Number(mode) : 200;
+                let body = modern ? avif : url.pathname.endsWith('.png') ? png : jpeg;
+                if (status !== 200 || modern && mode === 'corrupt') body = Buffer.from('not an image');
+                if (modern && mode === 'decode') body = avif.subarray(0, 40);
+                return route.fulfill({status, contentType: modern ? 'image/avif' : url.pathname.endsWith('.png') ? 'image/png' : 'image/jpeg',
+                    headers:{'Cache-Control':'no-store'}, body});
+            });
+            await page.goto('https://fixture.test/');
+            if (entry === 'infinite') await page.locator('.slot').evaluate((e, source) => e.insertAdjacentHTML('beforeend', source), html);
+            if (mode !== 'noscript') {
+                await page.addScriptTag({content: core});
+                await page.evaluate(() => { window.O46Core.lazyImages.call(window); window.lozad().observe(); });
+            }
+            if (lazy) {
+                await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+                assert.deepEqual(reads, [], description + ' before intersection');
+                await page.locator('.slot').scrollIntoViewIfNeeded();
+            }
+            const visible = mode === 'noscript' ? '.slot noscript img' : '.slot img';
+            await page.waitForFunction(({visible,mode}) => {
+                const img = document.querySelector(visible);
+                return img && img.complete && (mode === 'both-missing'
+                    ? img.currentSrc && !img.currentSrc.endsWith('.avif') && !img.naturalWidth : img.naturalWidth > 0);
+            }, {visible,mode}, {timeout: 4000});
+            if (mode === 'both-missing') {
+                // Re-observing the failed card must not restart either transfer.
+                await page.evaluate(() => { window.lozad().observe(); });
+                await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+            }
+            const current = await page.locator(visible).evaluate(img => img.currentSrc);
+            const suffix = mode === 'supported' ? expected + '.avif' : expected;
+            assert.ok(new URL(current).pathname.endsWith(suffix), description + ' ' + current);
+            const expectedReads = ['supported','disabled','noscript'].includes(mode) ? [suffix] : [expected + '.avif', expected];
+            assert.deepEqual(reads.map(([method,p]) => [method, p.split('/').slice(-2).join('/')]),
+                expectedReads.map(p => ['GET',p.slice(1)]), description);
+            checked++;
+        } catch (error) {
+            throw new Error(description + ': ' + error.message + ' requests=' + JSON.stringify(reads));
+        } finally { await page.close(); }
+    }
+    for (const entry of Object.keys(markup.kappa)) {
+        for (const [width,dpr,tier] of [[390,1,'preview'],[390,3,'middle'],[1440,1,'preview'],[1920,1,'preview'],
+            [1920,2,'middle'],[2560,1,'middle'],[3840,1,'middle']]) {
+            await check(entry, 'kappa', width, dpr, 'supported', tier);
+        }
+    }
+    for (const entry of ['category','infinite']) {
+        for (const [width,tier] of [[1440,'preview'],[3840,'middle']]) {
+            for (const product of ['kappa','png']) {
+                for (const mode of ['disabled','404','500','corrupt','decode']) await check(entry, product, width, 1, mode, tier);
+            }
+        }
+    }
+    await check('search','alias',2560,1,'supported','middle');
+    await check('home','previous',3840,1,'supported','middle');
+    await check('v427','kappa',1440,1,'404','preview');
+    await check('category','kappa',3840,1,'both-missing','middle');
+    await check('infinite','png',1440,1,'both-missing','preview');
+    await check('category','png',3840,1,'noscript','middle');
+    return checked;
+}
+
+
 (async () => {
     const browser = await chromium.launch({executablePath: process.env.O46_BROWSER_EXECUTABLE});
     try {
@@ -142,6 +248,8 @@ async function checkCardSlots(browser) {
         await checkPreload(browser, 'supported', 370, 3, 'middle');
         await checkPreload(browser, 'missing', 1012, 1, 'full');
         await checkCardSlots(browser);
+        const projected = await checkProjectedCards(browser);
+        console.log(projected + ' projected storefront card cases PASS');
         console.log('14 article-image cases PASS (4 livesearch, 9 PDP and 1 container resize on a wide viewport)');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

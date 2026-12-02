@@ -23,11 +23,6 @@
 
     
     {% for item in itemList[:2] %}
-        {# Responsive cards start their own request once their image slot is known. #}
-        {% set cardPreview = item.data.images.all[0].urlPreview|default('') %}
-        {% if cardPreview and not (cardPreview matches '~^https://(?:cdn02[.]outlet46[.]de|cdn02[.]plentyone[.]com/gesikq7l45vs)/item/images/[0-9]+/preview/[^?#]+[.](?:jpe?g|png)$~iD') %}
-            <link rel="preload" href="{{ cardPreview }}.avif" as="image">
-        {% endif %}
         {% set vendorlogo = item.data.item.manufacturer.logo | replace({'https://cdn02.outlet46.de/frontend/vendor/': plugin_path('GuardiansBasicB2B') ~ '/images/vendors/'}) %}
         {% if vendorlogo is not empty %}
             <link rel="preload" href="{{ vendorlogo }}" as="image">

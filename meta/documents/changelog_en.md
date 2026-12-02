@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Product cards use the Preview and Middle URLs from the list result. When an AVIF fails to load or decode, the card displays the JPEG or PNG at the selected size.
+
 - Product cards select Preview or Middle for their rendered size and pixel density. Large product views use the existing Full image for the main photo and reuse it when opening MagicZoomPlus.
 
 - The product gallery and live search prefer AVIF. The product page preloads its selected main image. Gallery thumbnails and live search use SecondPreview. Zoom uses the selected full-size image, with the original format available if an AVIF is missing.

@@ -15,7 +15,7 @@
                     <div class="crossselling-item card h-100">
                         <a href="{{ url }}" title="{{ data.texts.name1 }}" class="text-decoration-none">
 
-                            {% if data.images.all[0].urlPreview|default('') matches '~^https://(?:cdn02[.]outlet46[.]de|cdn02[.]plentyone[.]com/gesikq7l45vs)/item/images/[0-9]+/preview/[^?#]+[.](?:jpe?g|png)$~iD' %}
+                            {% if data.images.all[0].urlMiddle|default('') or data.images.all[0].path|default('') starts with 'S3:' or '/item/images/' in data.images.all[0].urlPreview|default('') %}
                             {% include 'GuardiansBasicB2B::Category.Item.Partials.ResponsiveCardPhoto' with {photo: data.images.all[0], label: data.texts.name1, crossSelling: true, fourColumns: true} only %}
                             {% else %}<picture class="text-center">
                                 <source type="image/avif" data-srcset="{{ data.images.all[0].urlPreview }}.avif">
