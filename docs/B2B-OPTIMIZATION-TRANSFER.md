@@ -1,5 +1,11 @@
 # B2B-Transferliste
 
+## V09 · Gerätepixeldichte, Verbindungsqualität und native Ersatzbilder · 3. Dezember 2026
+
+Lokaler Vergleich auf `develop` ab `41861fd`. Die untere 480-px-Grenze der PDP entfällt. Karten können bei entsprechend großer eingepasster Bildfläche Full wählen. Bei Datensparwunsch oder gemeldeter langsamer Verbindung bleibt die Kartenliste sparsamer. Das Hauptbild wird direkt in der benötigten Stufe geladen. JPG-/PNG-Originale sind auch bei blockiertem oder inkompatiblem JavaScript im HTML verfügbar. Core-Asset `v60`.
+
+B2B-Farbmatrix und Quickview folgen den eigenen Galeriepfaden. Der produktive Ausgangsstand in Pluginset 427 lieferte auf dem iPhone-Profil hochkant Middle und quer Full. Gerätevergleich, Screenshots, langsame Verbindungen, Fallbacks und Prüfgrenzen stehen im [Messbericht für B2B](Artikelbildqualitaet-2026-12-03.html).
+
 ## V08 · Produktkarten und AVIF-Fehler · 2. Dezember 2026
 
 ### Befund aus Pluginset 427
