@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Die Produktseite übergibt das geladene Hauptbild direkt an MagicZoomPlus. WebKit mit AVIF-Decoder verwendet AVIF, andernfalls das JPG oder PNG. Beim Öffnen des Zooms lässt sich das Hauptbild wiederverwenden. Bei ausgefallenem Core bleibt der zusätzliche Originalabruf aus.
+
 - Die Produktgalerie berücksichtigt die eingepasste Bildfläche und Pixeldichte auch im Smartphone-Hochformat. Sie verwendet ein bereits geladenes Full-Bild nach einer Drehung weiter. Große Produktkarten bieten Full bei mehr als 25 % Vergrößerung von Middle an, sofern das Original genügend Auflösung hat. Bei ausdrücklich aktiviertem Datensparen richtet sich die Full-Auswahl nach der CSS-Bildfläche. Meldet der Browser 3G oder langsamer oder eine geschätzte Bandbreite bis 2,5 Mbit/s, entscheiden Karten anhand der CSS-Bildfläche über Full. Karten und Hauptbild enthalten ein natives Originalbild für blockiertes oder inkompatibles JavaScript.
 
 - Artikelkarten verwenden die Preview- und Middle-URLs aus der Listensuche. Bei einem Lade- oder Dekodierfehler des AVIF zeigt die Karte das JPG oder PNG derselben Bildstufe.

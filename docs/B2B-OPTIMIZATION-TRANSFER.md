@@ -1,5 +1,24 @@
 # B2B-Transferliste
 
+## V10 · WebKit und Übergabe des Hauptbilds an MagicZoomPlus · 3. Dezember 2026
+
+Lokaler Vergleich auf `develop` ab `c902394`, Core **v60 → v61**. Gemessen wurden HTTP-Antworten am lokalen Server mit den Kappa-Originaldateien (Artikel 2352009). Die Zahlen bezeichnen Bildinhalt ohne Header pro Aufruf der Produktseite.
+
+| Browser und Einstieg | Vorher | Nachher |
+|---|---:|---:|
+| Windows-WebKit 26.5, Full-JPG | 2 × 810.610 B | 1 × 810.610 B |
+| Linux-WebKit 26.5 und Chromium, Full-AVIF | 1 × 149.367 B | 1 × 149.367 B |
+| Linux-WebKit und Chromium, Core blockiert | 149.367 B AVIF + 810.610 B JPG | 1 × 149.367 B AVIF |
+| Windows-WebKit, Core blockiert | 2 × 810.610 B JPG | 1 × 810.610 B JPG |
+
+Die alte Übergabe löste das geladene `img` aus seinem `picture`. Das neue Template setzt das Bild vor der Quellzuweisung direkt in den Zoom-Link ein. Der bestehende Format-Test dekodiert einmal pro Dokument ein eingebettetes AVIF. Dies benötigt keinen HTTP-Aufruf. Das Bild startet sofort mit hoher Priorität. Im nächsten Renderframe erhält der Preload dieselbe noch ausgewählte URL. So lässt sich das Full-Bild auch beim ersten Öffnen der Galerie in WebKit wiederverwenden. Der native Ersatz bleibt für gesperrtes oder inkompatibles JavaScript im HTML.
+
+**Gezielte lokale Prüfung.** iPhone-15-Pro-Max-Profil (430 × 932 und 932 × 430, DPR 3), Drehung in beide Richtungen, Wechsel auf 2.560 px sowie DPR 1 → 3 bei gleicher CSS-Breite. Kappa bleibt mit Full bei 1.800 × 1.600 Pixeln. Datensparen in Chromium verwendet hochkant Middle mit 560 × 498 Pixeln und 34.279 B. Auf identischem zwischengespeichertem HTML wählte das kleine DPR-1-Profil Middle. Private Seitenantwort und simulierter Servercache-Treffer wurden getrennt geprüft. Die produktive ShopBooster-Abnahme dieser Version und ein physisches iPhone stehen aus.
+
+**Fehlerfälle und Interaktion.** Bei AVIF-404 erschien das Original derselben Stufe (Kappa-JPG und LA-Gear-PNG). Ohne JavaScript war das native Bild sichtbar. Auch beim gleichzeitigen Ausfall von Core und AVIF blieb das Original sichtbar. MagicZoomPlus startete nach erfolgreichem Bildladen und nach seinem Bereitschaftssignal. Langsame Auslieferung, Öffnen der Galerie, Bildwechsel und Schließen waren Teil der Messungen. B2B-Farbzoom auf PDP und Quickview verwendete die vorliegenden Variantendaten mit null neuen Serviceaufrufen.
+
+**Dauerhafte Regression.** `node tests/article_photos.cjs` prüft Chromium, `node tests/article_photos.cjs --webkit-handoff` prüft den installierten WebKit-Port. Beide zählen die vom Server gelieferten Bilddateien und vergleichen die gewählte Quelle mit dem Initial-Preload. Verifiziert auf dem Windows-WebKit ohne AVIF-Decoder und auf dem AVIF-fähigen Linux-WebKit. Ein erster WebKit-Dialogversuch löste den Bildwechsel während des Öffnens aus und erreichte das Zeitlimit. Nach dem Öffnen funktionierten Miniaturauswahl und Schließen per Touch.
+
 ## V09 · Gerätepixeldichte, Verbindungsqualität und native Ersatzbilder · 3. Dezember 2026
 
 Lokaler Vergleich auf `develop` ab `41861fd`. Die untere 480-px-Grenze der PDP entfällt. Karten können bei entsprechend großer eingepasster Bildfläche Full wählen. Bei Datensparwunsch oder gemeldeter langsamer Verbindung bleibt die Kartenliste sparsamer. Das Hauptbild wird direkt in der benötigten Stufe geladen. JPG-/PNG-Originale sind auch bei blockiertem oder inkompatiblem JavaScript im HTML verfügbar. Core-Asset `v60`.
