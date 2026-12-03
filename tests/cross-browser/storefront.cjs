@@ -75,6 +75,7 @@ const test = base.extend({
                         return pic(p.includes('green')?'green':p.includes('red')?'red':'steelblue');
                     }
                     if(p==='/rest/io/basket/') return json({itemQuantity:0,itemSum:0,currency:'EUR',shippingCountryId:1,sessionId:'browser-fixture',itemWishListIds:[]});
+                    if(p==='/rest/io/basket/items/') return json([]);
                     if(p==='/rest/io/session/') return json({basket:{itemQuantity:0,itemWishListIds:[]}});
                     if(p==='/rest/io/facet/') return json({itemList:{total:f.filteredLists[facetKey(f,u)]?.total || 6},facets:f.groups});
                     if(p.includes('/search/autocomplete/')) return json({item:[],suggestion:[{label:'Laufschuh'}]});

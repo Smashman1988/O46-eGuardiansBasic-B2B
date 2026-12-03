@@ -1,5 +1,17 @@
 # B2B-Transferliste
 
+## V13 · Checkout-Routen und Produktgalerie · 3. Dezember 2026
+
+Das Theme prüfte `amazon` und `expressCheckoutReview` im gesamten Request-URI. Beim DUAL-Fernseher 2351973 führte der Treffer im Artikelnamen zu Vue und `main.min.js`. Die Pfeil- und Zoom-Handler der Produktgalerie liegen in `item.min.js`. Auch ein Suchbegriff oder eine Rücksprungadresse im Querystring konnte die Auswahl überschreiben.
+
+`PageDesign.twig` verwendet dieselbe Routenentscheidung für Vue und das Seitenbundle. Die Prüfung verwendet den normalisierten Pfad mit optionalem Shop-Sprachpräfix. Eine Inhaltskategorie benötigt zusätzlich eine Checkout-Zuordnung durch IO. Die vorgesehenen Amazon-Pfade berücksichtigen auch die frühere Integration. Ein auf einen IO-Checkout geroutetes `expressCheckoutReview` bleibt unterstützt. Die heute verwendeten Rückleitungen führen auf den von IO konfigurierten Checkout. [Routen des Amazon-Pay-Checkout-v2-Plugins](https://github.com/AlkimMedia/AmazonPay_Plenty_CV2/blob/main/src/Providers/RouteServiceProvider.php) · [Checkout-Ziel des Plugins](https://github.com/AlkimMedia/AmazonPay_Plenty_CV2/blob/main/src/Helpers/ConfigHelper.php)
+
+Regression in `tests/fixtures/checkout_routes.php` mit 30 Kombinationen aus URI und IO-Kontext, darunter beide Original-Artikelpfade, Suchbegriffe, verschachtelte Kategorien, Queryparameter, lokalisierte Checkouts und Kollisionen mit reservierten Pfaden. Für diese Twig-Änderung werden die vorhandenen JS- und CSS-Assets weiterverwendet.
+
+Der B2B-Newsletter-Ausschluss verwendet ebenfalls die Checkout-Routenentscheidung. Die lokale Browser-Testumgebung registriert das bereits verwendete Kartenpartial `TagListCards` und beantwortet die bestehende GET-Abfrage für die Positionen des leeren Gastwarenkorbs mit einer leeren Liste. Beide Ergänzungen betreffen ausschließlich die Testumgebung.
+
+**Lokale Abnahme.** Unter Twig 2.16.1 und 3.30.0 bestanden jeweils 260 Seitenfälle, darunter 30 Routenfälle in fünf Sprachen. Die 16 Browserprüfungen für die Pfade von DUAL und Kappa bestanden mit dem vom Twig-Layout gewählten Bundle auf Desktop und Mobil in Chromium und WebKit. Geprüft wurden Pfeile, sichtbare Miniaturen, Vergrößerung und B2B-Farbvarianten mit lokalen Katalogdaten. Ein Vorlauf im Android-Profil lief beim Antippen des Zoom-Buttons in ein Timeout. Seine Testseite platzierte den Artikeltitel oberhalb der Galerie. Mit der Spaltenstruktur und Titelposition aus `SingleItem.twig` bestanden beide Artikel. Der vorhandene Kontakt- und Newsletter-Test bestand in allen 60 Seiten-/Sprachfällen. Die Prüfung umfasst die Theme-Ausgabe der Checkout-Routen, keine Zahlung.
+
 ## V12 · Mobiler Kartenanker und Repaint bei Rückkehr · 3. Dezember 2026
 
 Lokaler Stand B2B auf `develop` ab `bbaa722`. `cat.min.js` v14 → v15, SHA-256 `6e683dbcb912c3b5d95cc4ea1ef3649e6bc59497b8d8fd5077b1f0148d35812d`.

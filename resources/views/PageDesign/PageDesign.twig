@@ -77,6 +77,19 @@
     'es': 'es/content/newsletter'
 } %}
 {% set currentPath = currentRequestUri|split('?')|first|split('#')|first|trim('/')|lower %}
+{# Only storefront checkout routes own this layout. A product slug or return URL may also contain "amazon". #}
+{% set pathParts = currentPath|split('/') %}
+{% set checkoutPath = pathParts|first in langCodeMap|keys ? pathParts|slice(1)|join('/') : currentPath %}
+{% set isCheckoutPage = hasCheckoutWidgets and not isBasketPage %}
+{% set isPaymentCheckoutRoute = (isCheckoutPage and pathParts|last == 'expresscheckoutreview') or (
+    not isItem and currentTemplate not in ['tpl.search', 'tpl.page-not-found', 'tpl.item-not-found']
+    and (isCheckoutPage or not (currentTemplate starts with 'tpl.category.'))
+    and checkoutPath in [
+        'amazon/expresscheckoutreview', 'payment/amazon-pay-return', 'payment/amazon-pay-checkout-start',
+        'payment/amazon-pay-place-order', 'payment/amazon-pay-existing-order', 'payment/amazon-pay-existing-order-process',
+        'amazon-checkout', 'amazon-checkout-wallet', 'amazon-checkout-proceed'
+    ]
+) %}
 {% set newsletterPath = newsletterPaths[lang]|default('')|lower %}
 {% set isNewsletterPage = newsletterPath and (currentPath == newsletterPath or (lang ~ '/' ~ currentPath) == newsletterPath) %}
 {% if lang == 'fr' and category.id and not isItem and not isNewsletterPage %}
@@ -91,9 +104,8 @@
     and not isShopBuilder
     and not services.template.isCheckout()
     and not isBasketPage and currentTemplate != 'tpl.confirmation'
-    and 'amazon' not in currentRequestUri
-    and 'expressCheckoutReview' not in currentRequestUri %}
-{% if currentTemplate in vuePages|keys or isBasketCategory or isWishListPage or "amazon" in currentRequestUri or "expressCheckoutReview" in currentRequestUri or isShopBuilder or category.id in contentVuePages %}
+    and not isPaymentCheckoutRoute %}
+{% if currentTemplate in vuePages|keys or isBasketCategory or isWishListPage or isPaymentCheckoutRoute or isShopBuilder or category.id in contentVuePages %}
     {% set isVueView = true %}
 {% endif %}
 {% if isVueView %}
@@ -762,7 +774,7 @@
             {% set themePageScript = 'main.min.js?v=8' %}
             {% set themeNeedsJquery = true %}
             {% set matrixInPageScript = false %}
-            {% if "amazon" in currentRequestUri or "expressCheckoutReview" in currentRequestUri or (not isBasketCategory and category.id in mainjs) %}
+            {% if isPaymentCheckoutRoute or (not isBasketCategory and category.id in mainjs) %}
             {% elseif isBasketCategory or category.id in vuejs %}
                 {% set themeNeedsJquery = false %}
             {% elseif currentTemplate in vuePages|keys or category.id in nojs %}

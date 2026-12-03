@@ -103,7 +103,7 @@ addFunction($twig, 'getPartial', function ($name) {
 addFunction($twig, 'plugin_path', function ($name) { return '/plugins/' . $name; });
 addFunction($twig, 'trans', function ($name) { return $name; });
 addFunction($twig, 'config', function ($name) {
-    return ['IO.routing.category_basket' => 9001, 'IO.routing.category_wish-list' => 9002, 'Ceres.currency.format' => 'name'][$name] ?? '';
+    return ['IO.routing.category_checkout' => 5484, 'IO.routing.category_basket' => 9001, 'IO.routing.category_wish-list' => 9002, 'Ceres.currency.format' => 'name'][$name] ?? '';
 });
 addFunction($twig, 'createSeoPage', function () { return new AssetScopeSeo(); });
 addFunction($twig, 'queryString', function () { return ''; });
@@ -166,6 +166,15 @@ $cases = [
     'quickview-fragment' => ['template' => 'tpl.item', 'fragment' => true, 'page' => null,
         'body' => '<article class="single"><div data-eg-size-matrix></div></article>']
 ];
+foreach (require __DIR__ . '/fixtures/checkout_routes.php' as [$uri, $type, $categoryId, $bundle, $vue, $ceresJquery]) {
+    $cases['layout-route/' . $type . $uri] = [
+        'template' => $type, 'uri' => $uri, 'category' => $categoryId ?: null,
+        'page' => $ceresJquery ? 'vue' : $bundle, 'jquery' => !$ceresJquery,
+        'matrix' => $type === 'tpl.item', 'zoom' => $type === 'tpl.item',
+        'facets' => $categoryId > 0 || $type === 'tpl.search', 'checkoutCss' => $vue, 'vueLayout' => $vue
+    ];
+}
+
 $report = ['php' => PHP_VERSION, 'twig' => Twig\Environment::VERSION,
     'runtime' => 'Local real Twig delivery templates with explicit Plenty/UI fixtures; native behavior NOT_TESTED',
     'cases' => [], 'failures' => []];
@@ -233,6 +242,9 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
                 $ctx['urls']['includeLanguage'] = $language !== 'de';
             }
             $html = $twig->render($case['view'] ?? 'fixture', $ctx);
+            if (isset($case['vueLayout'])) {
+                check((strpos($html, 'id="isVueView"') !== false) === $case['vueLayout'], 'Wrong Vue body');
+            }
             check(substr_count($html,'<script data-o46-wish-quantity>') === (in_array($name,['wishlist','linked-wishlist'],true) ? 1 : 0),'Wrong wishlist quantity script scope');
             check((strpos($html, 'id="page-body" class="isHome"') !== false) === ($ctx['urls']['templateType'] === 'home'), 'Homepage card styles scoped to wrong page');
             preg_match_all('~<script\s+src="(/plugins/GuardiansBasicB2B/([^"]+))"([^>]*)>~', $html, $tags, PREG_SET_ORDER);

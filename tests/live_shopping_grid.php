@@ -139,7 +139,7 @@ function compareCardImages($oldCards,$newCards,$priorityExpected) {
     }
 }
 $prefix='GuardiansBasicB2B::Category.Item.Partials.';$templates=[];
-foreach (['LiveShoppingItem','LiveShoppingGrid','CategoryGridOnly','CategoryListItem','CategoryAttributes'] as $name) $templates[$prefix.$name]=file_get_contents(__DIR__.'/../resources/views/Category/Item/Partials/'.$name.'.twig');
+foreach (['LiveShoppingItem','LiveShoppingGrid','CategoryGridOnly','CategoryListItem','CategoryAttributes','TagListCards'] as $name) $templates[$prefix.$name]=file_get_contents(__DIR__.'/../resources/views/Category/Item/Partials/'.$name.'.twig');
 $templates['GuardiansBasicB2B::Category.Macros.render-rating']=file_get_contents(__DIR__.'/../resources/views/Category/Macros/render-rating.twig');
 foreach (['Ceres::PageDesign.Macros.LayoutContainer','Ceres::PageDesign.Macros.ItemName'] as $name) $templates[$name]='';
 $templates['old']= <<<'TWIG'
