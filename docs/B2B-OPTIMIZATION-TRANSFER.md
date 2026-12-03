@@ -1,5 +1,15 @@
 # B2B-Transferliste
 
+## V11 · Scrollposition und Browser-Verlauf · 3. Dezember 2026
+
+Lokaler Stand auf develop ab 9675ece, Kategoriebundle v13 → v14. Betroffen sind das Kategoriebundle, die zwei Kategorie-Twigs und die generierte Asset-Referenz in PageDesign. Der Regressionstest liegt in tests/list_history_navigation.cjs.
+
+Der pauschale Reload bei einer BFCache-Rückkehr und der 1-Pixel-Scroll auf paginierten Listen entfallen. Bereits geladene Karten und Pager bleiben im nativen Cache. Bei einer Verdrängung richtet der Browser das neu gelieferte Dokument an der vorher sichtbaren Karte aus. Die per Tab auf 24 Einträge begrenzte Positionssicherung enthält Artikelkennung und Geometrie. Nur ein tatsächlich fehlender sichtbarer Seitenteil wird über die bestehende HTML-Paginierung ergänzt.
+
+Lokaler Gastlauf mit 300 aufeinanderfolgenden Artikelzielen (6 bis 305). WebKitGTK stellte 300 von 300 Listen aus dem BFCache mit 0 px Abweichung wieder her. WebKit mit iPhone-15-Pro-Max-Profil und neu aufgebautem Dokument lag maximal 0,72 CSS-px daneben. Chromium und WebKit wurden auf Desktop und Mobil sowie mit Suche, Filter, Sortierung, nachgeladenen Karten und Vorwärtsnavigation geprüft. 21 bestehende SEO-Browserwege und 182 Head-Vergleiche bestanden.
+
+Der produktiv vom Nutzer gemeldete weiße Bildschirm in Safari auf iOS 27.2.1 war lokal nicht reproduzierbar. Speicherwachstum trat auch beim alten Bundle auf. Ein Speicherleck und die Behebung des iOS-Renderingfehlers bleiben unbestätigt.
+
 ## V10 · WebKit und Übergabe des Hauptbilds an MagicZoomPlus · 3. Dezember 2026
 
 Lokaler Vergleich auf `develop` ab `c902394`, Core **v60 → v61**. Gemessen wurden HTTP-Antworten am lokalen Server mit den Kappa-Originaldateien (Artikel 2352009). Die Zahlen bezeichnen Bildinhalt ohne Header pro Aufruf der Produktseite.
