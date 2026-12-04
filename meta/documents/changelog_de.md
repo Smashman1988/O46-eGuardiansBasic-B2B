@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Das Kontakt-Popup zeigt in der Begrüßung und beim E-Mail-Kontakt in allen fünf Sprachen „B2B.Outlet46.de“ an.
+
 - Verzögert geladene Produktkarten behalten ihren Bildplatz. Beim Scrollen und Nachladen erscheinen vor dem Foto kein Defektsymbol und kein kurz eingeblendeter Artikelname mehr.
 
 - Artikelbezeichnungen wie „Amazon Fire TV“ und Suchparameter wählen wieder das reguläre Seitenlayout und JavaScript-Bundle. Auf der Produktseite stehen dadurch beide Galeriepfeile und die Vergrößerung zur Verfügung. Die Sonderbehandlung gilt für die vorgesehenen Checkout-Routen.
