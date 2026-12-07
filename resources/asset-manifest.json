@@ -38,8 +38,8 @@
       "sha256": "1e23342e39817586c448d281818f8e8e255d4183baa6bbcef3c24c6d52eeb81e"
     },
     "js/main.min.js": {
-      "version": 8,
-      "sha256": "11a72638f0dc7d65990eeb480f29f4dbe1708ce9773307558865600f453599fc"
+      "version": 9,
+      "sha256": "9b8b65407f1132cf1a63a634a1eb5dee47ef0cae77deb04b7f35403b3ea468bb"
     },
     "js/matrix.min.js": {
       "version": 16,

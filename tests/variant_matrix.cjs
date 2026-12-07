@@ -1,11 +1,32 @@
-const { readAsset } = require('./theme_assets.cjs');
+const { readAsset, sharedModule } = require('./theme_assets.cjs');
 // Local DOM/ordering contract tests. All service fixtures are explicit; no shop writes.
 // node tests/variant_matrix.cjs <rendered-Twig.json> <report.json>
 const fs=require('node:fs'),assert=require('node:assert/strict'),acorn=require('acorn');
 const {chromium}=require(process.env.O46_PLAYWRIGHT_MODULE||'playwright');
 const templates=JSON.parse(readAsset(process.argv[2]));
 const baselineCss=process.env.O46_MATRIX_BASELINE_CSS?readAsset(process.env.O46_MATRIX_BASELINE_CSS,'utf8'):null;
-function moduleCode(file){const source=readAsset(file,'utf8'),matches=[];function visit(n){if(!n?.type)return;if(n.type==='CallExpression'&&n.callee.type==='FunctionExpression'&&source.slice(n.start,n.end).includes('window.__egSizeMatrixLoaded'))matches.push(n);for(const v of Object.values(n)){if(Array.isArray(v))v.forEach(visit);else if(v?.type)visit(v)}}visit(acorn.parse(source,{ecmaVersion:'latest'}));assert.equal(matches.length,1);return "("+source.slice(matches[0].start,matches[0].end)+")"}
+function moduleCode(file) {
+    const source = fs.readFileSync(file, 'utf8');
+    // Product pages can ship the matrix inline. Other page bundles call the shared module.
+    if (!source.includes('window.__egSizeMatrixLoaded')) {
+        const matrix = sharedModule(file, 'matrix');
+        assert.ok(matrix, 'Matrix dependency for ' + file);
+        return matrix;
+    }
+    const matches = [];
+    function visit(node) {
+        if (!node?.type) return;
+        if (node.type === 'CallExpression' && node.callee.type === 'FunctionExpression' &&
+            source.slice(node.start, node.end).includes('window.__egSizeMatrixLoaded')) matches.push(node);
+        for (const value of Object.values(node)) {
+            if (Array.isArray(value)) value.forEach(visit);
+            else if (value?.type) visit(value);
+        }
+    }
+    visit(acorn.parse(source, {ecmaVersion:'latest'}));
+    assert.equal(matches.length, 1, 'Embedded matrix in ' + file);
+    return '(' + source.slice(matches[0].start, matches[0].end) + ')';
+}
 const sizesPerColor=process.env.O46_MATRIX_LARGE?30:12;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;');
 function fixture(mode){let attrs=[];if(mode==='none')attrs=[{}];if(mode==='size')attrs=Array.from({length:5},(_,i)=>({1:i+1}));if(mode==='color')attrs=[{2:101},{2:102}];if(mode==='size_color')attrs=Array.from({length:sizesPerColor*2},(_,i)=>({1:i%sizesPerColor+1,2:i<sizesPerColor?101:102}));const items={},variations=attrs.map((a,i)=>{const id=1001+i;items[id]={id,stock:i===1?0:50,price:i===0?3.49:i===2?1.25:8.99,ean:i===3?null:i===4?'00123456':i===5?'001234567890123456':'001234567'+String(id),images:[{url:'https://matrix.test/image-'+id+'.svg',urlMiddle:'https://matrix.test/image-'+id+'.svg',urlPreview:'https://matrix.test/image-'+id+'.svg'}]};return {variationId:id,attributes:Object.entries(a).map(([attributeId,valueId])=>({attributeId:Number(attributeId),attributeValueId:valueId}))}});return {items,variations}}

@@ -86,6 +86,11 @@ async function scenario(browser, entry, mode, count, copies = 1, baseline = fals
                 };
             });
         }, { mode, count, copies, projection });
+        if (!baseline) {
+            const minified = entry.includes('.min.');
+            await page.addScriptTag({path: 'resources/js/' + (minified ? 'core.min.js' : 'core.js')});
+            if (!minified) await page.addScriptTag({path: 'resources/js/zoom-loader.js'});
+        }
         await page.addScriptTag({ content: sharedModule(entry, 'apiservice') });
         await page.addScriptTag({ content: sharedModule(entry, 'matrix') });
         const initial = await page.evaluate(() => {

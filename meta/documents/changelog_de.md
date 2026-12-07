@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Die Händlerkasse lädt Vue, das native Ceres-Checkout-Bundle und die Checkout-Erweiterungen auch bei einer abweichenden Kassenkategorie. Beim Start und erneuten Binden von Bedienelementen bleiben bestehende Ceres- und Plugin-Listener erhalten. Das B2B-Seitenbundle verwendet main.min.js?v=9.
+
 - Das Kontakt-Popup zeigt in der Begrüßung und beim E-Mail-Kontakt in allen fünf Sprachen „B2B.Outlet46.de“ an.
 
 - Verzögert geladene Produktkarten behalten ihren Bildplatz. Beim Scrollen und Nachladen erscheinen vor dem Foto kein Defektsymbol und kein kurz eingeblendeter Artikelname mehr.

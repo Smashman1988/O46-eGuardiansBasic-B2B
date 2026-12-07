@@ -1,5 +1,21 @@
 # B2B-Transferliste
 
+## V15 · Checkout-Kompatibilität · 7. Dezember 2026
+
+B2C-Referenz `7aea045`, B2B-Ausgangsstand `5b7c52a`. Die drei Fehler waren auch im B2B lokal reproduzierbar.
+
+| Vorher | B2B-Korrektur |
+|---|---|
+| Einer nur über IO-Verknüpfung oder Body-Klasse erkannten Kasse fehlten Vue und app-data. | Die bestätigte Checkout-Route steuert das Layout, das Main-Bundle und die Auswahl des nativen Ceres-Einstiegs. Das Basisbundle und ein fehlender Name werden zu `ceres-checkout`. Eigene Bundle-Namen bleiben bestehen. Die Checkout-Hooks folgen dem nativen Asset. |
+| Auf `tpl.checkout` ersetzte Theme-jQuery die aktive Ceres-Instanz. Die zweite simulierte Antwort erreichte den zuvor registrierten Listener nicht mehr. | Native Checkout-Einstiege verwenden die Ceres-Instanz. Die B2B-Merklistenausnahme, der bisherige Logout-Modus und die Matrix-Auswahl behalten ihre eigenen Bedingungen. |
+| Auf Kassenkategorie 5484 blieb die Instanz stabil, aber `unbind(event)` löschte fremde Listener auf denselben Elementen. | Das aktive Main-Bundle bindet eigene Ereignisse im Namespace `.o46Theme`. Der Load-Initialisierer meldet keine Listener ab. |
+
+**Lokaler Nachweis.** Der erweiterte Twig-Test bestand unter Twig 2.16.1 und 3.30.0 jeweils 355 Fälle. 90 Kombinationen prüfen die sechs Checkout-Kontexte in fünf Sprachen mit nativem, fehlendem oder generischem Asset-Namen. Zusätzlich ist der explizite Händler-Bundle-Name abgedeckt. Im Browser prüfen 80 Fälle die normale und verzögerte Initialisierung. 40 starten den nativen Ceres-Checkout 5.0.86 mit den gerenderten Netto-App-Daten und dem echten Checkout-Vuex-Store. Weitere 40 prüfen die Ereignisverarbeitung des SSR-Clients mit lokalem Store. Beide Pfade prüfen jQuery-Identität, Ceres- und Plugin-Ereignisse und erneutes Binden.
+
+**Händlerfunktionen.** Die B2B-Warenkorb- und Checkout-Widgettests prüfen unter anderem 198,99 €, 199,00 € und 199,01 € netto, Staffelpreise, Mengen und die aktualisierten Summen. 84 Tracking-Renderings waren gegenüber dem B2B-Ausgangsstand bytegleich. Die Browsertests verwenden lokale HTTP-Antworten.
+
+**Lokaler Assetstand.** `main.min.js?v=9` (vorher v8), SHA-256 `9b8b65407f1132cf1a63a634a1eb5dee47ef0cae77deb04b7f35403b3ea468bb`. Die produktive B2B-Abnahme steht aus.
+
 ## V14 · Fehlersymbol vor dem Laden von Produktkarten · 3. Dezember 2026
 
 Beim Scrollen konnte Chromium bereits den Alternativtext des Artikelfotos zeichnen, während die responsive Karte nur `data-src` und `data-srcset` enthielt. Die bisherige CSS-Regel traf ausschließlich auf ein ausdrücklich leeres `src` zu. Die erweiterte Regel in `resources/css/main.css` versteckt das Bild im responsiven Karten-Picture, solange sowohl `src` als auch `srcset` fehlen. Die entsprechende Sichtbarkeitsregel in `PageDesign.twig` wirkt bereits vor dem asynchronen Stylesheet. `visibility: hidden` erhält die messbare Fläche für die responsive Quellenauswahl.

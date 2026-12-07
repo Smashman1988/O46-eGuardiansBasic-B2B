@@ -52,6 +52,11 @@ class AssetScopeServices {
     public function getContactId() { return $this->contactId; }
     public function getContact() { return ['firstName' => 'SessionFixture']; }
     public function isHidden($id) { return $id == 9901; }
+    public function getShippingCountryId() { return 1; }
+    public function getActiveCountriesList() { return []; }
+    public function getCurrencyPattern() {
+        return ['pattern'=>'#,##0.00 ¤', 'separator_thousands'=>'.', 'separator_decimal'=>',', 'symbols'=>['EUR'=>'€']];
+    }
     public function getCurrencyData() { return ['name' => 'EUR']; }
     public function getCanonicalURL(...$args) { return 'https://fixture.invalid/brands/'; }
     public function getURLById($id) { return '/category-' . $id . '/'; }
@@ -68,12 +73,12 @@ $templates = [
     'layout' => readView('PageDesign/PageDesign'),
     'head' => readView('PageDesign/Partials/Head'),
     'login-preview' => readView('DynamicContent/DynamicLogin'),
-    'metadata' => '', 'empty' => '',
+    'metadata' => '', 'empty' => '', 'extra-script' => '<!-- additional-script -->',
     'fixture' => '{% extends "layout" %}{% block PageBody %}<div class="fixture-body">{{ fixtureBody | raw }}</div>{% endblock %}',
     'brands' => readView('Category/Item/CategoryItem'),
     'GuardiansBasicB2B::Category.Item.CategoryItemBrands' => readView('Category/Item/CategoryItemBrands'),
     'GuardiansBasicB2B::WishList.Components.WishList' => readView('WishList/Components/WishList'),
-    'Ceres::PageDesign.Macros.LayoutContainer' => '{% macro show(name) %}{% endmacro %}',
+    'Ceres::PageDesign.Macros.LayoutContainer' => '{% macro show(name) %}<!-- hook {{ name }} -->{% endmacro %}',
     'Ceres::PageDesign.Macros.IncludeComponents' => '{% macro include_components() %}{% endmacro %}',
     'Ceres::PageDesign.Macros.Translations' => '{% macro add(plugin, file) %}{% endmacro %}'
 ];
@@ -94,16 +99,16 @@ foreach (['get_consent_scripts', 'get_filtered_tags', 'get_json_data', 'get_shop
     'component', 'ssr_entry', 'csrf_token', 'prepareSeoContent'] as $name) {
     addFunction($twig, $name, function () { return ''; });
 }
-foreach (['get_additional_styles', 'get_additional_scripts'] as $name) {
-    addFunction($twig, $name, function () { return []; });
-}
+addFunction($twig, 'get_additional_styles', function () { return []; });
+addFunction($twig, 'get_additional_scripts', function () { return [['path'=>'extra-script','params'=>[]]]; });
 addFunction($twig, 'getPartial', function ($name) {
     return ['page-design' => 'layout', 'head' => 'head', 'page-metadata' => 'metadata'][$name] ?? 'empty';
 });
 addFunction($twig, 'plugin_path', function ($name) { return '/plugins/' . $name; });
 addFunction($twig, 'trans', function ($name) { return $name; });
-addFunction($twig, 'config', function ($name) {
-    return ['IO.routing.category_checkout' => 5484, 'IO.routing.category_basket' => 9001, 'IO.routing.category_wish-list' => 9002, 'Ceres.currency.format' => 'name'][$name] ?? '';
+$checkoutLink = 5484;
+addFunction($twig, 'config', function ($name) use (&$checkoutLink) {
+    return ['IO.routing.category_checkout' => $checkoutLink, 'IO.routing.category_basket' => 9001, 'IO.routing.category_wish-list' => 9002, 'Ceres.currency.format' => 'name'][$name] ?? '';
 });
 addFunction($twig, 'createSeoPage', function () { return new AssetScopeSeo(); });
 addFunction($twig, 'queryString', function () { return ''; });
@@ -127,7 +132,9 @@ $base = [
         'order' => $services, 'webstoreConfig' => $services],
     'context' => new class { public function renderState() { return ''; } },
     'webstoreConfig' => ['domainSsl' => 'https://fixture.invalid', 'defaultLanguage' => 'de'],
-    'ceresConfig' => ['global' => ['blockCookies' => false], 'log' => ['performanceLevel' => 'live']],
+    'showNetPrices' => true,
+    'ceresConfig' => ['global' => ['blockCookies' => false], 'log' => ['performanceLevel'=>'live','performanceEventPropagation'=>false,'data'=>[]],
+        'addresses'=>['defaultSalutation'=>''], 'search'=>[], 'currency'=>['format'=>'symbol'], 'item'=>[]],
     'currencyData' => ['name' => 'EUR'], 'buildHash' => 'fixture', 'notifications' => [],
     'currentPage' => 1, 'categories' => [],
     'urls' => ['templateType' => '', 'includeLanguage' => false, 'trailingSlashSuffix' => '/']
@@ -148,7 +155,7 @@ $cases = [
     'wishlist' => ['template' => 'tpl.wish-list', 'page' => 'main', 'checkoutCss' => true, 'jquery' => false],
     'linked-wishlist' => ['template' => 'tpl.category.content', 'category' => 9002, 'page' => 'cat', 'facets' => true, 'checkoutCss' => true, 'jquery' => false],
     'register' => ['template' => 'tpl.register', 'page' => 'main', 'checkoutCss' => true],
-    'checkout' => ['template' => 'tpl.checkout', 'page' => 'main', 'checkoutCss' => true],
+    'checkout' => ['template' => 'tpl.checkout', 'page' => 'main', 'checkoutCss' => true, 'jquery' => false],
     'content' => ['template' => 'tpl.category.content', 'category' => 9000, 'builder' => true,
         'page' => 'cat', 'facets' => true, 'checkoutCss' => true],
     'brands' => ['template' => 'tpl.category.item', 'category' => 60, 'view' => 'brands', 'page' => 'main'],
@@ -162,18 +169,38 @@ $cases = [
         'facets' => true, 'checkoutCss' => true, 'jquery' => false],
     'direct-basket' => ['template' => 'tpl.basket', 'page' => 'main', 'checkoutCss' => true],
     'express-path-precedence' => ['template' => 'tpl.category.content', 'category' => 5484,
-        'uri' => '/amazon/expressCheckoutReview/', 'page' => 'main', 'facets' => true, 'checkoutCss' => true],
+        'uri' => '/amazon/expressCheckoutReview/', 'page' => 'main', 'facets' => true, 'checkoutCss' => true, 'jquery' => false],
     'quickview-fragment' => ['template' => 'tpl.item', 'fragment' => true, 'page' => null,
         'body' => '<article class="single"><div data-eg-size-matrix></div></article>']
 ];
-foreach (require __DIR__ . '/fixtures/checkout_routes.php' as [$uri, $type, $categoryId, $bundle, $vue, $ceresJquery]) {
+foreach (require __DIR__ . '/fixtures/checkout_routes.php' as $route) {
+    [$uri, $type, $categoryId, $bundle, $vue, $ceresJquery] = $route;
     $cases['layout-route/' . $type . $uri] = [
         'template' => $type, 'uri' => $uri, 'category' => $categoryId ?: null,
-        'page' => $ceresJquery ? 'vue' : $bundle, 'jquery' => !$ceresJquery,
+        'page' => $bundle, 'jquery' => !$ceresJquery, 'vueLogout' => $route[6] ?? false,
         'matrix' => $type === 'tpl.item', 'zoom' => $type === 'tpl.item',
         'facets' => $categoryId > 0 || $type === 'tpl.search', 'checkoutCss' => $vue, 'vueLayout' => $vue
     ];
 }
+
+// Cover native and merchant-linked layouts, including IDs absent from all B2B page lists.
+foreach ([
+    'direct' => ['tpl.checkout', 0, [], 5484],
+    'checkout-category' => ['tpl.checkout.category', 8191, [], 5484],
+    'cash-register' => ['tpl.category.content', 5484, ['category-checkout'], 5484],
+    'main-list-id' => ['tpl.category.content', 5497, [], 5497],
+    'new-linked-id' => ['tpl.category.content', 8465, [], 8465],
+    'body-class' => ['tpl.category.content', 8191, ['category-checkout'], 5484]
+] as $route => [$type,$id,$classes,$link]) {
+    foreach (['ceres-checkout','ceres-base',null] as $asset) {
+        $cases['checkout-contract/'.$route.'/'.($asset ?? 'unset')] = [
+            'template'=>$type, 'category'=>$id, 'classes'=>$classes, 'checkoutLink'=>$link,
+            'asset'=>$asset, 'checkoutContract'=>true, 'vueLayout'=>true, 'page'=>'main',
+            'facets'=>$id > 0, 'checkoutCss'=>true, 'jquery'=>false, 'vueLogout'=>$id === 5484
+        ];
+    }
+}
+$cases['custom-checkout-bundle'] = ['template'=>'tpl.checkout', 'page'=>'main', 'checkoutCss'=>true, 'asset'=>'merchant-custom'];
 
 $report = ['php' => PHP_VERSION, 'twig' => Twig\Environment::VERSION,
     'runtime' => 'Local real Twig delivery templates with explicit Plenty/UI fixtures; native behavior NOT_TESTED',
@@ -221,6 +248,7 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
         try {
             $localization->language = $language;
             $template->template = $case['template'];
+            $checkoutLink = $case['checkoutLink'] ?? 5484;
             $request->params = !empty($case['fragment']) ? ['quickViewItem' => 'true'] : [];
             $request->uri = $case['uri'] ?? '/' . $language . '/fixture/';
             $ctx = $base;
@@ -229,7 +257,8 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
             $ctx['isSearch'] = $case['template'] === 'tpl.search';
             $ctx['isShopBuilder'] = $case['builder'] ?? false;
             $ctx['category'] = isset($case['category']) ? ['id' => $case['category'], 'details' => [['name' => 'Fixture', 'lang' => $language]]] : [];
-            $ctx['bodyClasses'] = !empty($case['basketClass']) ? ['category-basket'] : [];
+            $ctx['bodyClasses'] = $case['classes'] ?? (!empty($case['basketClass']) ? ['category-basket'] : []);
+            if (!array_key_exists('asset', $case) || $case['asset'] !== null) { $ctx['assetName'] = $case['asset'] ?? 'ceres-base'; }
             $ctx['fixtureBody'] = $case['body'] ?? '';
             if (array_key_exists('grid', $case)) { $ctx['rendersItemGrid'] = $case['grid']; }
             if ($name === 'brands') {
@@ -242,6 +271,34 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
                 $ctx['urls']['includeLanguage'] = $language !== 'de';
             }
             $html = $twig->render($case['view'] ?? 'fixture', $ctx);
+            if (!empty($case['checkoutContract'])) {
+                foreach (['id="app-data"', '"isCheckoutView": true', 'id="vue-app" class="isCheckout ', 'data-eg-logout-home=',
+                    '<!-- hook Ceres::Checkout.Styles -->', '<!-- hook Ceres::Script.Loader -->', '<!-- additional-script -->',
+                    '<!-- hook Ceres::Checkout.AfterScriptsLoaded -->','<!-- hook Ceres::Script.AfterScriptsLoaded -->',
+                    '<!-- hook Ceres::Footer.RowThree -->','ceres-client.min.js?v=fixture','ceres-checkout.min.js?v=fixture',
+                    'window.createApp("#vue-app")','window.vueEventHub = new Vue()'] as $marker) {
+                    check(substr_count($html,$marker) === 1,'Expected once: '.$marker);
+                }
+                check(strpos($html,'ceres-base.min.js?') === false,'Unexpected base bundle');
+                foreach (['on'=>['ceres-client', 'window.createApp'], 'off'=>['ceres-checkout', 'window.vueEventHub']] as $mode=>$expected) {
+                    preg_match_all('~<!-- SSR:'.$mode.'\(\) -->(.*?)<!-- /SSR -->~s',$html,$blocks);
+                    check(count($blocks[1]) === 2 && strpos($blocks[1][0],$expected[0].'.min.js?') !== false
+                        && strpos($blocks[1][1],$expected[1]) !== false,'Wrong Ceres entry or mount in SSR branch');
+                }
+                $last = -1;
+                foreach (['id="app-data"', '<!-- hook Ceres::Script.Loader -->', 'ceres-checkout.min.js?v=fixture',
+                    '<!-- additional-script -->', '<!-- hook Ceres::Checkout.AfterScriptsLoaded -->',
+                    'window.createApp("#vue-app")', '/js/core.min.js?', '/js/main.min.js?'] as $marker) {
+                    $position = strpos($html,$marker);
+                    check($position !== false && $position > $last,'Script order at '.$marker);
+                    $last = $position;
+                }
+            } elseif ($name === 'custom-checkout-bundle') {
+                check(substr_count($html,'/js/dist/merchant-custom.min.js?v=fixture') === 1,'Custom asset replaced');
+                check(strpos($html,'<!-- hook Ceres::Checkout.AfterScriptsLoaded -->') === false,'Unexpected checkout hook');
+            } elseif (($case['vueLayout'] ?? null) === false) {
+                check(strpos($html,'<!-- hook Ceres::Checkout.AfterScriptsLoaded -->') === false && strpos($html,'id="app-data"') === false,'Checkout assets leaked');
+            }
             if (isset($case['vueLayout'])) {
                 check((strpos($html, 'id="isVueView"') !== false) === $case['vueLayout'], 'Wrong Vue body');
             }
@@ -259,7 +316,7 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
                 if (!empty($case['zoom'])) { $expected[] = verifiedThemeAssetPath('js/magiczoom.min.js'); }
             }
             check($actual === $expected, 'Wrong own JS order/count: ' . json_encode($actual));
-            check(substr_count($html, ' data-eg-vue-logout ') === ($case['page'] === 'vue' ? 1 : 0), 'Preserve the original Vue logout route');
+            check(substr_count($html, ' data-eg-vue-logout ') === (($case['vueLogout'] ?? ($case['page'] === 'vue')) ? 1 : 0), 'Preserve the original Vue logout route');
             if (!empty($case['matrix'])) {
                 $provider = $case['page'] === 'item' ? 'item' : 'matrix';
                 $marked = array_values(array_filter($tags, function ($tag) { return strpos($tag[3], ' data-eg-matrix ') !== false; }));
@@ -302,6 +359,13 @@ foreach (['de', 'en', 'fr', 'it', 'es'] as $language) {
             $report['cases'][$key] = ['status' => 'PASS', 'scripts' => $actual,
                 'stylesheetsIncludingNoscript' => $css, 'page' => $case['page'],
                 'initialMatrix' => $case['matrix'] ?? false, 'fragment' => $case['fragment'] ?? false];
+            if (!empty($case['checkoutContract']) || in_array($name,['checkout','linked-checkout'],true)) {
+                check(preg_match('~<script id="app-data"[^>]*>(.*?)</script>~s',$html,$appTag) === 1,'Missing bootstrap data');
+                $app = json_decode($appTag[1],true);
+                check($app && $app['isCheckoutView'] && $app['initialData']['showNetPrices'] === true && $app['language'] === $language,
+                    'Invalid checkout bootstrap data for dealer');
+                $report['cases'][$key]['app'] = $app;
+            }
             preg_match_all('~<script\b[^>]*?\ssrc="([^"]+)"~', $html, $allScripts);
             $report['cases'][$key]['otherDeclaredScripts'] = array_values(array_filter($allScripts[1], function ($url) {
                 return strpos($url, '/plugins/GuardiansBasicB2B/') !== 0;

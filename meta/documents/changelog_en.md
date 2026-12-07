@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dealer checkout now loads Vue, the native Ceres checkout bundle and its extension hooks on alternative checkout categories. Starting checkout and rebinding theme controls preserves existing Ceres and plugin listeners. The B2B page bundle uses main.min.js?v=9.
+
 - The contact popup now displays “B2B.Outlet46.de” in its welcome message and email contact option in all five languages.
 
 - Lazy-loaded product cards reserve their image space without briefly showing a broken-image icon or the product name when scrolling or loading more items.
